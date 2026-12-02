@@ -310,7 +310,9 @@ enum svc_ops_e
 	svc_chokecount,             /* Packets choked */
 
 	/* Heretic 2 */
-	svc_client_effect,          /* Heretic 2 effects */
+	svc_levelmsg_centerprint,
+	svc_changecdtrack,
+	svc_client_effect,
 };
 
 /* ============================================== */

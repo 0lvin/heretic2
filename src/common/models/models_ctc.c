@@ -599,7 +599,7 @@ Mod_LoadModel_CTC(const char *mod_name, const void *buffer, int modfilelen)
 	Mod_LittleHeader((const int *)buffer, sizeof(input) / sizeof(int),
 		(int *)&input);
 
-	if (input.ident != CTCHEADER || input.version != CTC_VERSION)
+	if (input.ident != CTCHEADER || (input.version & 0xFFFF) != CTC_VERSION)
 	{
 		Com_Printf("%s: %s has an unsupported CTC header or version %d\n",
 			__func__, mod_name, input.version);
@@ -798,6 +798,15 @@ Mod_LoadModel_CTC(const char *mod_name, const void *buffer, int modfilelen)
 		(size_t)(input.num_frames * (input.num_bones + bones_offset) * sizeof(ctc_frame_key_t)) > file_size)
 	{
 		Com_Printf("%s: %s has truncated or overlapping CTC frame data\n",
+			__func__, mod_name);
+		return NULL;
+	}
+
+	if ((uint64_t)input.num_frames * (sizeof(daliasxframe_t) +
+	    (input.num_xyz - 1) * sizeof(dxtrivertx_t) +
+	    input.num_bones * sizeof(dmdx_baseframe_joint_t)) > INT_MAX / 2)
+	{
+		Com_Printf("%s: %s has too many CTC frames\n",
 			__func__, mod_name);
 		return NULL;
 	}
