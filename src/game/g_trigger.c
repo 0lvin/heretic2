@@ -36,6 +36,7 @@
 #define SPAWNFLAG_TRIGGER_TRIGGERED 0x04
 #define SPAWNFLAG_TRIGGER_TOGGLE 0x08
 #define SPAWNFLAG_TRIGGER_LATCHED 0x10
+#define SPAWNFLAG_TRIGGER_CLIP 0x20
 #define SPAWNFLAG_COUNTER_NOMESSAGE 0x01
 #define SPAWNFLAG_PUSH_ONCE 0x01
 #define SPAWNFLAG_PUSH_PLUS 0x02
@@ -47,6 +48,9 @@
 #define SPAWNFLAG_HURT_SILENT 4
 #define SPAWNFLAG_HURT_NO_PROTECTION 8
 #define SPAWNFLAG_HURT_SLOW 16
+#define SPAWNFLAG_HURT_NO_PLAYERS 32
+#define SPAWNFLAG_HURT_NO_MONSTERS 64
+#define SPAWNFLAG_HURT_CLIPPED 128
 #define SPAWNFLAG_GRAVITY_TOGGLE 1
 #define SPAWNFLAG_GRAVITY_START_OFF 2
 #define SPAWNFLAG_GRAVITY_CLIPPED 4
@@ -126,6 +130,17 @@ InitTrigger(edict_t *self)
 	self->svflags |= SVF_NOCLIENT;
 
 	gi.linkentity(self);
+}
+
+static qboolean
+trigger_clips(edict_t *self, edict_t *other)
+{
+	trace_t trace;
+
+	trace = gi.clip(self, other->s.origin, other->mins, other->maxs,
+		other->s.origin, MASK_ALL);
+
+	return trace.allsolid || trace.startsolid || trace.fraction < 1.0;
 }
 
 /*
@@ -234,6 +249,12 @@ Touch_Multi(edict_t *self, edict_t *other, const cplane_t *plane /* unused */,
 		return;
 	}
 
+	if ((self->spawnflags & SPAWNFLAG_TRIGGER_CLIP) &&
+		!trigger_clips(self, other))
+	{
+		return;
+	}
+
 	if (!Vec3IsZero(self->movedir))
 	{
 		vec3_t forward;
@@ -268,6 +289,12 @@ latched_trigger_accepts(edict_t *self, edict_t *other)
 		}
 	}
 	else
+	{
+		return false;
+	}
+
+	if ((self->spawnflags & SPAWNFLAG_TRIGGER_CLIP) &&
+		!trigger_clips(self, other))
 	{
 		return false;
 	}
@@ -1637,6 +1664,12 @@ hurt_touch(edict_t *self, edict_t *other, const cplane_t *plane /* unused */,
 		return;
 	}
 
+	if ((self->spawnflags & SPAWNFLAG_HURT_CLIPPED) &&
+		!trigger_clips(self, other))
+	{
+		return;
+	}
+
 	if (self->timestamp > level.time)
 	{
 		return;
@@ -1746,6 +1779,12 @@ trigger_gravity_touch(edict_t *self, edict_t *other, const cplane_t *plane /* un
 		const csurface_t *surf /* unused */)
 {
 	if (!self || !other)
+	{
+		return;
+	}
+
+	if ((self->spawnflags & SPAWNFLAG_GRAVITY_CLIPPED) &&
+		!trigger_clips(self, other))
 	{
 		return;
 	}
@@ -1873,6 +1912,12 @@ trigger_flashlight_touch(edict_t *self, edict_t *other, const cplane_t *plane /*
 		const csurface_t *surf /* unused */)
 {
 	if (!other->client)
+	{
+		return;
+	}
+
+	if ((self->spawnflags & SPAWNFLAG_FLASHLIGHT_CLIPPED) &&
+		!trigger_clips(self, other))
 	{
 		return;
 	}
