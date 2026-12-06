@@ -57,7 +57,7 @@ G_MsgReceiver_t DefaultMessageReceivers[NUM_MESSAGES] =
 void DefaultMsgHandler(edict_t *self, G_Message_t *msg)
 {
 	G_MsgReceiver_t receiver;
-	char	*o_target;
+	const char *o_target;
 
 	if (msg->ID == MSG_PAIN)
 	{

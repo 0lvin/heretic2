@@ -164,7 +164,6 @@ int MG_SetFirstBuoy(edict_t *self)
 	vec3_t		vec;
 	float		bestdist, len;
 	int			i = 0;
-	int			tracecount=0;
 	float		buoy_passes = BUOY_SEARCH_PASSES;
 
 	float search_pass_interval = MAX_BUOY_DIST / buoy_passes;
@@ -205,7 +204,6 @@ int MG_SetFirstBuoy(edict_t *self)
 			//checked, and we'll save farther ones for later
 			if (len < bestdist && len > search_pass_interval*j && len < search_pass_interval*(j+1.0))
 			{
-				tracecount++;
 				vis = Clear_Path(self, found_buoy->origin);
 			}
 
@@ -515,8 +513,6 @@ qboolean MG_MakeStartForcedConnection(edict_t *self, int sforced_buoy, qboolean 
 	vec3_t		vec, goalpos, e_buoyvec;
 	float		bestdist, e_bestdist, e_len, e_buoydist;
 	int			i;
-	int			tracecount = 0;
-	float		tracedist_total=0;
 	float		buoy_passes = BUOY_SEARCH_PASSES;
 	float		e_radius;
 
@@ -568,8 +564,6 @@ qboolean MG_MakeStartForcedConnection(edict_t *self, int sforced_buoy, qboolean 
 			//checked, and we'll save farther ones for later
 			if (e_len < e_bestdist && e_len > search_pass_interval*k && e_len < search_pass_interval*(k+1.0))
 			{
-				tracecount++;
-				tracedist_total+=e_len;
 				e_vis = Clear_Path(self->enemy, found_buoy->origin);
 			}
 
@@ -580,9 +574,6 @@ qboolean MG_MakeStartForcedConnection(edict_t *self, int sforced_buoy, qboolean 
 			}
 		}
 	}
-
-	tracecount=0;
-	tracedist_total=0;
 
 	if (!e_bestbuoy && irand(0,10) < 5)
 	{//ok, Clear_Path too restrictive, try just clear_visible
@@ -603,8 +594,6 @@ qboolean MG_MakeStartForcedConnection(edict_t *self, int sforced_buoy, qboolean 
 				//checked, and we'll save farther ones for later
 				if (e_len < e_bestdist && e_len > search_pass_interval*k && e_len < search_pass_interval*(k+1.0))
 				{
-					tracecount++;
-					tracedist_total+=e_len;
 					e_vis = clear_visible_pos(self->enemy, found_buoy->origin);
 				}
 
@@ -680,8 +669,6 @@ qboolean MG_MakeForcedConnection(edict_t *self, int forced_buoy, qboolean dont_u
 	vec3_t		vec, goalpos, e_buoyvec;
 	float		bestdist, e_bestdist, len, e_buoydist;
 	int			i;
-	int			tracecount = 0;
-	float		tracedist_total=0;
 	float		buoy_passes = BUOY_SEARCH_PASSES;
 	float		radius;
 
@@ -735,8 +722,6 @@ qboolean MG_MakeForcedConnection(edict_t *self, int forced_buoy, qboolean dont_u
 			//checked, and we'll save farther ones for later
 			if (len < bestdist && len > search_pass_interval*k && len < search_pass_interval*(k+1.0))
 			{
-				tracecount++;
-				tracedist_total+=len;
 				vis = Clear_Path(self, found_buoy->origin);
 			}
 
@@ -747,9 +732,6 @@ qboolean MG_MakeForcedConnection(edict_t *self, int forced_buoy, qboolean dont_u
 			}
 		}
 	}
-
-	tracecount=0;
-	tracedist_total=0;
 
 	if (bestdist > MAX_BUOY_DIST)
 	{
@@ -800,8 +782,6 @@ qboolean MG_MakeNormalConnection(edict_t *self, qboolean dont_use_last, qboolean
 	vec3_t		vec, goalpos, e_buoyvec;
 	float		bestdist, e_bestdist, len, e_len, e_buoydist;
 	int			i;
-	int			tracecount = 0;
-	float		tracedist_total=0;
 	float		buoy_passes = BUOY_SEARCH_PASSES;
 	float		radius, e_radius;
 
@@ -872,8 +852,6 @@ qboolean MG_MakeNormalConnection(edict_t *self, qboolean dont_use_last, qboolean
 			//checked, and we'll save farther ones for later
 			if (len < bestdist && len > search_pass_interval*k && len < search_pass_interval*(k+1.0))
 			{
-				tracecount++;
-				tracedist_total+=len;
 				vis = Clear_Path(self, found_buoy->origin);
 			}
 
@@ -889,8 +867,6 @@ qboolean MG_MakeNormalConnection(edict_t *self, qboolean dont_use_last, qboolean
 			//checked, and we'll save farther ones for later
 			if (e_len < e_bestdist && e_len > search_pass_interval*k && e_len < search_pass_interval*(k+1.0))
 			{
-				tracecount++;
-				tracedist_total+=e_len;
 				e_vis = Clear_Path(self->enemy, found_buoy->origin);
 			}
 
@@ -901,9 +877,6 @@ qboolean MG_MakeNormalConnection(edict_t *self, qboolean dont_use_last, qboolean
 			}
 		}
 	}
-
-	tracecount=0;
-	tracedist_total=0;
 
 	if (bestdist > MAX_BUOY_DIST)
 	{
@@ -940,8 +913,6 @@ qboolean MG_MakeNormalConnection(edict_t *self, qboolean dont_use_last, qboolean
 				//checked, and we'll save farther ones for later
 				if (e_len < e_bestdist && e_len > search_pass_interval*k && e_len < search_pass_interval*(k+1.0))
 				{
-					tracecount++;
-					tracedist_total+=e_len;
 					e_vis = clear_visible_pos(self->enemy, found_buoy->origin);
 				}
 
@@ -1461,7 +1432,8 @@ qboolean MG_CheckClearShotToEnemy(edict_t *self)
 	return false;
 }
 
-void MG_MonsterFirePathTarget(edict_t *self, char *ptarg)
+static void
+MG_MonsterFirePathTarget(edict_t *self, const char *ptarg)
 {
 	edict_t	*ent;
 

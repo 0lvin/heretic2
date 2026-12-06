@@ -37,7 +37,7 @@ struct buoy_s
 	vec3_t	origin;							//Where it is in the world
 	int		contents;						//If buoy is in water or not (actual return from a pointcontents call)
 	int		id;								//This buoy's id number
-	char	*pathtarget;
+	const char	*pathtarget;
 	float	wait;
 	float   delay;
 	float	temp_dist,temp_e_dist;			//sfs--to be used by ents searching for a buoy; no need to init or cleanup
@@ -50,9 +50,9 @@ struct buoy_s
 	float	jump_yaw;
 	float	jump_uspeed;
 	int		jump_target_id;					//This buoy's id number
-	char	*target;						//saving these two to make debugging info
+	const char	*target;						//saving these two to make debugging info
 	const char	*targetname;					//useful to the designer
-	char	*jump_target;					//keep around for debug
+	const char	*jump_target;					//keep around for debug
 	float	print_debounce_time;			//wait between +action print info
 };
 

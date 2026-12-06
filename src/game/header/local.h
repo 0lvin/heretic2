@@ -2191,7 +2191,7 @@ typedef struct playerinfo_s
 	float				quickturn_rate;
 
 	// From edict_t.
-	char				*target;				// Not used on client.
+	const char			*target;				// Not used on client.
 	edict_t				*target_ent;			// Not used on client.
 	edict_t				*teamchain;				// FIXME - always 0 on client, but checked by client.
 	float				nextthink;				// Not used on client.
