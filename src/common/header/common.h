@@ -178,6 +178,7 @@ void MSG_ReadDeltaAngles(sizebuf_t *msg_read, short delta_angles[3], int protoco
 void MSG_ReadViewAngles(sizebuf_t *msg_read, vec3_t viewangles, int protocol);
 void MSG_ReadViewOffset(sizebuf_t *msg_read, vec3_t viewoffset, int protocol);
 void MSG_ReadKickAngles(sizebuf_t *msg_read, vec3_t kick_angles, int protocol);
+void MSG_ReadBlend(sizebuf_t *msg_read, vec4_t blend);
 void MSG_ReadWeaponFrameAngles(sizebuf_t *msg_read, vec3_t gunoffset, vec3_t gunangles,
 	int *gunframe, int protocol);
 void MSG_ReadDeltaUsercmd(sizebuf_t *msg_read,
@@ -312,6 +313,7 @@ enum svc_ops_e
 	/* Heretic 2 */
 	svc_levelmsg_centerprint,
 	svc_changecdtrack,
+	svc_framenum,
 	svc_client_effect,
 };
 
@@ -745,7 +747,7 @@ int CM_NumInlineModels(void);
 const char *CM_EntityString(int *size);
 
 /* creates a clipping hull for an arbitrary box */
-int CM_HeadnodeForBox(vec3_t mins, vec3_t maxs);
+int CM_HeadnodeForBox(const vec3_t mins, const vec3_t maxs);
 
 /* returns an ORed contents mask */
 int CM_PointContents(const vec3_t p, int headnode);
@@ -979,6 +981,10 @@ int P_GetCountOfItems(int protocol);
 int P_GetCountOfStats(int protocol);
 int P_CmdConvert(int cmd, int protocol);
 uint64_t P_EntityBitsConvert(uint64_t bits, int protocol);
+int P_TempEntityConvert(int type, int protocol);
+unsigned P_PlayerInfoFlagsConvert(unsigned flags, int protocol);
+unsigned P_EntityEffectsConvert(unsigned effects, int protocol);
+int P_EntityRenderfxConvert(int renderfx, int protocol);
 
 /* ======================================================================= */
 

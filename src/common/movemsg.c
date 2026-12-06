@@ -1804,6 +1804,7 @@ MSG_ReadDeltaAngles(sizebuf_t *msg_read, short delta_angles[3], int protocol)
 	}
 	else if (IS_QII97_PROTOCOL(protocol) ||
 			(protocol == PROTOCOL_H2DEMO_VERSION) ||
+			(protocol == PROTOCOL_Q2TEST_VERSION) ||
 			(protocol == PROTOCOL_VERSION))
 	{
 		delta_angles[0] = MSG_ReadShort(msg_read);
@@ -1828,6 +1829,7 @@ MSG_ReadViewAngles(sizebuf_t *msg_read, vec3_t viewangles, int protocol)
 		viewangles[2] = MSG_ReadFloat(msg_read);
 	}
 	else if (IS_QII97_PROTOCOL(protocol) ||
+		(protocol == PROTOCOL_Q2TEST_VERSION) ||
 		(protocol == PROTOCOL_H2DEMO_VERSION))
 	{
 		viewangles[0] = MSG_ReadAngle16(msg_read);
@@ -1895,6 +1897,17 @@ MSG_ReadKickAngles(sizebuf_t *msg_read, vec3_t kick_angles, int protocol)
 }
 
 void
+MSG_ReadBlend(sizebuf_t *msg_read, vec4_t blend)
+{
+	unsigned i;
+
+	for (i = 0; i < 4; i++)
+	{
+		blend[i] = MSG_ReadByte(msg_read) / 255.0f;
+	}
+}
+
+void
 MSG_ReadWeaponFrameAngles(sizebuf_t *msg_read, vec3_t gunoffset, vec3_t gunangles,
 	int *gunframe, int protocol)
 {
@@ -1942,6 +1955,25 @@ MSG_ReadWeaponFrameAngles(sizebuf_t *msg_read, vec3_t gunoffset, vec3_t gunangle
 		{
 			*gunframe = MSG_ReadShort(msg_read);
 		}
+
+		for (i = 0; i < 3; i++)
+		{
+			gunoffset[i] = MSG_ReadChar(msg_read) * 0.25f;
+		}
+
+		for (i = 0; i < 3; i++)
+		{
+			gunangles[i] = MSG_ReadChar(msg_read) * 0.25f;
+		}
+	}
+	else if (protocol == PROTOCOL_Q2TEST_VERSION)
+	{
+		unsigned i;
+
+		*gunframe = MSG_ReadByte(msg_read);
+
+		/* unknow field */
+		MSG_ReadByte(msg_read);
 
 		for (i = 0; i < 3; i++)
 		{

@@ -815,7 +815,7 @@ path_corner_touch(edict_t *self, edict_t *other, const cplane_t *plane /* unused
 
 	if (self->pathtarget)
 	{
-		char *savetarget;
+		const char *savetarget;
 
 		savetarget = self->target;
 		self->target = self->pathtarget;
@@ -956,7 +956,7 @@ point_combat_touch(edict_t *self, edict_t *other, const cplane_t *plane /* unuse
 
 	if (self->pathtarget)
 	{
-		char *savetarget;
+		const char *savetarget;
 
 		savetarget = self->target;
 		self->target = self->pathtarget;
@@ -3295,8 +3295,8 @@ func_clock_think(edict_t *self)
 	{
 		if (self->pathtarget)
 		{
-			char *savetarget;
-			char *savemessage;
+			const char *savetarget;
+			const char *savemessage;
 
 			savetarget = self->target;
 			savemessage = self->message;

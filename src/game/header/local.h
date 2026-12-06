@@ -2593,22 +2593,24 @@ struct edict_s
 	float freetime;                 /* sv.time when the object was freed */
 
 	/* only used locally in game, not by server */
-	char *message;
+	const char *message;
+	const char *message2;
 	const char *classname;
 	int spawnflags;
 
 	float timestamp;
 
 	float angle;					/* set in qe3, -1 = up, -2 = down */
-	char *target;
+	const char *target;
 	const char *targetname;
-	char *killtarget;
+	const char *killtarget;
 	char *team;
-	char *pathtarget;
-	char *deathtarget;
-	char *pathtargetname;
-	char *combattarget;
-	char *itemtarget; /* extra target string used by dynamic lights */
+	const char *pathtarget;
+	const char *deathtarget;
+	const char *pathtargetname;
+	const char *combattarget;
+	const char *itemtarget; /* extra target string used by dynamic lights */
+	const char *healthtarget;
 	edict_t *target_ent;
 
 	float speed, accel, decel;

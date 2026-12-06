@@ -155,6 +155,7 @@ For complete technical specifications and compatibility tables, see [.agents/doc
 
 * Quake 2 ReRelease:
   * SDK: <https://github.com/id-Software/quake2-rerelease-dll>
+  * Q2Pro-rerelease: <https://github.com/q2pro/q2pro-rerelease-dll>
   * Tech info: <https://bethesda.net/en/article/6NIyBxapXOurTKtF4aPiF4/enhancing-quake-ii>
   * PSX source: <https://www.moddb.com/mods/quake-ii-psx/downloads/quake-ii-psx-10-sources>
   * PSX Mod: <https://www.moddb.com/mods/quake-ii-psx>
@@ -196,6 +197,10 @@ For complete technical specifications and compatibility tables, see [.agents/doc
   * ReRelease Warehouse Jam: <https://www.moddb.com/mods/quake-2-re-release-warehouse-jam-1>
 
 ### Games check videos:
+
+* 8.71RR17+:
+
+[![Check Q2Test protocol](https://img.youtube.com/vi/pLoJWe3L0Ow/hqdefault.jpg)](https://www.youtube.com/watch?v=pLoJWe3L0Ow)
 
 * 8.71RR16+:
 
@@ -301,7 +306,6 @@ Checked with:
 * [ ] game: code has not reset ctf flag on load saves,
 * [ ] game: check RealBoundingBox with frame box,
 * [ ] game/client: update bound box based on frame number,
-* [ ] ReRelease: show whole path of map in console showed by tab,
 * [ ] ReRelease: incorrect dead animation for Arachnid,
 * [ ] ReRelease: broken fire effect for Guardian.
 * [ ] ReRelease: water in basicsjam1_ziutek,
@@ -311,7 +315,6 @@ Checked with:
 * [ ] ReRelease: support `tactile/*/*.bnvib/.wav` feedback load,
 * [ ] ReRelease: console `~` incorrectly show multibyte characters,
 * [ ] ReRelease: basicsjam1_detrohogga: fix droptofloor startsolid,
-* [ ] ReRelease: mgu5m2: glitch at `-773 -911 190`,
 * [ ] gl1, gl3, gl4, vk, soft: implement direction of `CS_SHADOWLIGHTS`,
 * [ ] gl3, gl4: implement color multiplication and alpha gradient for `misc_flare`,
 * [ ] vk: fix and port `r_bloom`,
@@ -323,8 +326,6 @@ Checked with:
 * [ ] ReRelease: Add support of `info_world_text`,
 * [ ] ReRelease: Add support of `target_healthbar`,
 * [ ] ReRelease: Add support of `target_poi`,
-* [ ] ReRelease: Add support of `trigger_coop_relay`,
-* [ ] ReRelease: Add support of `trigger_health_relay`,
 * [ ] ReRelease: single player support,
 * [ ] ReRelease: support effects and additional flags when possible,
 * [ ] ReRelease: modified game code support with removed KEX only related code.
@@ -362,9 +363,16 @@ Checked with:
 * [ ] Oblivion: Add support of `weapon_rtdu`,
 * [ ] Oblivion: Add dynamic animation based on `activate` for `badass` and `floater`,
 * [ ] game: share `ired_enforce_limit`, `mine_enforce_limit`, `detpack_enforce_limit`,
+* [ ] game: fix gaps in q2test protocol (demo record view direction and throw grenade),
 * [ ] Dynamic count of entities on client.
 
 ### Next release:
+
+* [x] ReRelease: Add support of `trigger_coop_relay`,
+* [x] ReRelease: Add support of `trigger_health_relay`,
+* [x] game: Initial support of Q2Test protocol,
+* [x] ReRelease: show whole path of map in console showed by tab,
+* [x] ReRelease: mgu5m2: glitch at `-773 -911 190`,
 
 ### Not a goal:
 

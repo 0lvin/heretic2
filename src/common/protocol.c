@@ -515,7 +515,7 @@ P_CmdConvert(int cmd, int protocol)
 			svc_frame,
 			-1, /* svc_removeentities */
 			svc_changecdtrack,
-			-1, /* svc_framenum */
+			svc_framenum,
 			-1, /* svc_demo_client_effect */
 			-1, /* svc_special_client_effect */
 			-1, /* svc_gamemsgdual_centerprint */
@@ -531,6 +531,54 @@ P_CmdConvert(int cmd, int protocol)
 	}
 
 	return cmd;
+}
+
+int
+P_TempEntityConvert(int type, int protocol)
+{
+	if (protocol == PROTOCOL_Q2TEST_VERSION)
+	{
+		static const int convert[] = {
+			-1,                   /* 0 */
+			-1,                   /* 1 */
+			TE_GUNSHOT,           /* 2 */
+			-1,                   /* 3 */
+			-1,                   /* 4 */
+			-1,                   /* 5 */
+			-1,                   /* 6 */
+			-1,                   /* 7 */
+			-1,                   /* 8 */
+			-1,                   /* 9 */
+			-1,                   /* 10 */
+			-1,                   /* 11 */
+			TE_BLOOD,             /* 12 */
+			-1,                   /* 13 */
+			TE_BLASTER,           /* 14 */
+			TE_Q2TEST_RAILTRAIL,  /* 15 */
+			TE_SHOTGUN,           /* 16 */
+			TE_ROCKET_EXPLOSION,  /* 17 */
+			TE_EXPLOSION1,        /* 18 */
+			TE_GRENADE_EXPLOSION, /* 19 */
+			TE_EXPLOSION2,        /* 20 */
+			TE_SPARKS,            /* 21 */
+			TE_SPLASH,            /* 22 */
+			TE_BUBBLETRAIL,       /* 23 */
+			TE_SCREEN_SPARKS,     /* 24 */
+			TE_SHIELD_SPARKS,     /* 25 */
+			TE_BULLET_SPARKS,     /* 26 */
+			TE_LASER_SPARKS,      /* 27 */
+			TE_PARASITE_ATTACK,   /* 28 */
+		};
+
+		if (type < 0 || type >= ARRLEN(convert))
+		{
+			return -1;
+		}
+
+		return convert[type];
+	}
+
+	return type;
 }
 
 static uint64_t
@@ -592,4 +640,97 @@ P_EntityBitsConvert(uint64_t bits, int protocol)
 	}
 
 	return bits;
+}
+
+unsigned
+P_PlayerInfoFlagsConvert(unsigned flags, int protocol)
+{
+	if (protocol == PROTOCOL_Q2TEST_VERSION)
+	{
+		static const uint64_t convert[] = {
+			PS_BLEND,       /* 0x0001 */
+			PS_FOV,         /* 0x0002 */
+			PS_WEAPONINDEX, /* 0x0004 */
+			PS_WEAPONFRAME, /* 0x0008 */
+			0,              /* 0x0010 */
+			0,              /* 0x0020 */
+			0,              /* 0x0040 */
+			PS_RDFLAGS,     /* 0x0080 */
+			0,              /* 0x0100 */
+			0,              /* 0x0200 */
+			0,              /* 0x0400 */
+			0,              /* 0x0800 */
+			0,              /* 0x1000 */
+			0,              /* 0x2000 */
+			0,              /* 0x4000 */
+			0,              /* 0x8000 */
+		};
+
+		return P_EntityBitsConvertFlags(
+			flags & 0xffffU, convert, ARRLEN(convert));
+	}
+
+	return flags;
+}
+
+unsigned
+P_EntityEffectsConvert(unsigned effects, int protocol)
+{
+	if (protocol == PROTOCOL_Q2TEST_VERSION)
+	{
+		static const uint64_t convert[] = {
+			EF_ROTATE,       /* 0x0001 */
+			EF_GIB,          /* 0x0002 */
+			0,               /* 0x0004 */
+			EF_BLASTER,      /* 0x0008 */
+			EF_ROCKET,       /* 0x0010 */
+			EF_GRENADE,      /* 0x0020 */
+			EF_FLIES,        /* 0x0040 */
+			0,               /* 0x0080 */
+			EF_BFG,          /* 0x0100 */
+			0,               /* 0x0200 */
+			0,               /* 0x0400 */
+			EF_ANIM01,       /* 0x0800 */
+			EF_ANIM23,       /* 0x1000 */
+			EF_ANIM01,       /* 0x2000 */
+			EF_ANIM_ALL,     /* 0x4000 */
+			EF_ANIM_ALLFAST, /* 0x8000 */
+		};
+
+		return P_EntityBitsConvertFlags(
+			effects & 0xffffU, convert, ARRLEN(convert));
+	}
+
+	return effects;
+}
+
+int
+P_EntityRenderfxConvert(int renderfx, int protocol)
+{
+	if (protocol == PROTOCOL_Q2TEST_VERSION)
+	{
+		static const uint64_t convert[] = {
+			RF_MINLIGHT,     /* 0x0001 */
+			RF_VIEWERMODEL,  /* 0x0002 */
+			RF_WEAPONMODEL,  /* 0x0004 */
+			RF_FULLBRIGHT,   /* 0x0008 */
+			RF_DEPTHHACK,    /* 0x0010 */
+			RF_TRANSLUCENT,  /* 0x0020 */
+			RF_FRAMELERP,    /* 0x0040 */
+			RF_BEAM,         /* 0x0080 */
+			0,               /* 0x0100 */
+			0,               /* 0x0200 */
+			0,               /* 0x0400 */
+			RF_GLOW,         /* 0x0800 */
+			0,               /* 0x1000 */
+			0,               /* 0x2000 */
+			0,               /* 0x4000 */
+			0,               /* 0x8000 */
+		};
+
+		return P_EntityBitsConvertFlags(
+			renderfx & 0xffffU, convert, ARRLEN(convert));
+	}
+
+	return renderfx;
 }

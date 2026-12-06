@@ -2006,6 +2006,18 @@ object_spawn(edict_t *self)
 	gi.linkentity(self);
 }
 
+static void
+M_ProcessPain(edict_t *self)
+{
+	if (self->healthtarget)
+	{
+		const char *target = self->target;
+		self->target = self->healthtarget;
+		G_UseTargets(self, self->enemy);
+		self->target = target;
+	}
+}
+
 void
 monster_think(edict_t *self)
 {
@@ -2013,6 +2025,8 @@ monster_think(edict_t *self)
 	{
 		return;
 	}
+
+	M_ProcessPain(self);
 
 	M_MoveFrame(self);
 
@@ -2209,12 +2223,16 @@ monster_death_use(edict_t *self)
 		self->target = self->deathtarget;
 	}
 
-	if (!self->target)
+	if (self->target)
 	{
-		return;
+		G_UseTargets(self, self->enemy);
 	}
 
-	G_UseTargets(self, self->enemy);
+	if (self->healthtarget)
+	{
+		self->target = self->healthtarget;
+		G_UseTargets(self, self->enemy);
+	}
 }
 
 /* ================================================================== */
@@ -3904,4 +3922,64 @@ void M_ShowLifeMeter( edict_t *self, int value, int max_value )
 			client->ps_rrstats[STAT_LIFEBAR_VALUE] = 0;
 		}
 	}
+}
+
+void
+trigger_health_relay_use(edict_t *self, edict_t *other, edict_t *activator)
+{
+	float percent_health;
+
+	if (!self || !other || other->max_health <= 0)
+	{
+		return;
+	}
+
+	percent_health = Q_clamp(other->health / (float)other->max_health, 0.f, 1.f);
+
+	/* not ready to trigger yet */
+	if (percent_health > self->speed)
+	{
+		return;
+	}
+
+	/* fire! */
+	G_UseTargets(self, activator);
+
+	/* kill self */
+	G_FreeEdict(self);
+}
+
+/*
+ * QUAKED trigger_health_relay (1.0 1.0 0.0) (-8 -8 -8) (8 8 8)
+ *
+ * Special type of relay that fires when a linked object is reduced
+ * beyond a certain amount of health.
+ *
+ * It will only fire once, and free itself afterwards.
+ */
+void
+SP_trigger_health_relay(edict_t *self)
+{
+	if (!self)
+	{
+		return;
+	}
+
+	if (!self->targetname)
+	{
+		gi.dprintf("%s missing targetname at %s\n", self->classname, vtos(self->s.origin));
+		G_FreeEdict(self);
+		return;
+	}
+
+	if (self->speed < 0 || self->speed > 100)
+	{
+		gi.dprintf("%s has bad 'speed' (health percentage); must be between 0 and 100, inclusive at %s\n",
+			self->classname, vtos(self->s.origin));
+		G_FreeEdict(self);
+		return;
+	}
+
+	self->svflags |= SVF_NOCLIENT;
+	self->use = trigger_health_relay_use;
 }

@@ -450,7 +450,7 @@ CM_InitBoxHull(void)
  * small BSP trees instead of being compared directly.
  */
 int
-CM_HeadnodeForBox(vec3_t mins, vec3_t maxs)
+CM_HeadnodeForBox(const vec3_t mins, const vec3_t maxs)
 {
 	if (!box_planes)
 	{
@@ -1678,7 +1678,8 @@ CMod_LoadAreaPortals(const char *name, const dareaportal_t **map_areaportals, qb
 
 	if (count <= 0)
 	{
-		Com_Error(ERR_DROP, "%s: Map %s has too small areas", __func__, name);
+		Com_Error(ERR_DROP, "%s: Map %s has too small area portals",
+			__func__, name);
 		return;
 	}
 
