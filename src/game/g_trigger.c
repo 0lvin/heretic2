@@ -35,6 +35,7 @@
 #define SPAWNFLAG_TRIGGER_NOT_PLAYER 0x02
 #define SPAWNFLAG_TRIGGER_TRIGGERED 0x04
 #define SPAWNFLAG_TRIGGER_TOGGLE 0x08
+#define SPAWNFLAG_TRIGGER_LATCHED 0x10
 #define SPAWNFLAG_COUNTER_NOMESSAGE 0x01
 #define SPAWNFLAG_PUSH_ONCE 0x01
 #define SPAWNFLAG_PUSH_PLUS 0x02
@@ -100,8 +101,6 @@ InitTrigger(edict_t *self)
 
 	// Triggers still use the touch function even with the new physics
 	self->touch = Touch_Multi;
-	self->movetype = MOVETYPE_NONE;
-	self->svflags |= SVF_NOCLIENT;
 
 	if (self->spawnflags & TRIGGER_TRIGGERED)
 	{
@@ -119,7 +118,13 @@ InitTrigger(edict_t *self)
 		G_SetMovedir(self->s.angles, self->movedir);
 	}
 
-	gi.setmodel(self, self->model);
+	self->movetype = MOVETYPE_NONE;
+	if (self->model)
+	{
+		gi.setmodel(self, self->model);
+	}
+	self->svflags |= SVF_NOCLIENT;
+
 	gi.linkentity(self);
 }
 
@@ -245,7 +250,88 @@ Touch_Multi(edict_t *self, edict_t *other, const cplane_t *plane /* unused */,
 	multi_trigger(self);
 }
 
-void Trigger_Deactivate(edict_t *self, G_Message_t *msg)
+static qboolean
+latched_trigger_accepts(edict_t *self, edict_t *other)
+{
+	if (other->client)
+	{
+		if (self->spawnflags & SPAWNFLAG_TRIGGER_NOT_PLAYER)
+		{
+			return false;
+		}
+	}
+	else if (other->svflags & SVF_MONSTER)
+	{
+		if (!(self->spawnflags & SPAWNFLAG_TRIGGER_MONSTER))
+		{
+			return false;
+		}
+	}
+	else
+	{
+		return false;
+	}
+
+	if (!VectorCompare(self->movedir, vec3_origin))
+	{
+		vec3_t forward;
+
+		AngleVectors(other->s.angles, forward, NULL, NULL);
+
+		if (_DotProduct(forward, self->movedir) < 0)
+		{
+			return false;
+		}
+	}
+
+	return true;
+}
+
+void
+latched_trigger_think(edict_t *self)
+{
+	edict_t *touch[MAX_EDICTS];
+	edict_t *other;
+	int i, num;
+	qboolean occupied;
+
+	if (!self)
+	{
+		return;
+	}
+
+	self->nextthink = level.time + FRAMETIME;
+	occupied = false;
+	other = NULL;
+	num = gi.BoxEdicts(self->absmin, self->absmax,
+		touch, MAX_EDICTS, AREA_SOLID);
+
+	for (i = 0; i < num; i++)
+	{
+		if (latched_trigger_accepts(self, touch[i]))
+		{
+			other = touch[i];
+			occupied = true;
+			break;
+		}
+	}
+
+	if (!!self->count == occupied)
+	{
+		return;
+	}
+
+	if (other)
+	{
+		self->activator = other;
+	}
+
+	G_UseTargets(self, self->activator);
+	self->count = occupied;
+}
+
+void
+Trigger_Deactivate(edict_t *self, G_Message_t *msg)
 {
 	self->solid = SOLID_NOT;
 	self->use = NULL;
@@ -285,7 +371,7 @@ void Trigger_Sounds(edict_t *self)
  * delay   - Time to wait after activating before firing.
  * message - text string to display when activated
  * wait    - Seconds between triggerings. (.2 default)
- * sounds  - sound made when activating
+ * sounds
  * 1)	secret
  * 2)	none
  * 3)	large switch
@@ -318,6 +404,7 @@ SP_trigger_multiple(edict_t *ent)
 
 	Trigger_Sounds(ent);
 }
+
 //----------------------------------------------------------------------
 // One Time Trigger
 //----------------------------------------------------------------------
