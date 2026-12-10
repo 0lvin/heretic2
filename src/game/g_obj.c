@@ -110,138 +110,6 @@ objpush_touch(edict_t *self, edict_t *other, const cplane_t *plane, const csurfa
 	}
 }
 
-/*--------------------------------------
- It is assumed all bounding boxes for objects were initially implimented as if the objects
- yaw was 0
-----------------------------------------*/
-void BboxYawAndScale(edict_t *self)
-{
-	vec3_t holdmins,holdmaxs;
-	vec3_t	forward, right;
-	vec3_t point[4],minpoint,maxpoint;
-	int i;
-	float scale;
-
-	VectorCopy(self->mins, holdmins);
-	VectorCopy(self->maxs, holdmaxs);
-
-	AngleVectors(self->s.angles,forward, right,NULL);
-
-	VectorMA(self->s.origin, holdmins[0],forward, point[0]);
-	VectorMA(point[0], holdmins[1],right, point[0]);
-
-	VectorMA(self->s.origin, holdmaxs[0],forward, point[1]);
-	VectorMA(point[1], holdmaxs[1],right, point[1]);
-
-	VectorMA(self->s.origin, holdmins[0],forward, point[2]);
-	VectorMA(point[2], holdmaxs[1],right, point[2]);
-
-	VectorMA(self->s.origin, holdmaxs[0],forward, point[3]);
-	VectorMA(point[3], holdmins[1],right, point[3]);
-
-	minpoint[0] = point[0][0];
-	minpoint[1] = point[0][1];
-
-	maxpoint[0] = point[0][0];
-	maxpoint[1] = point[0][1];
-
-	// Find max and min point
-	for (i=0;i<4;++i)
-	{
-		if (point[i][0] < minpoint[0])
-			minpoint[0] = point[i][0];
-
-		if (point[i][1] < minpoint[1])
-			minpoint[1] = point[i][1];
-
-
-		if (point[i][0] > maxpoint[0])
-			maxpoint[0] = point[i][0];
-
-		if (point[i][1] > maxpoint[1])
-			maxpoint[1] = point[i][1];
-
-	}
-
-	scale = AVG_VEC3T(self->rrs.scale);
-	if (scale == 0)
-		scale = 1;
-
-	self->mins[0] = (minpoint[0] - self->s.origin[0]) * scale;
-	self->mins[1] = (minpoint[1] - self->s.origin[1]) * scale;
-	self->mins[2] = self->mins[2] * scale;
-
-	self->maxs[0] = (maxpoint[0] - self->s.origin[0]) * scale;
-	self->maxs[1] = (maxpoint[1] - self->s.origin[1]) * scale;
-	self->maxs[2] = self->maxs[2] * scale;
-}
-
-/*--------------------------------------
- It is assumed all bounding boxes for objects were initially implimented as if the objects
- yaw was 0
-----------------------------------------*/
-void BboxYawAndScaleAndMoveUp(edict_t *self)
-{
-	vec3_t holdmins,holdmaxs;
-	vec3_t	forward, right;
-	vec3_t point[4],minpoint,maxpoint;
-	int i;
-	float scale;
-
-	VectorCopy(self->mins, holdmins);
-	VectorCopy(self->maxs, holdmaxs);
-
-	AngleVectors(self->s.angles,forward, right,NULL);
-
-	VectorMA(self->s.origin, holdmins[0],forward, point[0]);
-	VectorMA(point[0], holdmins[1],right, point[0]);
-
-	VectorMA(self->s.origin, holdmaxs[0],forward, point[1]);
-	VectorMA(point[1], holdmaxs[1],right, point[1]);
-
-	VectorMA(self->s.origin, holdmins[0],forward, point[2]);
-	VectorMA(point[2], holdmaxs[1],right, point[2]);
-
-	VectorMA(self->s.origin, holdmaxs[0],forward, point[3]);
-	VectorMA(point[3], holdmins[1],right, point[3]);
-
-	minpoint[0] = point[0][0];
-	minpoint[1] = point[0][1];
-
-	maxpoint[0] = point[0][0];
-	maxpoint[1] = point[0][1];
-
-	// Find max and min point
-	for (i=0;i<4;++i)
-	{
-		if (point[i][0] < minpoint[0])
-			minpoint[0] = point[i][0];
-
-		if (point[i][1] < minpoint[1])
-			minpoint[1] = point[i][1];
-
-
-		if (point[i][0] > maxpoint[0])
-			maxpoint[0] = point[i][0];
-
-		if (point[i][1] > maxpoint[1])
-			maxpoint[1] = point[i][1];
-
-	}
-
-	scale = AVG_VEC3T(self->rrs.scale);
-	if (scale == 0)
-		scale = 1;
-
-	self->mins[0] = (minpoint[0] - self->s.origin[0]) * scale;
-	self->mins[1] = (minpoint[1] - self->s.origin[1]) * scale;
-	self->mins[2] = self->mins[2] * scale;
-
-	self->maxs[0] = (maxpoint[0] - self->s.origin[0]) * scale;
-	self->maxs[1] = (maxpoint[1] - self->s.origin[1]) * scale;
-	self->maxs[2] = self->maxs[2] * scale;
-}
-
 /*
  * QUAKED obj_andwallhanging (1 .5 0) ( 0 -19 -24) (4 19 24) NODAMAGE STOPMOVE
  *
@@ -366,7 +234,7 @@ SP_obj_material(edict_t *self)
 
 	self->msgHandler = DefaultMsgHandler;
 	self->clipmask = MASK_MONSTERSOLID;
-	BboxYawAndScale(self);
+	monster_sync_scale_mins_maxs(self);
 
 	if (!(self->spawnflags & OBJ_STOPMOVE))
 	{
@@ -1457,7 +1325,7 @@ SP_obj_seasonglobe(edict_t *bottom)
 	bottom->movetype = MOVETYPE_NONE;
 	bottom->solid = SOLID_BBOX;
 	bottom->s.frame = 1;
-	BboxYawAndScale(bottom);
+	monster_sync_scale_mins_maxs(bottom);
 	bottom->targetname = "globebottom";
 	bottom->use = globebottom_use;
 	bottom->yaw_speed = 2.5;
@@ -1475,7 +1343,7 @@ SP_obj_seasonglobe(edict_t *bottom)
 	top->s.modelindex = gi.modelindex("models/objects/globe/globetop/tris.fm");
 	top->s.frame = 1;
 	VectorSet(top->rrs.scale, 1.75, 1.75, 1.75);
-	BboxYawAndScale(top);
+	monster_sync_scale_mins_maxs(top);
 
 	bottom->spawnflags |= OBJ_STOPMOVE;
 	top->targetname = "globetop";
@@ -1550,7 +1418,7 @@ SP_obj_tree2(edict_t *self)
 	VectorCopy(self->rrs.scale, moss->rrs.scale);
 	moss->s.renderfx |= RF_TRANSLUCENT;
 
-	BboxYawAndScale(moss);
+	monster_sync_scale_mins_maxs(moss);
 	gi.linkentity(moss);
 
 	self->target_ent = moss;
@@ -1578,7 +1446,7 @@ SP_obj_tree3(edict_t *self)
 	VectorCopy(self->rrs.scale, moss->rrs.scale);
 	moss->s.renderfx |= RF_TRANSLUCENT;
 
-	BboxYawAndScale(moss);
+	monster_sync_scale_mins_maxs(moss);
 	gi.linkentity(moss);
 
 	self->target_ent = moss;
@@ -1605,7 +1473,7 @@ SP_obj_treetall(edict_t *self)
 	moss->solid = SOLID_NOT;
 	moss->s.renderfx |= RF_TRANSLUCENT;
 	VectorCopy(self->rrs.scale, moss->rrs.scale);
-	BboxYawAndScale(moss);
+	monster_sync_scale_mins_maxs(moss);
 	gi.linkentity(moss);
 
 	self->target_ent = moss;
@@ -2556,7 +2424,7 @@ SP_obj_venusflytrap(edict_t *self)
 	leaves->movetype = MOVETYPE_NONE;
 	leaves->solid = SOLID_NOT;
 	leaves->s.modelindex = gi.modelindex("models/objects/plants/v-plant/tris.fm");
-	BboxYawAndScale(leaves);
+	monster_sync_scale_mins_maxs(leaves);
 	leaves->s.angles[YAW] = self->s.angles[YAW];
 	gi.linkentity(leaves);
 
@@ -2694,7 +2562,7 @@ SP_obj_spellbook(edict_t *self)
 	beam->movetype = MOVETYPE_NONE;
 	beam->solid = SOLID_NOT;
 	beam->s.modelindex = gi.modelindex("models/objects/spellbook/beam/tris.fm");
-	BboxYawAndScale(beam);
+	monster_sync_scale_mins_maxs(beam);
 	beam->s.angles[YAW] = self->s.angles[YAW];
 	gi.linkentity(beam);
 
@@ -2793,7 +2661,7 @@ statue_sithraguard_use(edict_t *self, edict_t *other, edict_t *activator)
 	shield->movetype = MOVETYPE_NONE;
 	shield->solid = SOLID_NOT;
 
-	BboxYawAndScale(shield);
+	monster_sync_scale_mins_maxs(shield);
 	gi.linkentity(shield);
 }
 
@@ -3087,7 +2955,7 @@ SP_obj_biotank(edict_t *self)
 		self->s.sound_data = (255 & ENT_VOL_MASK) | ATTN_STATIC;
 	}
 
-	BboxYawAndScale(fish);
+	monster_sync_scale_mins_maxs(fish);
 	fish->s.angles[YAW] = self->s.angles[YAW];
 
 	gi.linkentity(fish);
@@ -3113,7 +2981,7 @@ SP_obj_hangingdude(edict_t *self)
 	self->solid = SOLID_BBOX;
 	self->spawnflags |= OBJ_STOPMOVE;
 	self->s.frame = 0;
-	BboxYawAndScale(self);
+	monster_sync_scale_mins_maxs(self);
 	self->targetname = "guy1";
 	gi.linkentity(self);
 
@@ -3127,7 +2995,7 @@ SP_obj_hangingdude(edict_t *self)
 	VectorSet(ring->mins, -3, -20, -55);
 	VectorSet(ring->maxs,  3,  20,  55);
 
-	BboxYawAndScale(ring);
+	monster_sync_scale_mins_maxs(ring);
 	gi.linkentity(ring);
 }
 
@@ -3176,7 +3044,7 @@ SP_obj_hanging_ogle(edict_t *self)
 	ring->solid = SOLID_NOT;
 	ring->spawnflags |= OBJ_STOPMOVE | OBJ_NODAMAGE;
 
-	BboxYawAndScale(ring);
+	monster_sync_scale_mins_maxs(ring);
 	gi.linkentity(ring);
 
 	self->target_ent = ring;
@@ -3431,7 +3299,7 @@ SP_obj_fishhead2(edict_t *self)
 	self->solid = SOLID_BBOX;
 	self->clipmask = MASK_MONSTERSOLID;
 
-	BboxYawAndScale(self);
+	monster_sync_scale_mins_maxs(self);
 
 	gi.linkentity(self);
 }

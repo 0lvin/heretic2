@@ -235,17 +235,17 @@ void *RestoreObject(FILE *FH, RestoreList_t *RestoreList, void *Data)
 
 //==========================================================================
 
-void ReadEnt(edict_t **to,FILE *FH)
+void ReadEnt(edict_t **to, FILE *FH)
 {
 	int index;
 	fread(&index, 1, sizeof(index), FH);
 	if (index<0||index>=globals.num_edicts)
 	{
 		assert(index==-1); //else invalid edict number
-		*to=0;
+		*to = NULL;
 	}
 	else
-		*to=g_edicts+index;
+		*to = g_edicts + index;
 }
 
 void WriteEnt(edict_t **to,FILE *FH)

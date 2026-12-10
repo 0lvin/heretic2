@@ -239,12 +239,14 @@ void c_character_init(edict_t *self,int classId)
 	self->s.modelindex = classStatics[classId].resInfo->modelIndex;
 
 	if (!monster_start(self))
+	{
 		return;						// Failed initialization
+	}
 
 	self->msgHandler = DefaultMsgHandler;
 	self->think = walkmonster_start_go;
 
-	self->viewheight = self->maxs[2]*0.8;
+	self->viewheight = self->maxs[2] * 0.8;
 
 	if (!self->health)
 	{
@@ -281,8 +283,6 @@ void c_character_init(edict_t *self,int classId)
 		self->solid=SOLID_BBOX;
 		self->movetype = MOVETYPE_STEP;
 	}
-
-	BboxYawAndScale(self);
 
 	//set up my mood function
 	MG_InitMoods(self);

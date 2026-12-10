@@ -51,7 +51,7 @@ LightInit(edict_t *self)
 	self->classID = CID_LIGHT;
 	self->takedamage = DAMAGE_NO;
 
-	BboxYawAndScale(self);
+	monster_sync_scale_mins_maxs(self);
 
 	gi.linkentity(self);
 }

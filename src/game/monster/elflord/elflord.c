@@ -794,6 +794,11 @@ Celestial Watcher
 */
 void SP_monster_elflord (edict_t *self)
 {
+	VectorSet(self->mins, -24, -24, -64);
+	VectorSet(self->maxs,  24,  24, 16);
+	self->monsterinfo.scale = 1.0;
+	VectorSet(self->rrs.scale, 1.0, 1.0, 1.0);
+
 	// Generic Monster Initialization
 	flymonster_start(self);
 
@@ -816,9 +821,6 @@ void SP_monster_elflord (edict_t *self)
 	self->gib = GIB_ORGANIC;
 	self->solid=SOLID_BBOX;
 
-	VectorSet(self->mins, -24, -24, -64);
-	VectorSet(self->maxs,  24,  24, 16);
-
 	VectorClear(self->velocity);
 
 	self->s.modelindex = classStatics[CID_ELFLORD].resInfo->modelIndex;
@@ -827,11 +829,10 @@ void SP_monster_elflord (edict_t *self)
 	self->pre_think = elflord_PreThink;
 	self->s.skinnum = 0;
 	self->monsterinfo.scale = 2.0;
+	VectorSet(self->rrs.scale, 2.0, 2.0, 2.0);
 
 	self->count = 1;
 	self->monsterinfo.otherenemyname = "player";
-
-	VectorSet(self->rrs.scale, 2.0, 2.0, 2.0);
 
 	G_QPostMessage(self, MSG_STAND, PRI_DIRECTIVE, NULL);
 

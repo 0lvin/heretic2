@@ -14,9 +14,6 @@
 #include "victimssithra.h"
 #include "../ai.h"
 
-
-void BboxYawAndScale(edict_t *self);
-
 /*----------------------------------------------------------------------
   victimSsithra Base Info
 -----------------------------------------------------------------------*/

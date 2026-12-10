@@ -8,7 +8,7 @@
 #include "header/local.h"
 #include "common/h2rand.h"
 
-void BboxYawAndScale(edict_t *self);
+void monster_sync_scale_mins_maxs(edict_t *self);
 
 void waterdrip_go(edict_t *self)
 {

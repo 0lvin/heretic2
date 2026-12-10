@@ -1742,24 +1742,65 @@ monster_dynamic_attack(edict_t *self)
 	monster_dynamic_action(self, "attack", -1);
 }
 
+/*--------------------------------------
+ It is assumed all bounding boxes for objects were initially implimented as if the objects
+ yaw was 0
+----------------------------------------*/
 void
 monster_sync_scale_mins_maxs(edict_t *self)
 {
-	size_t i;
+	vec3_t holdmins,holdmaxs;
+	vec3_t forward, right;
+	vec3_t point[4],minpoint,maxpoint;
+	int i;
 
-	if (!self)
+	VectorCopy(self->mins, holdmins);
+	VectorCopy(self->maxs, holdmaxs);
+
+	AngleVectors(self->s.angles, forward, right,NULL);
+
+	VectorMA(self->s.origin, holdmins[0], forward, point[0]);
+	VectorMA(point[0], holdmins[1],right, point[0]);
+
+	VectorMA(self->s.origin, holdmaxs[0], forward, point[1]);
+	VectorMA(point[1], holdmaxs[1],right, point[1]);
+
+	VectorMA(self->s.origin, holdmins[0], forward, point[2]);
+	VectorMA(point[2], holdmaxs[1],right, point[2]);
+
+	VectorMA(self->s.origin, holdmaxs[0], forward, point[3]);
+	VectorMA(point[3], holdmins[1],right, point[3]);
+
+	minpoint[0] = point[0][0];
+	minpoint[1] = point[0][1];
+
+	maxpoint[0] = point[0][0];
+	maxpoint[1] = point[0][1];
+
+	// Find max and min point
+	for (i = 0; i < 4;++i)
 	{
-		return;
+		if (point[i][0] < minpoint[0])
+			minpoint[0] = point[i][0];
+
+		if (point[i][1] < minpoint[1])
+			minpoint[1] = point[i][1];
+
+
+		if (point[i][0] > maxpoint[0])
+			maxpoint[0] = point[i][0];
+
+		if (point[i][1] > maxpoint[1])
+			maxpoint[1] = point[i][1];
 	}
 
-	for (i = 0; i < 3; i++)
-	{
-		if (self->rrs.scale[i] > 0 && self->rrs.scale[i] != 1.0)
-		{
-			self->mins[i] *= self->rrs.scale[i];
-			self->maxs[i] *= self->rrs.scale[i];
-		}
-	}
+	self->mins[0] = (minpoint[0] - self->s.origin[0]) * self->rrs.scale[0];
+	self->mins[1] = (minpoint[1] - self->s.origin[1]) * self->rrs.scale[1];
+	self->mins[2] *= self->rrs.scale[2];
+
+	self->maxs[0] = (maxpoint[0] - self->s.origin[0]) * self->rrs.scale[0];
+	self->maxs[1] = (maxpoint[1] - self->s.origin[1]) * self->rrs.scale[1];
+	self->maxs[2] *= self->rrs.scale[2];
 }
 
 void
