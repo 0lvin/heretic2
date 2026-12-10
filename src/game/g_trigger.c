@@ -1553,10 +1553,17 @@ TrigPushStaticsInit()
 }
 
 /*
- * QUAKED trigger_push (.5 .5 .5) ? PUSH_ONCE
+ * QUAKED trigger_push (.5 .5 .5) ? PUSH_ONCE PUSH_PLUS SILENT START_OFF CLIP
+ *
  * Pushes the player
  *
  * "speed"		defaults to 1000
+ * angle - the angle to push the player along the X,Y
+ * zangle - the up direction to push the player (0 is straight up, 180 is straight down)
+ *
+ * If targeted, it will toggle on and off when used.
+ *
+ * FORCE_ONCE - pushes once and then goes away
  */
 static void
 trigger_effect(edict_t *self)
@@ -1649,18 +1656,6 @@ trigger_push_use(edict_t *self, edict_t *other /* unused */, edict_t *activator 
 	gi.linkentity(self);
 }
 
-/*
- * QUAKED trigger_push (.5 .5 .5) ? FORCE_ONCE
- *
- * Pushes the player
- * "speed"		defaults to 1000
- * angle - the angle to push the player along the X,Y
- * zangle - the up direction to push the player (0 is straight up, 180 is straight down)
- *
- * If targeted, it will toggle on and off when used.
- *
- * FORCE_ONCE - pushes once and then goes away
- */
 void
 SP_trigger_push(edict_t *self)
 {
@@ -1880,6 +1875,7 @@ trigger_gravity_use(edict_t *self, edict_t *other /* unused */, edict_t *activat
 
 /*
  * QUAKED trigger_gravity (.5 .5 .5) ?
+ *
  * Changes the touching entites gravity to
  * the value of "gravity".  1.0 is standard
  * gravity for the level.
