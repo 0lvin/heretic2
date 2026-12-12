@@ -26,7 +26,7 @@
 // Maceball think
 // ****************************************************************************
 
-void MaceballThink(edict_t *self)
+static void MaceballThink(edict_t *self)
 {
 	vec3_t movevect;
 	qboolean killme=false;
@@ -96,7 +96,7 @@ static vec3_t BoxNormals[6] =
 	{ -1.0, 0.0, 0.0 },		// back
 };
 
-void GetCollisionPoint(vec3_t velocity, vec3_t origin, vec_t size, vec3_t point)
+static void GetCollisionPoint(vec3_t velocity, vec3_t origin, vec_t size, vec3_t point)
 {
 	int		maxn = 1;
 	int		i;
@@ -115,7 +115,7 @@ void GetCollisionPoint(vec3_t velocity, vec3_t origin, vec_t size, vec3_t point)
 	VectorMA(origin, size, BoxNormals[maxn], point);
 }
 
-void MaceballBounce(edict_t *self, trace_t *trace)
+static void MaceballBounce(edict_t *self, trace_t *trace)
 {
 	vec3_t		point;
 

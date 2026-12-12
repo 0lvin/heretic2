@@ -79,7 +79,7 @@ int insert_buoy(edict_t *self)
 	return buoy->id;
 }
 
-void assign_nextbuoy(edict_t *self, edict_t *ent)
+static void assign_nextbuoy(edict_t *self, edict_t *ent)
 {
 	buoy_t	*buoy = &level.buoy_list[self->count];
 	int i;
@@ -105,7 +105,7 @@ void assign_nextbuoy(edict_t *self, edict_t *ent)
 	return;
 }
 
-void assign_jumpbuoy(edict_t *self, edict_t *ent)
+static void assign_jumpbuoy(edict_t *self, edict_t *ent)
 {//self is supposed to make monsters jump at ent
 	buoy_t	*buoy = &level.buoy_list[self->count];
 
@@ -551,7 +551,7 @@ void SP_info_buoy(edict_t *self)
 	gi.linkentity(self);
 }
 
-qboolean check_buoy_path(edict_t *self, int lb_id, int sb_id, int fb_id)
+static qboolean check_buoy_path(edict_t *self, int lb_id, int sb_id, int fb_id)
 {
 	buoy_t		*check_buoy = NULL;
 	buoy_t		*last_buoy, *start_buoy, *final_buoy;
@@ -666,7 +666,7 @@ qboolean check_buoy_path(edict_t *self, int lb_id, int sb_id, int fb_id)
 	return false;
 }
 
-buoy_t	*find_next_buoy_2(edict_t *self, int sb_id, int fb_id)
+static buoy_t	*find_next_buoy_2(edict_t *self, int sb_id, int fb_id)
 {
 	buoy_t		*check_buoy = NULL, *save_buoy = NULL, *start_buoy, *final_buoy;
 	int			i, branch;

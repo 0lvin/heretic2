@@ -72,7 +72,7 @@ void morcalavin_end_retort(edict_t *self)
 	SetAnim(self, ANIM_WALK);
 }
 
-void morcalavin_check_lightning2(edict_t *self)
+static void morcalavin_check_lightning2(edict_t *self)
 {
 	vec3_t	vel, org, org2;
 	float	dist;
@@ -162,7 +162,7 @@ void morcalavin_big_shot( edict_t *self )
 	morcalavin_proj_track
 -----------------------------------------------*/
 
-void morcalavin_proj_track( edict_t *self )
+static void morcalavin_proj_track( edict_t *self )
 {
 	vec3_t olddir, newdir, huntdir;
 	float oldvelmult , newveldiv, speed_mod;
@@ -467,7 +467,7 @@ void morcalavin_check_lightning(edict_t *self)
 	self->nextthink = level.time + 0.1;
 }
 
-void morcalavin_missile_update(edict_t *self)
+static void morcalavin_missile_update(edict_t *self)
 {
 	vec3_t	vf, vr, endpos;
 
@@ -776,7 +776,7 @@ void morcalavin_taunt_shot(edict_t *self)
 	gi.linkentity(proj);
 }
 
-void morcalavin_phase_out (edict_t *self)
+static void morcalavin_phase_out (edict_t *self)
 {
 	int	interval = 40;
 
@@ -794,7 +794,7 @@ void morcalavin_phase_out (edict_t *self)
 	}
 }
 
-void morcalavin_phase_in (edict_t *self)
+static void morcalavin_phase_in (edict_t *self)
 {
 	int	interval = 12;
 
@@ -832,7 +832,7 @@ void morcalavin_init_phase_out (edict_t *self)
 	self->svflags |= SVF_NO_AUTOTARGET;
 }
 
-void morcalavin_init_phase_in (edict_t *self)
+static void morcalavin_init_phase_in (edict_t *self)
 {
 	self->pre_think = morcalavin_phase_in;
 	self->next_pre_think = level.time + FRAMETIME;
@@ -844,14 +844,14 @@ void morcalavin_init_phase_in (edict_t *self)
 
 */
 
-void mork_laugh (edict_t *self)
+static void mork_laugh (edict_t *self)
 {
 	gi.sound(self, CHAN_VOICE, sounds[SND_LAUGH], 1, ATTN_NONE, 0);
 	self->post_think = NULL;
 	self->next_post_think = -1;
 }
 
-void mork_check_killed_enemy(edict_t *attacker)
+static void mork_check_killed_enemy(edict_t *attacker)
 {
 	if (attacker->enemy && attacker->enemy->health<=0)
 	{
@@ -930,7 +930,7 @@ void projectile_homethink (edict_t *self)
 			morcalavin_proj1_think
 -----------------------------------------------*/
 
-void morcalavin_proj1_think( edict_t *self )
+static void morcalavin_proj1_think( edict_t *self )
 {
 	if (clear_visible(self, self->enemy))
 		projectile_homethink(self);
@@ -942,7 +942,7 @@ void morcalavin_proj1_think( edict_t *self )
 			morcalavin_proj1_blocked
 -----------------------------------------------*/
 
-void beam_blocked( edict_t *self, trace_t *trace )
+static void beam_blocked( edict_t *self, trace_t *trace )
 {
 	if (trace->ent->takedamage )
 	{
@@ -970,7 +970,7 @@ void beam_blocked( edict_t *self, trace_t *trace )
 	G_SetToFree(self);
 }
 
-void beam_think (edict_t *self)
+static void beam_think (edict_t *self)
 {
 	self->think = NULL;
 	self->nextthink = -1;
@@ -1225,7 +1225,7 @@ void morcalavin_idle(edict_t *self)
 	morcalavin_death
 -----------------------------------------------*/
 
-void morcalavin_death( edict_t *self, G_Message_t *msg )
+static void morcalavin_death( edict_t *self, G_Message_t *msg )
 {
 	self->monsterinfo.stepState++;
 }
@@ -1259,7 +1259,7 @@ void morcalavin_hurtidle( edict_t *self)
 -----------------------------------------------*/
 
 
-void morcalavin_evade( edict_t *self, G_Message_t *msg )
+static void morcalavin_evade( edict_t *self, G_Message_t *msg )
 {
 	//FIXME: Make him do something smart here...
 }
@@ -1268,7 +1268,7 @@ void morcalavin_evade( edict_t *self, G_Message_t *msg )
 				morcalavin_stand
 -----------------------------------------------*/
 
-void morcalavin_stand(edict_t *self, G_Message_t *msg)
+static void morcalavin_stand(edict_t *self, G_Message_t *msg)
 {
 	if (self->health <= 0)
 		return;
@@ -1342,7 +1342,7 @@ void mork_ai_run (edict_t *self, float dist)
 	}
 }
 
-void morcalavin_run(edict_t *self, G_Message_t *msg)
+static void morcalavin_run(edict_t *self, G_Message_t *msg)
 {//if can't move, go into a float for a bit
 
 	if (self->health <= 0)
@@ -1379,7 +1379,7 @@ void morcalavin_run(edict_t *self, G_Message_t *msg)
 		SetAnim(self, ANIM_WALK);
 }
 
-void morcalavin_rush(edict_t *self, G_Message_t *msg)
+static void morcalavin_rush(edict_t *self, G_Message_t *msg)
 {
 //	self->gravity = 0.0f;
 	SetAnim(self, ANIM_FLY);
@@ -1395,7 +1395,7 @@ enum
 } morcalavin_attackID_t; // jmarshall: this was }; morcalavin_attackID_t;, which meant
 						 // this enum name was not attached to this enum.
 
-void morcalavin_missile( edict_t *self, G_Message_t *msg)
+static void morcalavin_missile( edict_t *self, G_Message_t *msg)
 {
 	int chance = irand(0, 100);
 
@@ -1426,7 +1426,7 @@ void morcalavin_missile( edict_t *self, G_Message_t *msg)
 	}
 }
 
-void morcalavin_melee( edict_t *self, G_Message_t *msg)
+static void morcalavin_melee( edict_t *self, G_Message_t *msg)
 {
 	SetAnim(self, ANIM_ATTACK1);
 }
@@ -1517,7 +1517,7 @@ void morcalavin_fade_out(edict_t *self)
 	SetAnim(self, ANIM_FLOAT);
 }
 
-qboolean morcalavin_choose_teleport_destination(edict_t *self)
+static qboolean morcalavin_choose_teleport_destination(edict_t *self)
 {
 	vec3_t	teleport_angles, forward, endpos, startpos;
 	trace_t trace;
@@ -1574,7 +1574,7 @@ qboolean morcalavin_choose_teleport_destination(edict_t *self)
 }
 
 //Teleport in and attack the player quickly, before fading out again
-void morcalavin_teleport_attack(edict_t *self)
+static void morcalavin_teleport_attack(edict_t *self)
 {
 	int chance;
 
@@ -1619,7 +1619,7 @@ void morcalavin_teleport_attack(edict_t *self)
 	}
 }
 
-void morcalavin_postthink(edict_t *self)
+static void morcalavin_postthink(edict_t *self)
 {
 	int chance;
 
@@ -1762,7 +1762,7 @@ void morcalavin_postthink(edict_t *self)
 	self->next_post_think = level.time + 0.05;
 }
 
-void
+static void
 morcalavin_resist_death (edict_t *self, edict_t *inflictor, edict_t *attacker, int damage, const vec3_t point)
 {
 	vec3_t	vf, vr, temp;
@@ -1892,7 +1892,7 @@ Morcalavin
 
 */
 
-void morcalavin_barrier_think(edict_t *self)
+static void morcalavin_barrier_think(edict_t *self)
 {
 	edict_t *owner = NULL;
 
@@ -1926,7 +1926,7 @@ void morcalavin_barrier_think(edict_t *self)
 	self->nextthink = level.time + 0.1;
 }
 
-void morcalavin_barrier_touch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
+static void morcalavin_barrier_touch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
 {
 	vec3_t	vel;
 
@@ -1963,7 +1963,7 @@ void morcalavin_barrier_touch(edict_t *self, edict_t *other, const cplane_t *pla
 	}
 }
 
-void morcalavin_barrier_use (edict_t *self, edict_t *other, edict_t *activator)
+static void morcalavin_barrier_use (edict_t *self, edict_t *other, edict_t *activator)
 {
 	//Become visible again
 	self->svflags &= ~SVF_NOCLIENT;

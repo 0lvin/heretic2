@@ -184,7 +184,7 @@ void seraph_sound_whip(edict_t *self)
 }
 
 //Become startled and look around
-void seraph_startle(edict_t *self)
+static void seraph_startle(edict_t *self)
 {
 	SetAnim(self, SERAPH_ANIM_STARTLE);
 }
@@ -276,7 +276,7 @@ void seraph_pause(edict_t *self)
 	}
 }
 
-void seraph_check_mood (edict_t *self, G_Message_t *msg)
+static void seraph_check_mood (edict_t *self, G_Message_t *msg)
 {
 	G_ParseMsgParms(msg, MSG_CHECK_MOOD_FORMAT, &self->ai_mood);
 
@@ -322,7 +322,7 @@ void seraph_enforce(edict_t *self)
 }
 
 //Check to see if you can make it to an idle ogle and scare them
-qboolean seraph_checkscare(edict_t *self, edict_t *ogle)
+static qboolean seraph_checkscare(edict_t *self, edict_t *ogle)
 {//FIX?  refers to goalentity
 	trace_t	trace;
 	vec3_t	sf, of, mins;
@@ -360,7 +360,7 @@ qboolean seraph_checkscare(edict_t *self, edict_t *ogle)
 }
 
 //Check the ogles and make sure their noses are to the grind stone
-void seraph_oversee(edict_t *self)
+static void seraph_oversee(edict_t *self)
 {
 	edict_t	*ogle;
 	ogle=NULL;
@@ -500,7 +500,7 @@ void seraph_strike(edict_t *self, float damage, float a, float b)
 */
 
 //Seraph has died
-void seraph_death_pain(edict_t *self, G_Message_t *msg)
+static void seraph_death_pain(edict_t *self, G_Message_t *msg)
 {
 	if (self->health < -80)
 	{
@@ -510,7 +510,7 @@ void seraph_death_pain(edict_t *self, G_Message_t *msg)
 
 }
 
-void seraph_dropweapon (edict_t *self);
+static void seraph_dropweapon (edict_t *self);
 void seraph_death(edict_t *self, G_Message_t *msg)
 {
 	edict_t	*targ, *inflictor, *attacker;
@@ -572,7 +572,7 @@ void seraph_death(edict_t *self, G_Message_t *msg)
 }
 
 //Check to see if the Seraph is already standing, if not, transition into it
-void seraph_stand(edict_t *self, G_Message_t *msg)
+static void seraph_stand(edict_t *self, G_Message_t *msg)
 {
 	if (self->curAnimID == SERAPH_ANIM_READY2IDLE)
 		SetAnim(self, SERAPH_ANIM_STAND1);
@@ -581,7 +581,7 @@ void seraph_stand(edict_t *self, G_Message_t *msg)
 }
 
 //Classic run-attack function
-void seraph_run(edict_t *self, G_Message_t *msg)
+static void seraph_run(edict_t *self, G_Message_t *msg)
 {
 	if (M_ValidTarget(self, self->enemy))
 	{
@@ -594,7 +594,7 @@ void seraph_run(edict_t *self, G_Message_t *msg)
 }
 
 //Classic melee attack function
-void seraph_melee(edict_t *self, G_Message_t *msg)
+static void seraph_melee(edict_t *self, G_Message_t *msg)
 {
 	vec3_t	attackVel, vf;
 	float	dist;
@@ -641,7 +641,7 @@ void seraph_melee(edict_t *self, G_Message_t *msg)
 }
 
 //Take pain
-void seraph_pain(edict_t *self, G_Message_t *msg)
+static void seraph_pain(edict_t *self, G_Message_t *msg)
 {
 	edict_t	*targ, *attacker;
 	int	temp, damage, soundID;
@@ -679,7 +679,7 @@ void seraph_pain(edict_t *self, G_Message_t *msg)
 }
 
 
-qboolean seraphAlerted (edict_t *self, alertent_t *alerter, edict_t *enemy)
+static qboolean seraphAlerted (edict_t *self, alertent_t *alerter, edict_t *enemy)
 {
 	if (self->alert_time < level.time)
 	{//not startled already
@@ -745,7 +745,7 @@ void seraph_back (edict_t *self, float dist)
 	}
 }
 
-qboolean canthrownode_so (edict_t *self, int BP, int *throw_nodes)
+static qboolean canthrownode_so (edict_t *self, int BP, int *throw_nodes)
 {//see if it's on, if so, add it to throw_nodes
 	//turn it off on thrower
 	if (!(self->s.fmnodeinfo[BP].flags & FMNI_NO_DRAW))
@@ -778,7 +778,7 @@ void seraph_dropweapon (edict_t *self)
 	}
 }
 
-void seraph_dismember(edict_t *self, int damage, int HitLocation)
+static void seraph_dismember(edict_t *self, int damage, int HitLocation)
 {
 	int			throw_nodes = 0;
 	vec3_t		gore_spot, right;
@@ -932,7 +932,7 @@ void seraph_dismember(edict_t *self, int damage, int HitLocation)
 		SetAnim(self, SERAPH_ANIM_BACKUP);
 }
 
-void ser_ovl_SightSound(edict_t *self, G_Message_t *Msg)
+static void ser_ovl_SightSound(edict_t *self, G_Message_t *Msg)
 {
 	gi.sound(self, CHAN_VOICE, sounds[irand(SND_SIGHT1, SND_SIGHT3)], 1, ATTN_NORM, 0);
 }

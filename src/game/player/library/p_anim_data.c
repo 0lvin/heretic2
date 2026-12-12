@@ -4138,7 +4138,7 @@ static panimframe_t player_frames_fallrightend[] =
 };
 panimmove_t player_move_fallrightend = {10, player_frames_fallrightend, PlayerAnimLowerUpdate};
 
-void PlayerSetDead(playerinfo_t *playerinfo)
+static void PlayerSetDead(playerinfo_t *playerinfo)
 {
 	playerinfo->deadflag = DEAD_DEAD;
 }

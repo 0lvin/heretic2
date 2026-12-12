@@ -25,7 +25,7 @@ void FireBlastStartThink(edict_t *self);
 // SpellCastBlast
 // ****************************************************************************
 
-edict_t *CreateFireBlast(vec3_t startpos, vec3_t angles, edict_t *owner, int health, float timestamp)
+static edict_t *CreateFireBlast(vec3_t startpos, vec3_t angles, edict_t *owner, int health, float timestamp)
 {
 	edict_t *wall;
 	short	angle_yaw, angle_pitch;
@@ -135,7 +135,7 @@ void FireBlastBlocked(edict_t *self, trace_t *trace)
 // FireBlast think
 // ****************************************************************************
 
-void FireBlastThink(edict_t *self)
+static void FireBlastThink(edict_t *self)
 {	// Check in the area and try to damage anything in the immediate area
 	edict_t *ent=NULL;
 	vec3_t min, max;
@@ -191,7 +191,7 @@ void FireBlastStartThink(edict_t *self)
 }
 
 
-void CastFireBlast(edict_t *caster, vec3_t startpos, vec3_t aimangles)
+static void CastFireBlast(edict_t *caster, vec3_t startpos, vec3_t aimangles)
 {
 	edict_t	*wall;
 	vec3_t	newpos, fwd;
@@ -228,7 +228,7 @@ void CastFireBlast(edict_t *caster, vec3_t startpos, vec3_t aimangles)
 void WallMissileBlocked(edict_t *self, trace_t *trace);
 void WallMissileStartThink(edict_t *self);
 
-edict_t *CreateFireWall(vec3_t startpos, vec3_t angles, edict_t *owner, int health, float timestamp, float sidespeed)
+static edict_t *CreateFireWall(vec3_t startpos, vec3_t angles, edict_t *owner, int health, float timestamp, float sidespeed)
 {
 	edict_t *wall;
 	vec3_t	right;
@@ -297,7 +297,7 @@ edict_t *CreateFireWall(vec3_t startpos, vec3_t angles, edict_t *owner, int heal
 // WallMissile touch
 // ****************************************************************************
 
-void WallMissileWormThink(edict_t *self)
+static void WallMissileWormThink(edict_t *self)
 {
 	T_DamageRadius(self, self->owner, self->owner, 64.0,
 			FIREWAVE_WORM_DAMAGE, FIREWAVE_WORM_DAMAGE, DAMAGE_FIRE, MOD_FIREWALL);
@@ -381,7 +381,7 @@ void WallMissileBlocked(edict_t *self, trace_t *trace)
 // WallMissile think
 // ****************************************************************************
 
-void WallMissileThink(edict_t *self)
+static void WallMissileThink(edict_t *self)
 {	// Check in the area and try to damage anything in the immediate area
 	edict_t *ent=NULL, *worm;
 	vec3_t	min, max;
@@ -449,7 +449,7 @@ void WallMissileStartThink(edict_t *self)
 }
 
 
-void CastFireWall(edict_t *caster, vec3_t startpos, vec3_t aimangles)
+static void CastFireWall(edict_t *caster, vec3_t startpos, vec3_t aimangles)
 {	// Big wall is powered up
 	edict_t	*wall;
 	vec3_t	fwd, right, spawnpos;

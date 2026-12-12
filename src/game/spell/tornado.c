@@ -92,7 +92,7 @@ static void TornadoThink(edict_t *self)
 }
 
 // times up, create the tornado effect
-void create_tornado(edict_t *tornado)
+static void create_tornado(edict_t *tornado)
 {
 	int	flags = 0;
 
@@ -189,13 +189,13 @@ void SpellCastDropTornado(edict_t *caster, vec3_t startpos, vec3_t aimangles, ve
 // ****************************************
 // Creation functions
 // ****************************************
-void tornboltInitThink(edict_t *self)
+static void tornboltInitThink(edict_t *self)
 {
 	self->svflags |= SVF_NOCLIENT;
 	self->think = NULL;
 }
 
-void Createtornbolt(edict_t *tornbolt)
+static void Createtornbolt(edict_t *tornbolt)
 {
 	tornbolt->s.effects |= EF_ALWAYS_ADD_EFFECTS;
 	tornbolt->svflags |= SVF_ALWAYS_SEND;
@@ -213,7 +213,7 @@ void Createtornbolt(edict_t *tornbolt)
 	tornbolt->clipmask = MASK_SHOT;
 }
 
-edict_t *tornboltReflect(edict_t *self, edict_t *other, vec3_t vel)
+static edict_t *tornboltReflect(edict_t *self, edict_t *other, vec3_t vel)
 {
 	edict_t	*tornbolt;
 

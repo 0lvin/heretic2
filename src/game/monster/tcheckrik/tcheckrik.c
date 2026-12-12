@@ -96,7 +96,7 @@ static ClassResourceInfo_t resInfo;
 /*-------------------------------------------------------------------------
 	plagueElf_c_anims
 -------------------------------------------------------------------------*/
-void insect_c_anims(edict_t *self, G_Message_t *msg)
+static void insect_c_anims(edict_t *self, G_Message_t *msg)
 {
 	int int_msg;
 	int curr_anim;
@@ -273,7 +273,7 @@ void insect_dead(edict_t *self)
 /*-------------------------------------------------------------------------
 	insect_death
 -------------------------------------------------------------------------*/
-void insect_random_death_sound (edict_t *self)
+static void insect_random_death_sound (edict_t *self)
 {
 	if (self->mass==MASS_TC_MALE)//irand(0,1))
 		gi.sound(self, CHAN_VOICE, Sounds[SND_DIEM], 1, ATTN_NORM, 0);
@@ -299,7 +299,7 @@ void insect_random_idle_sound (edict_t *self)
 	}
 }
 
-void M_MoveFrame (edict_t *self);
+static void M_MoveFrame (edict_t *self);
 void insect_dead_pain (edict_t *self, G_Message_t *msg)
 {
 	if (msg)
@@ -501,7 +501,7 @@ void insect_melee(edict_t *self, G_Message_t *msg)
 }
 */
 
-void insect_backpedal(edict_t *self, G_Message_t *msg)
+static void insect_backpedal(edict_t *self, G_Message_t *msg)
 {
 	if (M_ValidTarget(self, self->enemy))
 	{
@@ -549,7 +549,7 @@ void insect_melee(edict_t *self, G_Message_t *msg)
 		G_QPostMessage(self, MSG_STAND, PRI_DIRECTIVE, NULL);
 }
 
-void insect_missile(edict_t *self, G_Message_t *msg)
+static void insect_missile(edict_t *self, G_Message_t *msg)
 {
 	if (M_ValidTarget(self, self->enemy))
 	{
@@ -726,7 +726,7 @@ int Bit_for_MeshNode_tc [16] =
 	BIT_RLEG
 };
 
-qboolean canthrownode_tc (edict_t *self, int BP, int *throw_nodes)
+static qboolean canthrownode_tc (edict_t *self, int BP, int *throw_nodes)
 {//see if it's on, if so, add it to throw_nodes
 	//turn it off on thrower
 	if (!(self->s.fmnodeinfo[BP].flags & FMNI_NO_DRAW))
@@ -739,7 +739,7 @@ qboolean canthrownode_tc (edict_t *self, int BP, int *throw_nodes)
 	return false;
 }
 
-void insect_chicken (edict_t *self, int coward, int flee, float fleetime)
+static void insect_chicken (edict_t *self, int coward, int flee, float fleetime)
 {
 	float chance;
 
@@ -1088,7 +1088,7 @@ void insect_dismember(edict_t *self, int damage, int HitLocation)
 	}
 }
 
-void insect_random_pain_sound (edict_t *self)
+static void insect_random_pain_sound (edict_t *self)
 {
 	if (self->mass==MASS_TC_MALE)//irand(0,1))
 		gi.sound(self, CHAN_VOICE, Sounds[SND_PAINM], 1, ATTN_NORM, 0);
@@ -1278,7 +1278,7 @@ insect_pause(edict_t *self)
 	}
 }
 
-void insect_check_mood (edict_t *self, G_Message_t *msg)
+static void insect_check_mood (edict_t *self, G_Message_t *msg)
 {
 	G_ParseMsgParms(msg, MSG_CHECK_MOOD_FORMAT, &self->ai_mood);
 
@@ -1318,7 +1318,7 @@ void insect_run(edict_t *self, G_Message_t *msg)
 /*----------------------------------------------------------------------
   insect runorder - order the insect to choose an run animation
 -----------------------------------------------------------------------*/
-void insect_runorder(edict_t *self)
+static void insect_runorder(edict_t *self)
 {
 	G_QPostMessage(self, MSG_RUN, PRI_DIRECTIVE, NULL);
 }
@@ -1400,7 +1400,7 @@ void insectCheckLoop (edict_t *self, float frame)
 	self->monsterinfo.currframeindex = (int)frame;
 }
 
-void insect_jump (edict_t *self, G_Message_t *msg)
+static void insect_jump (edict_t *self, G_Message_t *msg)
 {
 	if (self->spawnflags&MSF_FIXED)
 	{

@@ -254,7 +254,7 @@ void G_PlayerActionShrineEffect(playerinfo_t *playerinfo)
 // Called from the random Shrine - which one do we want to do?
 // ************************************************************************************************
 
-void PlayerRandomShrineEffect(edict_t *self, int value)
+static void PlayerRandomShrineEffect(edict_t *self, int value)
 {
 	switch (value)
 	{
@@ -314,7 +314,7 @@ void PlayerRandomShrineEffect(edict_t *self, int value)
 // Wait till we can use this shrine again.
 // ************************************************************************************************
 
-void DelayThink(edict_t *self)
+static void DelayThink(edict_t *self)
 {
 	edict_t		*dest;
 	vec3_t		offset;
@@ -380,7 +380,7 @@ void DelayThink(edict_t *self)
 // Either kill or set this shrine node to unuseable for a while.
 // ************************************************************************************************
 
-void deal_with_shrine_node(edict_t *self)
+static void deal_with_shrine_node(edict_t *self)
 {
 	edict_t	*delay,*dest;
 	vec3_t	offset,offset2;
@@ -464,7 +464,7 @@ void deal_with_shrine_node(edict_t *self)
 	gi.CreateEffect(dest,FX_SHRINE_BALL_EXPLODE,CEF_OWNERS_ORIGIN,dest->s.origin,"db",offset2,(byte)(dest->style-1));
 }
 
-void shrine_restore_player(edict_t *other)
+static void shrine_restore_player(edict_t *other)
 {
 	// Stop us from being on fire.
 
@@ -506,7 +506,7 @@ void player_shrine_health_effect(edict_t *self)
 	gi.sound(self,CHAN_ITEM, gi.soundindex("items/shrine4.wav"), 1, ATTN_NORM, 0);
 }
 
-void shrine_heal_core(edict_t *self,edict_t *other)
+static void shrine_heal_core(edict_t *self,edict_t *other)
 {
 	if (other->deadflag != DEAD_NO)
 		return;
@@ -535,7 +535,7 @@ void shrine_heal_core(edict_t *self,edict_t *other)
 // Fire off a heal effect and give us some health.
 // ************************************************************************************************
 
-void shrine_heal_touch	(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
+static void shrine_heal_touch	(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
 {
 	// If we aren't a player, forget it.
 
@@ -614,7 +614,7 @@ void player_shrine_armor_silver_effect(edict_t *self)
 	gi.sound(self,CHAN_ITEM, gi.soundindex("items/shrine2.wav"), 1, ATTN_NORM, 0);
 }
 
-void shrine_armor_silver_core(edict_t *self,edict_t *other)
+static void shrine_armor_silver_core(edict_t *self,edict_t *other)
 {
 	if (other->deadflag != DEAD_NO)
 		return;
@@ -728,7 +728,7 @@ void player_shrine_armor_gold_effect(edict_t *self)
 	gi.sound(self,CHAN_ITEM, gi.soundindex("items/shrine2.wav"), 1, ATTN_NORM, 0);
 }
 
-void shrine_armor_gold_core(edict_t *self,edict_t *other)
+static void shrine_armor_gold_core(edict_t *self,edict_t *other)
 {
 	if (other->deadflag != DEAD_NO)
 		return;
@@ -845,7 +845,7 @@ void player_shrine_staff_effect(edict_t *self)
 
 }
 
-void shrine_staff_core(edict_t *self,edict_t *other)
+static void shrine_staff_core(edict_t *self,edict_t *other)
 {
 	if (other->deadflag != DEAD_NO)
 		return;
@@ -874,7 +874,7 @@ void shrine_staff_core(edict_t *self,edict_t *other)
 
 // Fire off an effect and give us a staff powerup.
 
-void shrine_staff_touch	(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
+static void shrine_staff_touch	(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
 {
 	// If we aren't a player, forget it.
 
@@ -953,7 +953,7 @@ void player_shrine_lungs_effect(edict_t *self)
 	gi.sound(self,CHAN_ITEM, gi.soundindex("items/shrine9.wav"), 1, ATTN_NORM, 0);
 }
 
-void shrine_lung_core(edict_t *self, edict_t *other)
+static void shrine_lung_core(edict_t *self, edict_t *other)
 {
 	if (other->deadflag != DEAD_NO)
 		return;
@@ -976,7 +976,7 @@ void shrine_lung_core(edict_t *self, edict_t *other)
 
 // Fire off an effect and give us lung power.
 
-void shrine_lung_touch	(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
+static void shrine_lung_touch	(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
 {
 	// If we aren't a player, forget it.
 
@@ -1092,7 +1092,7 @@ void shrine_light_core(edict_t *self, edict_t *other)
 
 // Fire off an effect and give us some light.
 
-void shrine_light_touch	(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
+static void shrine_light_touch	(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
 {
 	// If we aren't a player, forget it.
 
@@ -1171,7 +1171,7 @@ void player_shrine_mana_effect(edict_t *self)
 	gi.sound(self,CHAN_ITEM, gi.soundindex("items/shrine1.wav"), 1, ATTN_NORM, 0);
 }
 
-void shrine_mana_core(edict_t *self, edict_t *other)
+static void shrine_mana_core(edict_t *self, edict_t *other)
 {
 	if (other->deadflag != DEAD_NO)
 		return;
@@ -1195,7 +1195,7 @@ void shrine_mana_core(edict_t *self, edict_t *other)
 
 // We hit the mana shrine pad, give us some manna, do the animation.
 
-void shrine_mana_touch	(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
+static void shrine_mana_touch	(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
 {
 	// If we aren't a player, forget it.
 
@@ -1276,7 +1276,7 @@ void player_shrine_ghost_effect(edict_t *self)
 	gi.sound(self,CHAN_ITEM, gi.soundindex("items/shrine6.wav"), 1, ATTN_NORM, 0);
 }
 
-void shrine_ghost_core(edict_t *self,edict_t *other)
+static void shrine_ghost_core(edict_t *self,edict_t *other)
 {
 	if (other->deadflag != DEAD_NO)
 		return;
@@ -1305,7 +1305,7 @@ void shrine_ghost_core(edict_t *self,edict_t *other)
 
 // Fire off an effect and give us a ghosting for a while powerup.
 
-void shrine_ghost_touch	(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
+static void shrine_ghost_touch	(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
 {
 	// If we aren't a player, forget it.
 
@@ -1386,7 +1386,7 @@ void player_shrine_reflect_effect(edict_t *self)
 	gi.sound(self,CHAN_ITEM, gi.soundindex("items/shrine3.wav"), 1, ATTN_NORM, 0);
 }
 
-void shrine_reflect_core(edict_t *self, edict_t *other)
+static void shrine_reflect_core(edict_t *self, edict_t *other)
 {
 	if (other->deadflag != DEAD_NO)
 		return;
@@ -1418,7 +1418,7 @@ void shrine_reflect_core(edict_t *self, edict_t *other)
 
 // Fire off an effect and give us a reflecting for a while powerup.
 
-void shrine_reflect_touch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
+static void shrine_reflect_touch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
 {
 	// If we aren't a player, forget it.
 
@@ -1509,7 +1509,7 @@ void player_shrine_powerup_effect(edict_t *self)
 
 // Fire off an effect and give us a powerup for a while.
 
-void shrine_powerup_core (edict_t *self, edict_t *other)
+static void shrine_powerup_core (edict_t *self, edict_t *other)
 {
 	if (other->deadflag != DEAD_NO)
 		return;
@@ -1534,7 +1534,7 @@ void shrine_powerup_core (edict_t *self, edict_t *other)
 
 }
 
-void shrine_powerup_touch (edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
+static void shrine_powerup_touch (edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
 {
 	// If we aren't a player, forget it.
 
@@ -1617,7 +1617,7 @@ void player_shrine_speed_effect(edict_t *self)
 
 // Fire off an effect and give us double speed for a while
 
-void shrine_speed_core (edict_t *self, edict_t *other)
+static void shrine_speed_core (edict_t *self, edict_t *other)
 {
 	if (other->deadflag != DEAD_NO)
 		return;
@@ -1649,7 +1649,7 @@ void shrine_speed_core (edict_t *self, edict_t *other)
 
 }
 
-void shrine_speed_touch (edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
+static void shrine_speed_touch (edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
 {
 	// If we aren't a player, forget it.
 

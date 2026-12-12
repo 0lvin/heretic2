@@ -92,7 +92,7 @@ GetWorkLocations(vec3_t *work, vec3_t scale, vec3_t origin, vec_t angle, int Loc
 
 // Find the nearest point to point in the created table
 
-HitLocation_t GetNearestPoint(vec3_t *work, vec3_t point, int LocType)
+static HitLocation_t GetNearestPoint(vec3_t *work, vec3_t point, int LocType)
 {
 	int		i;
 	vec_t	dist;

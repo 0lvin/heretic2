@@ -123,7 +123,7 @@ static ClassResourceInfo_t resInfo;
 void tbeast_watch(edict_t *self, G_Message_t *msg);
 
 
-qboolean visible_to_client (edict_t *self)
+static qboolean visible_to_client (edict_t *self)
 {
 	edict_t *ent = NULL;
 	int		i;
@@ -160,7 +160,7 @@ qboolean visible_to_client (edict_t *self)
 	return false;
 }
 
-qboolean shoulder_room_ahead (edict_t *self)
+static qboolean shoulder_room_ahead (edict_t *self)
 {
 	vec3_t	mins, maxs, endpos, angles, forward;
 	trace_t	trace;
@@ -184,7 +184,7 @@ qboolean shoulder_room_ahead (edict_t *self)
 	return (true);
 }
 
-void tbeast_blocked (edict_t *self, trace_t *trace)
+static void tbeast_blocked (edict_t *self, trace_t *trace)
 {//fake_touch does all the actual damage, this is just a check for the charge stuff
 	vec3_t		start, forward, end, mins, maxs;
 	trace_t		tr;
@@ -309,7 +309,7 @@ void tbeast_charge (edict_t *self, float force)
 //----------------------------------------------------------------------
 //  TBeast Eat - decide which eating animations to use
 //----------------------------------------------------------------------
-void tbeast_eat(edict_t *self, G_Message_t *msg)
+static void tbeast_eat(edict_t *self, G_Message_t *msg)
 {
 	if (FindTarget(self))
 		return;
@@ -331,7 +331,7 @@ void tbeast_watch(edict_t *self, G_Message_t *msg)
 /*----------------------------------------------------------------------
   TBeast Stand  -decide which standing animations to use
 -----------------------------------------------------------------------*/
-void tbeast_stand(edict_t *self, G_Message_t *msg)
+static void tbeast_stand(edict_t *self, G_Message_t *msg)
 {
 	vec3_t	v;
 	float	len;
@@ -387,7 +387,7 @@ void tbeast_stand(edict_t *self, G_Message_t *msg)
 /*----------------------------------------------------------------------
   TBeast Walk -decide which walk animations to use
 -----------------------------------------------------------------------*/
-void tbeast_walk(edict_t *self, G_Message_t *msg)
+static void tbeast_walk(edict_t *self, G_Message_t *msg)
 {
 //	vec3_t	v;
 //	float	len;
@@ -419,7 +419,7 @@ void tbeast_walk(edict_t *self, G_Message_t *msg)
 	}
 }
 
-void tbeast_init_charge (edict_t *self)
+static void tbeast_init_charge (edict_t *self)
 {
 //	gi.dprintf("Beast CHARGE!\n");
 	if (!ahead(self, self->enemy) || !irand(0,3))
@@ -431,7 +431,7 @@ void tbeast_init_charge (edict_t *self)
 /*----------------------------------------------------------------------
   TBeast Melee - decide which melee animations to use
 -----------------------------------------------------------------------*/
-void tbeast_melee(edict_t *self, G_Message_t *msg)
+static void tbeast_melee(edict_t *self, G_Message_t *msg)
 {
 	vec3_t	v, melee_point, forward, up;
 	float	len, seperation;
@@ -499,7 +499,7 @@ void tbeast_melee(edict_t *self, G_Message_t *msg)
 		SetAnim(self, BEAST_ANIM_WALK);
 }
 
-void tbeast_start_charge(edict_t *self, G_Message_t *msg)
+static void tbeast_start_charge(edict_t *self, G_Message_t *msg)
 {
 	MG_ChangeYaw(self);
 	if (self->enemy->classID != CID_TCHECKRIK && ((irand(0, 1) && infront(self, self->enemy)) || ahead(self, self->enemy)) && shoulder_room_ahead(self))
@@ -515,7 +515,7 @@ void tbeast_start_charge(edict_t *self, G_Message_t *msg)
 /*----------------------------------------------------------------------
   TBeast Run -decide which run animations to use
 -----------------------------------------------------------------------*/
-void tbeast_run(edict_t *self, G_Message_t *msg)
+static void tbeast_run(edict_t *self, G_Message_t *msg)
 {
 	float	delta;
 	qboolean enemy_vis;
@@ -563,13 +563,13 @@ void tbeast_run(edict_t *self, G_Message_t *msg)
   TBeast Pain - make the decision between pains 1, 2, or 3
 -----------------------------------------------------------------------*/
 
-int tbeast_foot_damaged(edict_t *self, edict_t *attacker, float knockback, int take)
+static int tbeast_foot_damaged(edict_t *self, edict_t *attacker, float knockback, int take)
 {
 	G_QPostMessage(self->owner, MSG_PAIN, PRI_DIRECTIVE, MSG_PAIN_FORMAT, self->owner, attacker, knockback, take, 0);
 	return false;
 }
 
-void tbeast_pain(edict_t *self, G_Message_t *msg)
+static void tbeast_pain(edict_t *self, G_Message_t *msg)
 {
 	edict_t	*targ, *attacker;
 	int			temp, damage;
@@ -603,7 +603,7 @@ void tbeast_pain(edict_t *self, G_Message_t *msg)
 /*----------------------------------------------------------------------
   TBeast Die - choose death
 -----------------------------------------------------------------------*/
-void tbeast_death(edict_t *self, G_Message_t *msg)
+static void tbeast_death(edict_t *self, G_Message_t *msg)
 {
 	self->msgHandler = DeadMsgHandler;
 
@@ -619,7 +619,7 @@ void tbeast_death(edict_t *self, G_Message_t *msg)
 	SetAnim(self, BEAST_ANIM_DIE_NORM);
 }
 
-void pitch_roll_for_slope (edict_t *forwhom, vec3_t *slope);
+static void pitch_roll_for_slope (edict_t *forwhom, vec3_t *slope);
 void tbeast_go_die (edict_t *self, edict_t *other, edict_t *activator)
 {
 	M_ShowLifeMeter(self, 0, 0);
@@ -892,7 +892,7 @@ void tbeast_pause (edict_t *self)
 }
 
 
-void tbeast_runorder (edict_t *self)
+static void tbeast_runorder (edict_t *self)
 {
 	if (tbeastCheckMood(self))
 		return;
@@ -1069,7 +1069,7 @@ void tbeast_apply_jump (edict_t *self)
 }
 
 
-qboolean CheckMoveFoot (edict_t *self, edict_t *foot, vec3_t dest)
+static qboolean CheckMoveFoot (edict_t *self, edict_t *foot, vec3_t dest)
 {
 	vec3_t	dir;
 	trace_t	trace;
@@ -1518,7 +1518,7 @@ void tbeast_gore_toy(edict_t *self, float jumpht)
 	}
 }
 
-void tbeast_miss_sound (edict_t *self)
+static void tbeast_miss_sound (edict_t *self)
 {
 	gi.sound(self, CHAN_WEAPON, sounds[SND_SNATCH], 1, ATTN_NORM, 0);
 }
@@ -1616,7 +1616,7 @@ void tbeast_gcheck_landed (edict_t *self)
 		SetAnim(self, BEAST_ANIM_GLAND);
 }
 
-void tbeast_chomp(edict_t *self, float ofsf, float ofsr, float ofsu)
+static void tbeast_chomp(edict_t *self, float ofsf, float ofsr, float ofsu)
 {
 	float enemy_dist, ok_dist, damage;
 	vec3_t forward, right, up, startpos, endpos, v;
@@ -1683,7 +1683,7 @@ void tbeast_leap (edict_t *self, float fwdf, float rghtf, float upf)
 
   */
 
-float LerpAngleChange (float curangle, float endangle, float step)
+static float LerpAngleChange (float curangle, float endangle, float step)
 {
 	float final, diff;
 
@@ -1789,7 +1789,7 @@ int tbeast_inwalkframes(edict_t *self)
 	What slope am I on
 	?
 */
-void LevelToGround (edict_t *self, float fscale, float rscale, qboolean z_adjust)
+static void LevelToGround (edict_t *self, float fscale, float rscale, qboolean z_adjust)
 {
 	vec3_t		forward, right, backpos, frontpos, leftpos, rightpos, dir, angles, bottom1, bottom2;
 	vec3_t		lfootoffset, rfootoffset, up;
@@ -1895,7 +1895,7 @@ void LevelToGround (edict_t *self, float fscale, float rscale, qboolean z_adjust
 	}
 }
 
-void DoImpactDamage(edict_t *self, trace_t *trace);
+static void DoImpactDamage(edict_t *self, trace_t *trace);
 void tbeast_fake_impact(edict_t *self, trace_t *trace, qboolean crush)
 {
 	trace_t	tr;
@@ -2059,7 +2059,7 @@ void tbeast_fake_impact(edict_t *self, trace_t *trace, qboolean crush)
 	}
 }
 
-qboolean boxes_overlap(vec3_t mins1, vec3_t maxs1, vec3_t mins2, vec3_t maxs2)
+static qboolean boxes_overlap(vec3_t mins1, vec3_t maxs1, vec3_t mins2, vec3_t maxs2)
 {
 	if (mins1[0]>maxs2[0])
 		return false;
@@ -2165,7 +2165,7 @@ void tbeast_check_impacts(edict_t *self)
 	tbeast_fake_impact(self, &trace, true);
 }
 
-void tbeast_fake_touch(edict_t *self)
+static void tbeast_fake_touch(edict_t *self)
 {//Used by Trial Beast for Simulated Complex Bounding Box Collision
 
 	vec3_t		forward, right, up, start, end, dir, mins, maxs;
@@ -2364,12 +2364,12 @@ finish:
 
 }
 
-void tbeast_touch (edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
+static void tbeast_touch (edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
 {
 	tbeast_fake_touch(self);
 }
 
-void tbeast_post_think (edict_t *self)
+static void tbeast_post_think (edict_t *self)
 {
 	trace_t		trace;
 	vec3_t		end, mins, maxs;
@@ -2490,7 +2490,7 @@ edict_t *check_hit_beast(vec3_t start, vec3_t end)
 	return NULL;
 }
 
-void tbeast_go_charge (edict_t *self, edict_t *other, edict_t *activator)
+static void tbeast_go_charge (edict_t *self, edict_t *other, edict_t *activator)
 {
 	self->enemy = activator;//are we certain activator is client?
 	//do a FoundTarget(self, false);?

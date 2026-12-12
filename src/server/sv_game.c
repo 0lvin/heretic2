@@ -594,7 +594,7 @@ SV_WriteClientEffectsToClient(client_frame_t* from, client_frame_t* to, sizebuf_
 	}
 }
 
-int
+static int
 SV_CreatePersistantEffect(edict_t* ent, int type, int flags, vec3_t origin, char* format, ...)
 {
 	int enta;
@@ -678,7 +678,7 @@ SV_CreatePersistantEffect(edict_t* ent, int type, int flags, vec3_t origin, char
 	return effectID + 1;
 }
 
-void
+static void
 SV_CreateEffect(edict_t* ent, int type, int flags, vec3_t origin, char* format, ...)
 {
 	int enta;

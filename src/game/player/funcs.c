@@ -27,7 +27,7 @@ entity_state_t *G_GetEntityStatePtr(edict_t *entity)
 	return(&entity->s);
 }
 
-void PlayerClimbSound(playerinfo_t *playerinfo, char *name)
+static void PlayerClimbSound(playerinfo_t *playerinfo, char *name)
 {
 	gi.sound(playerinfo->self,
 				CHAN_VOICE,

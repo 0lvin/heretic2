@@ -158,7 +158,7 @@ FindItem(const char *pickup_name)
 // --------------
 // ************************************************************************************************
 
-void
+static void
 RespawnedThink(edict_t *ent)
 {
 	ent->think = NULL;
@@ -249,7 +249,7 @@ DoRespawn(edict_t *ent)
 // ---------------
 // ************************************************************************************************
 
-void
+static void
 PreRespawnThink(edict_t *ent)
 {
 	int delay;
@@ -1313,7 +1313,7 @@ Pickup_Key(edict_t *ent, edict_t *other)
 // -------------
 // ************************************************************************************************
 
-qboolean
+static qboolean
 Pickup_Puzzle(edict_t *ent, edict_t *other)
 {
 	if (other->flags & FL_CHICKEN)
@@ -1369,7 +1369,7 @@ AddDefenseToInventory(const gitem_t *item, edict_t *player)
 // --------------
 // ************************************************************************************************
 
-qboolean Pickup_Defense (edict_t *ent, edict_t *other)
+static qboolean Pickup_Defense (edict_t *ent, edict_t *other)
 {
 	if (other->flags & FL_CHICKEN)
 	{
@@ -1393,7 +1393,7 @@ qboolean Pickup_Defense (edict_t *ent, edict_t *other)
 // -------------------
 // ************************************************************************************************
 
-qboolean Add_AmmoToInventory (edict_t *ent, const gitem_t *item, int count,int max)
+static qboolean Add_AmmoToInventory (edict_t *ent, const gitem_t *item, int count,int max)
 {
 	int			index;
 

@@ -73,7 +73,7 @@ void KillBrush(edict_t *targ,edict_t *inflictor,edict_t *attacker,int damage)
 }
 
 
-void KillBrushUse(edict_t *targ,edict_t *inflictor,edict_t *attacker)
+static void KillBrushUse(edict_t *targ,edict_t *inflictor,edict_t *attacker)
 {
 	G_QPostMessage(targ,MSG_DEATH, PRI_DIRECTIVE, MSG_DEATH_FORMAT,targ,inflictor,attacker,0);
 }
@@ -83,7 +83,7 @@ void BBrushStaticsInit(void)
 	classStatics[CID_BBRUSH].msgReceivers[MSG_DEATH] = DefaultObjectDieHandler;
 }
 
-void BBrushInit(edict_t *self)
+static void BBrushInit(edict_t *self)
 {
 
 	self->movetype = MOVETYPE_NONE;
@@ -101,7 +101,7 @@ void BBrushInit(edict_t *self)
 
 }
 
-qboolean EntitiesTouching(edict_t *e1,edict_t *e2)
+static qboolean EntitiesTouching(edict_t *e1,edict_t *e2)
 {
 	vec3_t e1max, e1min, e2max, e2min;
 
@@ -129,7 +129,7 @@ qboolean EntitiesTouching(edict_t *e1,edict_t *e2)
 /*--------------------------------------
   LinkBreakables - used to link up brushes that have KILLALL set
 ----------------------------------------*/
-void LinkBreakables(edict_t *self)
+static void LinkBreakables(edict_t *self)
 {
 	edict_t   *t, *ent;
 

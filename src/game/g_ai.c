@@ -236,7 +236,7 @@ ai_trystep(edict_t *ent, vec3_t move)
 // checks all waypoints and corrects all buoys
 // ****************************************************************************
 
-void
+static void
 ai_maintain_waypoints(edict_t *self, float mintel, float foo1, float foo2)
 {
 	vec3_t	vec;
@@ -295,7 +295,7 @@ ai_maintain_waypoints(edict_t *self, float mintel, float foo1, float foo2)
 //
 // Checks to see if entity can hop down safely
 // ****************************************************************************
-int
+static int
 ai_hopdown(edict_t *self, vec3_t goalpos, float height_max)
 {
 	vec3_t		vf, source, source2;
@@ -720,7 +720,7 @@ ai_turn(edict_t *self, float dist)
  * walkmove(angle, speed) primitive is all or nothing
  */
 
-int
+static int
 categorize_range(edict_t *self, edict_t *other, float len)
 {
 	float	dist;
@@ -2014,7 +2014,7 @@ ai_checkattack(edict_t *self, float dist)
 	return self->monsterinfo.checkattack (self);
 }
 
-qboolean
+static qboolean
 ai_inpack(edict_t *self)
 {
 	edict_t *ent;
@@ -2618,7 +2618,7 @@ ClearLastAlerts
 
 takes last alerts away from any monster who's last alert was the "self" alert
 */
-void
+static void
 ClearLastAlerts(alertent_t *self)
 {
 	int	i;
@@ -2684,7 +2684,7 @@ GetFirstEmptyAlertInList
 returns the first alert in the level.alertents list that isn;t in use
 */
 alertent_t
-*GetFirstEmptyAlertInList(void)
+static *GetFirstEmptyAlertInList(void)
 {
 	int	i;
 	//have max number of alerts, remove the first one
@@ -3831,7 +3831,7 @@ float MG_ChangeYaw (edict_t *self)
 	return MG_ChangeWhichYaw(self, YAW_IDEAL);
 }
 
-qboolean MG_GetGoalPos (edict_t *self, vec3_t goalpos)
+static qboolean MG_GetGoalPos (edict_t *self, vec3_t goalpos)
 {
 	qboolean	charge_enemy = false;
 
@@ -3917,7 +3917,7 @@ facing it.
 
 ======================
 */
-qboolean MG_StepDirection (edict_t *self, float yaw, float dist)
+static qboolean MG_StepDirection (edict_t *self, float yaw, float dist)
 {
 	vec3_t		move, forward, test_angles;
 
@@ -3949,7 +3949,7 @@ MG_NewDir
 ================
 */
 #define	DI_NODIR	-1
-void MG_NewDir (edict_t *self, float dist)
+static void MG_NewDir (edict_t *self, float dist)
 {
 	float	deltax, deltay;
 	float	d[3];
@@ -4064,7 +4064,7 @@ qboolean infront_pos (edict_t *self, vec3_t pos)
 	return false;
 }
 
-qboolean MG_ExtraCheckJump (edict_t *self)
+static qboolean MG_ExtraCheckJump (edict_t *self)
 {
 	vec3_t		vf, source, source2, targ_org, targ_mins;
 	vec3_t		maxs, mins, save_org;
@@ -4347,7 +4347,7 @@ a clear jump arc to the enemy and the monster will not land in
 water or lava, the monster will attempt to jump the distance.
 ==================================================================
 */
-qboolean MG_CheckJump (edict_t *self)
+static qboolean MG_CheckJump (edict_t *self)
 {
 	vec3_t spot1, spot2, jumpdir, forward, right, targ_absmin;
 	vec3_t up, cont_spot, vis_check_spot, end_spot, targ_org;
@@ -4661,7 +4661,7 @@ MG_TestMove
   Sees if it can step dist in yaw, but doesn't do the move
 ===============
 */
-qboolean MG_TestMove (edict_t *self, float yaw, float dist)
+static qboolean MG_TestMove (edict_t *self, float yaw, float dist)
 {
 	vec3_t	move;
 
@@ -4871,7 +4871,7 @@ qboolean canmove (edict_t *self)
 	return false;
 }
 
-void mg_remove_body(edict_t *self)
+static void mg_remove_body(edict_t *self)
 {
 	vec3_t	origin;
 	int		flag = 0;
@@ -4884,7 +4884,7 @@ void mg_remove_body(edict_t *self)
 	G_SetToFree(self);
 }
 
-void body_phase_out (edict_t *self)
+static void body_phase_out (edict_t *self)
 {
 	int	interval = 30;
 
@@ -5335,11 +5335,11 @@ qboolean EqualAngle(float angle1, float angle2, float leniency)
 }
 
 /*
-qboolean ok_to_break (edict_t *target)
+static qboolean ok_to_break (edict_t *target)
 
   Ok to just smash this damn thing in my way?
 */
-qboolean ok_to_break (edict_t *target)
+static qboolean ok_to_break (edict_t *target)
 {
 	if (!target)
 		return false;

@@ -71,7 +71,7 @@ FXHellbolt(centity_t *owner, int type, int flags, vec3_t origin)
 
 #define HELLBOLT_SPARK_VEL	64
 
-void
+static void
 HellboltExplode(vec3_t loc, vec3_t vel)
 {
 	client_entity_t		*blast;

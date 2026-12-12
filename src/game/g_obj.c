@@ -72,7 +72,7 @@ destructible_die(edict_t *self, edict_t *inflictor, edict_t *attacker, int damag
 	}
 }
 
-void
+static void
 DynamicObjectSpawn(edict_t *self)
 {
 	self->movetype = MOVETYPE_NONE;
@@ -89,7 +89,7 @@ ObjectStaticsInit(void)
 	classStatics[CID_OBJECT].msgReceivers[MSG_DEATH] = DefaultObjectDieHandler;
 }
 
-void
+static void
 objpush_touch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
 {
 	//FIXME: make player push?
@@ -284,7 +284,7 @@ SP_obj_banneronpole(edict_t *self)
 	object_spawn(self);
 }
 
-void
+static void
 barrel_die(edict_t *self, edict_t *inflictor, edict_t *attacker, int damage, const vec3_t point)
 {
 	self->think = barrel_explode;
@@ -604,7 +604,7 @@ SP_obj_material_nomoveanddamage(edict_t *self)
 	SP_obj_material(self);
 }
 
-void
+static void
 chest1_anim(edict_t *self)
 {
 	if (self->s.frame < 10)
@@ -617,7 +617,7 @@ chest1_anim(edict_t *self)
 		self->think = NULL;
 }
 
-void
+static void
 chest1_use(edict_t *self, edict_t *other, edict_t *activator)
 {
 	gi.sound(self, CHAN_VOICE, gi.soundindex("objects/chest.wav"), 1, ATTN_NORM, 0);
@@ -673,7 +673,7 @@ SP_obj_chest3(edict_t *self)
 	SP_obj_material(self);
 }
 
-void
+static void
 cog1_anim(edict_t *self)
 {
 
@@ -698,7 +698,7 @@ cog1_anim(edict_t *self)
 	}
 }
 
-void
+static void
 cog1_use(edict_t *self, edict_t *other, edict_t *activator)
 {
 	gi.sound(self, CHAN_VOICE, gi.soundindex("items/cogsturn.wav"), 1, ATTN_NORM, 0);
@@ -878,7 +878,7 @@ dying_elf_sounds(edict_t *self, int type)
 	}
 }
 
-void
+static void
 dying_elf_idle(edict_t *self)
 {
 	++self->s.frame;
@@ -895,7 +895,7 @@ dying_elf_idle(edict_t *self)
 	self->nextthink = level.time + FRAMETIME;
 }
 
-void
+static void
 dying_elf_reach_anim(edict_t *self)
 {
 	if (self->touch_debounce_time < level.time)	// First time through reach anim
@@ -924,7 +924,7 @@ dying_elf_reach_anim(edict_t *self)
 	self->nextthink = level.time + FRAMETIME;
 }
 
-void
+static void
 dying_elf_touch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
 {
 	if (self->touch_debounce_time < level.time)	// First time through reach anim
@@ -943,7 +943,7 @@ dying_elf_touch(edict_t *self, edict_t *other, const cplane_t *plane, const csur
 	}
 }
 
-void
+static void
 dying_elf_pain(edict_t *self, edict_t *other, float kick, int damage)
 {
 	self->enemy = other;
@@ -955,7 +955,7 @@ dying_elf_pain(edict_t *self, edict_t *other, float kick, int damage)
 	}
 }
 
-void
+static void
 dying_elf_die(edict_t *self, edict_t *inflictor, edict_t *attacker, int damage, const vec3_t point)
 {
 	int		chance;
@@ -1208,7 +1208,7 @@ SP_obj_statue_duckbill2(edict_t *self)
 	SP_obj_material(self);
 }
 
-void
+static void
 globebottom_turn(edict_t *self)
 {
 	float current, ideal, move;
@@ -1237,7 +1237,7 @@ globebottom_turn(edict_t *self)
 	}
 }
 
-void
+static void
 globetop_turn(edict_t *self)
 {
 	float current, ideal, move;
@@ -1275,7 +1275,7 @@ globetop_turn(edict_t *self)
 	}
 }
 
-void
+static void
 globetop_use(edict_t *self, edict_t *other, edict_t *activator)
 {
 	if (self->monsterinfo.idle_time)
@@ -1291,7 +1291,7 @@ globetop_use(edict_t *self, edict_t *other, edict_t *activator)
 	self->nextthink = level.time + FRAMETIME;
 }
 
-void
+static void
 globebottom_use(edict_t *self, edict_t *other, edict_t *activator)
 {
 	if (self->monsterinfo.idle_time)
@@ -1685,7 +1685,7 @@ SP_obj_flagonpole(edict_t *self)
 	object_spawn(self);
 }
 
-void
+static void
 lever1downthink(edict_t *self)
 {
 	if (self->s.frame < 5)
@@ -1699,7 +1699,7 @@ lever1downthink(edict_t *self)
 	}
 }
 
-void
+static void
 lever1upthink(edict_t *self)
 {
 	if (self->s.frame > 0)
@@ -1713,7 +1713,7 @@ lever1upthink(edict_t *self)
 	}
 }
 
-void
+static void
 lever1_use(edict_t *self, edict_t *other, edict_t *activator)
 {
 	if (!self->s.frame)
@@ -1744,7 +1744,7 @@ SP_obj_lever1(edict_t *self)
 	self->use = lever1_use;
 }
 
-void
+static void
 lever2downthink(edict_t *self)
 {
 	if (self->s.frame < 4)
@@ -1758,7 +1758,7 @@ lever2downthink(edict_t *self)
 	}
 }
 
-void
+static void
 lever2upthink(edict_t *self)
 {
 	if (self->s.frame > 0)
@@ -1772,7 +1772,7 @@ lever2upthink(edict_t *self)
 	}
 }
 
-void
+static void
 lever2_use(edict_t *self, edict_t *other, edict_t *activator)
 {
 	if (!self->s.frame)
@@ -1802,7 +1802,7 @@ SP_obj_lever2(edict_t *self)
 	self->use = lever2_use;
 }
 
-void
+static void
 lever3downthink(edict_t *self)
 {
 	if (self->s.frame < 5)
@@ -1816,7 +1816,7 @@ lever3downthink(edict_t *self)
 	}
 }
 
-void
+static void
 lever3upthink(edict_t *self)
 {
 	if (self->s.frame > 0)
@@ -1830,7 +1830,7 @@ lever3upthink(edict_t *self)
 	}
 }
 
-void
+static void
 lever3_use(edict_t *self, edict_t *other, edict_t *activator)
 {
 	if (!self->s.frame)
@@ -1860,7 +1860,7 @@ SP_obj_lever3(edict_t *self)
 	self->use = lever3_use;
 }
 
-void
+static void
 lever_used(edict_t *self, G_Message_t *msg)
 {
 	self->activator = self->enemy;
@@ -1872,7 +1872,7 @@ LeverStaticsInit(void)
 	classStatics[CID_LEVER].msgReceivers[MSG_DEATH] = lever_used;
 }
 
-void
+static void
 bush_touch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
 {
 	if (self->touch_debounce_time > level.time)
@@ -1901,7 +1901,7 @@ SP_obj_bush(edict_t *self)
 }
 
 // Cactus will hurt player
-void
+static void
 cactus_touch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
 {
 	if (!other->client)
@@ -1951,7 +1951,7 @@ SP_obj_cactus3(edict_t *self)
 	self->touch = cactus_touch;
 }
 
-void
+static void
 cactus_close(edict_t *self)
 {
 	if (self->s.frame > 0)
@@ -1962,7 +1962,7 @@ cactus_close(edict_t *self)
 	self->nextthink=level.time + FRAMETIME;
 }
 
-void
+static void
 cactus_open(edict_t *self)
 {
 	self->s.frame+=4;
@@ -1976,7 +1976,7 @@ cactus_open(edict_t *self)
 	self->nextthink = level.time + FRAMETIME;
 }
 
-void
+static void
 cactus4_use(edict_t *self, edict_t *other, edict_t *activator)
 {
 	if (!self->s.frame)
@@ -2261,7 +2261,7 @@ SP_obj_metalchunk(edict_t *self)
 	SP_obj_material(self);
 }
 
-void
+static void
 symbolthink(edict_t *self)
 {
 	M_droptofloor(self);
@@ -2276,7 +2276,7 @@ symbolthink(edict_t *self)
 	}
 }
 
-void
+static void
 hivepriestesssymbol_use(edict_t *self, edict_t *other, edict_t *activator)
 {
 	self->s.modelindex = gi.modelindex("models/items/puzzles/hiveidol/tris.fm");
@@ -2431,7 +2431,7 @@ SP_obj_venusflytrap(edict_t *self)
 	self->target_ent = leaves;
 }
 
-void
+static void
 tomb_use(edict_t *self, edict_t *other, edict_t *activator)
 {
 	--self->s.frame;
@@ -2456,7 +2456,7 @@ SP_obj_statue_techeckriktomb(edict_t *self)
 	self->use = tomb_use;
 }
 
-void
+static void
 tcheckrik_use(edict_t *self, edict_t *other, edict_t *activator)
 {
 	if (self->s.frame > 0)
@@ -2513,7 +2513,7 @@ SP_obj_statue_techeckrikleft(edict_t *self)
 	self->use = tcheckrik_use;
 }
 
-void
+static void
 spellbook_anim(edict_t *self)
 {
 	if (self->s.frame > 0)
@@ -2530,7 +2530,7 @@ spellbook_anim(edict_t *self)
 	}
 }
 
-void
+static void
 spellbook_use(edict_t *self, edict_t *other, edict_t *activator)
 {
 	spellbook_anim(self);
@@ -2594,7 +2594,7 @@ SP_obj_torture_table(edict_t *self)
 	SP_obj_material(self);
 }
 
-void
+static void
 statue_tchecktrik_bust_use(edict_t *self, edict_t *other, edict_t *activator)
 {
 	if (self->s.frame)
@@ -2631,7 +2631,7 @@ SP_obj_statue_tchecktrik_bust(edict_t *self)
 	SP_obj_material(self);
 }
 
-void
+static void
 statue_sithraguard_think(edict_t *self)
 {
 	if (self->s.frame < 20)
@@ -2644,7 +2644,7 @@ statue_sithraguard_think(edict_t *self)
 		self->think = NULL;
 }
 
-void
+static void
 statue_sithraguard_use(edict_t *self, edict_t *other, edict_t *activator)
 {
 	edict_t *shield;
@@ -2685,7 +2685,7 @@ SP_obj_statue_sithraguard(edict_t *self)
 
 void ironmaiden_touch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf);
 
-void
+static void
 ironmaiden_open(edict_t *self)
 {
 	if (self->s.frame == 9)
@@ -2705,7 +2705,7 @@ ironmaiden_open(edict_t *self)
 	}
 }
 
-void
+static void
 ironmaiden_close(edict_t *self)
 {
 	if (self->s.frame < 10)
@@ -2721,7 +2721,7 @@ ironmaiden_close(edict_t *self)
 	}
 }
 
-void
+static void
 ironmaiden_use(edict_t *self, edict_t *other, edict_t *activator)
 {
 	VectorSet(self->mins, -18, -18, -49);
@@ -2799,7 +2799,7 @@ fish_anim(edict_t *self)
 	self->nextthink = level.time + FRAMETIME;
 }
 
-void
+static void
 biotank_touch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
 {
 	self->target_ent->ideal_yaw = anglemod(other->s.angles[YAW] + 180);
@@ -2999,7 +2999,7 @@ SP_obj_hangingdude(edict_t *self)
 	gi.linkentity(ring);
 }
 
-void
+static void
 ogle_moan(edict_t *self)
 {
 	M_SetAnimGroupFrame(self, self->monsterinfo.action, false);
@@ -3071,7 +3071,7 @@ SP_obj_web(edict_t *self)
 
 #define FAST_TWITCH 16
 
-void
+static void
 larva_anim(edict_t *self)
 {
 
@@ -3091,7 +3091,7 @@ larva_anim(edict_t *self)
 	self->nextthink = level.time + FRAMETIME;
 }
 
-void
+static void
 larva_touch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
 {
 	if (!other->client)

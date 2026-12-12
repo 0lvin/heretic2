@@ -116,7 +116,7 @@ static ClassResourceInfo_t resInfo;
 /*-------------------------------------------------------------------------
 	assassin_c_anims
 -------------------------------------------------------------------------*/
-void assassin_c_anims(edict_t *self, G_Message_t *msg)
+static void assassin_c_anims(edict_t *self, G_Message_t *msg)
 {
 	int int_msg;
 	int curr_anim;
@@ -167,7 +167,7 @@ void assassinApplyJump (edict_t *self)
 	self->monsterinfo.aiflags &= ~AI_OVERRIDE_GUIDE;
 }
 
-void assassin_jump(edict_t *self, G_Message_t *msg)
+static void assassin_jump(edict_t *self, G_Message_t *msg)
 {
 //	gi.dprintf("Assassin Jumping from AI RUN!\n");
 	SetAnim(self, ASSASSIN_ANIM_FORCED_JUMP);
@@ -210,7 +210,7 @@ edict_t *AssassinArrowReflect(edict_t *self, edict_t *other, vec3_t vel)
 	return (arrow);
 }
 
-void assassinDaggerTouch (edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surface)
+static void assassinDaggerTouch (edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surface)
 {
 	float damage;
 	vec3_t	hitangles, normal;
@@ -286,7 +286,7 @@ void create_assassin_dagger(edict_t *arrow)
 	VectorSet(arrow->maxs, 1.0, 1.0, 1.0);
 }
 
-void assassinThrowDagger(edict_t *self, float right_ofs)
+static void assassinThrowDagger(edict_t *self, float right_ofs)
 {//fixme; adjust for up/down
 	vec3_t	Forward,check_lead, right, enemy_pos, enemy_dir;//, up;
 	edict_t	*arrow;
@@ -442,7 +442,7 @@ void assassindagger (edict_t *self, float right_ofs)
 }
 
 
-void assassin_Touch(edict_t *self, trace_t *trace)
+static void assassin_Touch(edict_t *self, trace_t *trace)
 {
 	vec3_t	dir;
 	float	strength;
@@ -506,7 +506,7 @@ void assassin_dead(edict_t *self)
 /*-------------------------------------------------------------------------
 	assassin_death
 -------------------------------------------------------------------------*/
-void assassin_random_death_sound (edict_t *self)
+static void assassin_random_death_sound (edict_t *self)
 {
 	gi.sound(self, CHAN_VOICE, Sounds[SND_DIE1], 1, ATTN_NORM, 0);
 }
@@ -603,7 +603,7 @@ void assassingrowl (edict_t *self)
 	}
 }
 
-void assassin_random_attack(edict_t *self)
+static void assassin_random_attack(edict_t *self)
 {
 	int chance;
 
@@ -659,7 +659,7 @@ void assassin_melee(edict_t *self, G_Message_t *msg)
 		G_QPostMessage(self, MSG_STAND, PRI_DIRECTIVE, NULL);
 }
 
-void assassin_missile(edict_t *self, G_Message_t *msg)
+static void assassin_missile(edict_t *self, G_Message_t *msg)
 {
 	if (M_ValidTarget(self, self->enemy))
 	{
@@ -724,7 +724,7 @@ int Bit_for_MeshNode_as [16] =
 	BIT_RUPARM
 };
 
-qboolean canthrownode_as (edict_t *self, int BP, int *throw_nodes)
+static qboolean canthrownode_as (edict_t *self, int BP, int *throw_nodes)
 {//see if it's on, if so, add it to throw_nodes
 	//turn it off on thrower
 	if (!(self->s.fmnodeinfo[BP].flags & FMNI_NO_DRAW))
@@ -762,7 +762,7 @@ void assassin_dropweapon (edict_t *self, int whichknives)
 	self->rrs.mesh = GenNoDrawInfo(self->s.fmnodeinfo);
 }
 
-int assassin_convert_hitloc_dead(int hl)
+static int assassin_convert_hitloc_dead(int hl)
 {
 	switch(hl)
 	{
@@ -820,7 +820,7 @@ int assassin_convert_hitloc_dead(int hl)
 
 }
 
-void assassin_dismember(edict_t *self, int damage, int HitLocation)
+static void assassin_dismember(edict_t *self, int damage, int HitLocation)
 {
 	int			throw_nodes = 0;
 	vec3_t		gore_spot, right;
@@ -1184,7 +1184,7 @@ void assassin_dismember(edict_t *self, int damage, int HitLocation)
 //	gi.dprintf(" done\n");
 }
 
-void assassin_dismember_msg(edict_t *self, G_Message_t *msg)
+static void assassin_dismember_msg(edict_t *self, G_Message_t *msg)
 {//fixme: throw current weapon
 //fixme - make part fly dir the vector from hit loc to sever loc
 //remember- turn on caps!
@@ -1195,14 +1195,14 @@ void assassin_dismember_msg(edict_t *self, G_Message_t *msg)
 	assassin_dismember(self, damage, HitLocation);
 }
 
-void assassin_dead_pain (edict_t *self, G_Message_t *msg)
+static void assassin_dead_pain (edict_t *self, G_Message_t *msg)
 {
 	if (msg)
 		if (!(self->svflags & SVF_PARTS_GIBBED))
 			assassin_dismember_msg(self, msg);
 }
 
-void assassin_random_pain_sound (edict_t *self)
+static void assassin_random_pain_sound (edict_t *self)
 {
 	if (irand(0,1))
 		gi.sound(self, CHAN_VOICE, Sounds[SND_PAIN1], 1, ATTN_NORM, 0);
@@ -1353,7 +1353,7 @@ void assassin_pause (edict_t *self)
 	}
 }
 
-void assassinChooseJumpAmbush(edict_t *self)
+static void assassinChooseJumpAmbush(edict_t *self)
 {
 	float	dot;
 	vec3_t	forward, enemy_dir;
@@ -1384,7 +1384,7 @@ void assassinChooseJumpAmbush(edict_t *self)
 	return;
 }
 
-qboolean assassinChooseSideJumpAmbush(edict_t *self)
+static qboolean assassinChooseSideJumpAmbush(edict_t *self)
 {//OR: turn and jump?
 	float	dot;
 	vec3_t	right, enemy_dir;
@@ -1490,7 +1490,7 @@ void assassin_go_run(edict_t *self, float dist)
 /*----------------------------------------------------------------------
   assassin runorder - order the assassin to choose an run animation
 -----------------------------------------------------------------------*/
-void assassin_runorder(edict_t *self)
+static void assassin_runorder(edict_t *self)
 {
 	G_QPostMessage(self, MSG_RUN, PRI_DIRECTIVE, NULL);
 }
@@ -1642,47 +1642,47 @@ void assasin_walk_loop_go (edict_t *self)
 
 //=============================================================
 
-void assassinDodgeLeft (edict_t *self)
+static void assassinDodgeLeft (edict_t *self)
 {
 	SetAnim(self, ASSASSIN_ANIM_DODGE_LEFT);
 }
 
-void assassinDodgeRight (edict_t *self)
+static void assassinDodgeRight (edict_t *self)
 {
 	SetAnim(self, ASSASSIN_ANIM_DODGE_RIGHT);
 }
 
-void assassinFrontFlip (edict_t *self)
+static void assassinFrontFlip (edict_t *self)
 {
 	SetAnim(self, ASSASSIN_ANIM_EVFRONTFLIP);
 }
 
-void assassinBackFlip (edict_t *self)
+static void assassinBackFlip (edict_t *self)
 {
 	SetAnim(self, ASSASSIN_ANIM_EVBACKFLIP);
 }
 
-void assassinBackSprings (edict_t *self)
+static void assassinBackSprings (edict_t *self)
 {
 	SetAnim(self, ASSASSIN_ANIM_BACKSPRING);
 }
 
-void assassinJump (edict_t *self)
+static void assassinJump (edict_t *self)
 {
 	SetAnim(self, ASSASSIN_ANIM_EVJUMP);
 }
 
-void assassinCrouch (edict_t *self)
+static void assassinCrouch (edict_t *self)
 {
 	SetAnim(self, ASSASSIN_ANIM_CROUCH);
 }
 
-void assassinCrouchedAttack (edict_t *self)
+static void assassinCrouchedAttack (edict_t *self)
 {
 	SetAnim(self, ASSASSIN_ANIM_DAGGERC);
 }
 
-void assassin_evade (edict_t *self, G_Message_t *msg)
+static void assassin_evade (edict_t *self, G_Message_t *msg)
 {
 	edict_t			*projectile;
 	HitLocation_t	HitLocation;
@@ -2236,7 +2236,7 @@ void assassinUnCrouch (edict_t *self)
 	SetAnim(self, ASSASSIN_ANIM_UNCROUCH);
 }
 
-qboolean assassinCheckCloak (edict_t *self)
+static qboolean assassinCheckCloak (edict_t *self)
 {
 	int	chance = 0;
 
@@ -2264,7 +2264,7 @@ qboolean assassinCheckCloak (edict_t *self)
 	return (false);
 }
 
-qboolean assassinCheckDeCloak (edict_t *self)
+static qboolean assassinCheckDeCloak (edict_t *self)
 {
 	float	dist;
 	int		chance = 0;
@@ -2295,7 +2295,7 @@ qboolean assassinCheckDeCloak (edict_t *self)
 	return (false);
 }
 
-void assassinCloakThink (edict_t *self)
+static void assassinCloakThink (edict_t *self)
 {
 	edict_t *found = NULL;
 	int		lowerseq, upperseq;
@@ -2565,7 +2565,7 @@ void assassinInitCloak (edict_t *self)
 	self->next_pre_think = level.time + FRAMETIME;
 }
 
-void assassin_check_mood (edict_t *self, G_Message_t *msg)
+static void assassin_check_mood (edict_t *self, G_Message_t *msg)
 {
 	G_ParseMsgParms(msg, MSG_CHECK_MOOD_FORMAT, &self->ai_mood);
 
@@ -2629,7 +2629,7 @@ void AssassinStaticsInit()
 	classStatics[CID_ASSASSIN].resInfo = &resInfo;
 }
 
-void assassinCheckDefense(edict_t *self, float enemydist, qboolean enemyvis, qboolean enemyinfront)
+static void assassinCheckDefense(edict_t *self, float enemydist, qboolean enemyvis, qboolean enemyinfront)
 {
 	if (!enemyinfront&&enemyvis&&enemydist<self->melee_range)
 	{

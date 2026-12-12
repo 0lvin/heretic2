@@ -389,7 +389,7 @@ edict_t *SphereReflect(edict_t *self, edict_t *other, vec3_t vel)
 }
 
 
-void SphereExplodeThink(edict_t *self)
+static void SphereExplodeThink(edict_t *self)
 {
 	edict_t *ent=NULL;
 
@@ -581,7 +581,7 @@ void SpellCastSphereOfAnnihilation(edict_t *Caster,vec3_t StartPos,vec3_t AimAng
 // SphereWatcherFlyThink
 // ****************************************************************************
 
-void SphereWatcherFlyThink(edict_t *self)
+static void SphereWatcherFlyThink(edict_t *self)
 {
 	self->count++;
 
@@ -694,7 +694,7 @@ static void SphereWatcherGrowThink(edict_t *self)
 }
 
 
-edict_t *SphereWatcherReflect(edict_t *self, edict_t *other, vec3_t vel)
+static edict_t *SphereWatcherReflect(edict_t *self, edict_t *other, vec3_t vel)
 {
 	edict_t	*Sphere;
 	Sphere = G_Spawn();

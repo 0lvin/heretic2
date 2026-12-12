@@ -44,7 +44,7 @@ void create_morph(edict_t *morph);
 // Fade in the chicken - for MONSTERS only.
 // *************************************************************************************************
 
-void MorphFadeIn(edict_t *self)
+static void MorphFadeIn(edict_t *self)
 {
 	self->s.color[3] += MORPH_TELE_FADE;
 	self->nextthink = level.time + 0.1;
@@ -60,7 +60,7 @@ void MorphFadeIn(edict_t *self)
 // Fade out the chicken model till its gone - for MONSTERS only.
 // *************************************************************************************************
 
-void MorphFadeOut(edict_t *self)
+static void MorphFadeOut(edict_t *self)
 {
 	edict_t	*newent;
 
@@ -200,7 +200,7 @@ void reset_morph_to_elf(edict_t *ent)
 // For PLAYER only.
 // *************************************************************************************************
 
-void MorphChickenToPlayer(edict_t *self)
+static void MorphChickenToPlayer(edict_t *self)
 {
 	// if we are teleporting or morphing, forget it
 	if (self->client->playerinfo.flags & (PLAYER_FLAG_TELEPORT | PLAYER_FLAG_MORPHING))
@@ -250,7 +250,7 @@ void MorphChickenToPlayer(edict_t *self)
 // Watch the chicken to see if we should become the elf again. For PLAYER only.
 // *************************************************************************************************
 
-void watch_chicken(edict_t *self)
+static void watch_chicken(edict_t *self)
 {
 
 	// are we done yet ?
@@ -428,7 +428,7 @@ void MorphPlayerToChicken(edict_t *self, edict_t *caster)
 // only. Temporary func. See Marcus for explaination.
 // *************************************************************************************************
 
-void MorphPlayerToChicken2(edict_t *self, edict_t *caster)
+static void MorphPlayerToChicken2(edict_t *self, edict_t *caster)
 {
 	// if we are teleporting or morphing, forget it
 	if (self->client->playerinfo.flags & (PLAYER_FLAG_TELEPORT | PLAYER_FLAG_MORPHING))
@@ -517,7 +517,7 @@ edict_t *MorphReflect(edict_t *self, edict_t *other, vec3_t vel)
 
 // This called when missile touches anything (world or edict)
 
-void MorphMissileTouch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surface)
+static void MorphMissileTouch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surface)
 {
 
 	// has the target got reflection turned on ?
@@ -604,7 +604,7 @@ void MorphMissileTouch(edict_t *self, edict_t *other, const cplane_t *plane, con
 // MorphMissile think
 // ****************************************************************************
 
-void MorphMissileThink(edict_t *self)
+static void MorphMissileThink(edict_t *self)
 {
 	self->svflags |= SVF_NOCLIENT;			// No messages to client after it has received velocity
 	self->think = NULL;						// Not required to think anymore

@@ -107,7 +107,7 @@ client_entity_t *ClientEntity_new(int type, int flags, vec3_t origin, vec3_t dir
 	return newEnt;
 }
 
-void ClientEntity_delete(client_entity_t *toDelete, centity_t *owner)
+static void ClientEntity_delete(client_entity_t *toDelete, centity_t *owner)
 {
 	if (toDelete->p_root)
 	{

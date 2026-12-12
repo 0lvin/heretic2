@@ -40,14 +40,14 @@ InitField(edict_t *self)
 void DamageField_Use(edict_t *self, edict_t *other, edict_t *activator);
 void DamageField_Touch(edict_t *self, edict_t *other, const cplane_t * plane , const csurface_t * surf ) ;
 
-void TrigDamage_Deactivate(edict_t *self, G_Message_t *msg)
+static void TrigDamage_Deactivate(edict_t *self, G_Message_t *msg)
 {
 	self->solid = SOLID_NOT;
 	self->use = NULL;
 }
 
 
-void TrigDamage_Activate(edict_t *self, G_Message_t *msg)
+static void TrigDamage_Activate(edict_t *self, G_Message_t *msg)
 {
 	self->solid = SOLID_TRIGGER;
 	self->use = DamageField_Use;
@@ -161,7 +161,7 @@ DamageField_Touch(edict_t *self, edict_t *other, const cplane_t *plane, const cs
 #define TSF_BUOY_WANDER				64
 
 extern qboolean MG_MakeConnection(edict_t *self, buoy_t *first_buoy, qboolean skipjump);
-qboolean MG_MonsterAttemptTeleport(edict_t *self, vec3_t destination, qboolean ignoreLOS);
+static qboolean MG_MonsterAttemptTeleport(edict_t *self, vec3_t destination, qboolean ignoreLOS);
 void trigger_goto_buoy_execute (edict_t *self, edict_t *monster, edict_t *activator)
 {
 	qboolean	found = false;
@@ -250,7 +250,7 @@ void trigger_goto_buoy_execute (edict_t *self, edict_t *monster, edict_t *activa
 
 }
 
-void
+static void
 trigger_goto_buoy_touch_go (edict_t *self)
 {
 	if (!self->enemy)
@@ -268,7 +268,7 @@ trigger_goto_buoy_touch_go (edict_t *self)
 	trigger_goto_buoy_execute(self, self->enemy, self->activator);
 }
 
-void
+static void
 trigger_goto_buoy_touch (edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
 {
 	if (level.time < self->air_finished)
@@ -304,7 +304,7 @@ trigger_goto_buoy_touch (edict_t *self, edict_t *other, const cplane_t *plane, c
 		self->air_finished = level.time + self->wait;
 }
 
-void trigger_goto_buoy_use_go (edict_t *self)
+static void trigger_goto_buoy_use_go (edict_t *self)
 {
 	edict_t		*monster = NULL;
 
@@ -329,7 +329,7 @@ void trigger_goto_buoy_use_go (edict_t *self)
 	trigger_goto_buoy_execute(self, monster, self->activator);
 }
 
-void trigger_goto_buoy_use (edict_t *self, edict_t *other, edict_t *activator)
+static void trigger_goto_buoy_use (edict_t *self, edict_t *other, edict_t *activator)
 {
 	if (level.time < self->air_finished)
 		return;
@@ -348,7 +348,7 @@ void trigger_goto_buoy_use (edict_t *self, edict_t *other, edict_t *activator)
 	self->air_finished = level.time + self->wait;
 }
 
-void trigger_goto_buoy_find_target(edict_t *self)
+static void trigger_goto_buoy_find_target(edict_t *self)
 {
 	qboolean	found = false;
 	int			i;

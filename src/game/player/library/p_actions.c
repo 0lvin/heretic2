@@ -40,7 +40,7 @@ int		traillength[TRAIL_MAX] =
 	CL_NormaliseAngle
 -----------------------------------------------*/
 
-float CL_NormaliseAngle(float Angle)
+static float CL_NormaliseAngle(float Angle)
 {
 	int Count;
 
@@ -1091,7 +1091,7 @@ void PlayerActionEndStaffGlow(playerinfo_t *playerinfo, float value)
 	PlayerActionSwordTrailStart
 -----------------------------------------------*/
 
-void PlayerActionSwordTrailSound(playerinfo_t *playerinfo, char *name)
+static void PlayerActionSwordTrailSound(playerinfo_t *playerinfo, char *name)
 {
 	gi.sound(playerinfo->self,
 						CHAN_WEAPON,
@@ -1473,7 +1473,7 @@ void PlayerActionSkidSmoke(playerinfo_t *playerinfo, float value)
 	PlayerActionCheckGrab_
 -----------------------------------------------*/
 
-int PlayerActionCheckGrab_(playerinfo_t *playerinfo, float v_adjust)
+static int PlayerActionCheckGrab_(playerinfo_t *playerinfo, float v_adjust)
 {
 	qboolean	swingable = false;
 	trace_t grabtrace;

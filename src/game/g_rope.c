@@ -84,7 +84,7 @@ enum//sayings
 	NUM_SAYINGS
 };
 
-qboolean UsedRightAttack(int instruction, edict_t *attacker, edict_t *projectile)
+static qboolean UsedRightAttack(int instruction, edict_t *attacker, edict_t *projectile)
 {
 	int sequence;
 
@@ -124,7 +124,7 @@ qboolean UsedRightAttack(int instruction, edict_t *attacker, edict_t *projectile
 	return (false);
 }
 
-int sir_nate_of_the_embarassingly_shortshanks_pain (edict_t *self, edict_t *attacker, float kick, int damage)
+static int sir_nate_of_the_embarassingly_shortshanks_pain (edict_t *self, edict_t *attacker, float kick, int damage)
 {
 	short msg;
 
@@ -171,7 +171,7 @@ int sir_nate_of_the_embarassingly_shortshanks_pain (edict_t *self, edict_t *atta
 	return false;
 }
 
-void sir_nate_of_the_embarassingly_shortshanks_use(edict_t *self, edict_t *other, edict_t *activator)
+static void sir_nate_of_the_embarassingly_shortshanks_use(edict_t *self, edict_t *other, edict_t *activator)
 {
 
 	if (!activator->client)
@@ -185,12 +185,12 @@ void sir_nate_of_the_embarassingly_shortshanks_use(edict_t *self, edict_t *other
 		self->use = NULL;
 }
 
-void rope_use (edict_t *self, edict_t *other, edict_t *activator)
+static void rope_use (edict_t *self, edict_t *other, edict_t *activator)
 {
 	sir_nate_of_the_embarassingly_shortshanks_use(self, other, activator);
 }
 
-void rope_think(edict_t *self)
+static void rope_think(edict_t *self)
 {//FIXME!!!!  Do a trace down rope to make sure the ropse does not clip through stuff!
 	trace_t	trace;
 	vec3_t	rope_top;
@@ -260,7 +260,7 @@ void rope_think(edict_t *self)
 	rope_end_think2
 -----------------------------------------------*/
 
-void rope_end_think2( edict_t *self )
+static void rope_end_think2( edict_t *self )
 {
 	edict_t	*grab = self->target_ent;
 	vec3_t	rope_end, rope_top, end_rest, end_vel, end_vec, end_dest;
@@ -315,7 +315,7 @@ void rope_end_think2( edict_t *self )
 	rope_end_think
 -----------------------------------------------*/
 
-void rope_end_think( edict_t *self )
+static void rope_end_think( edict_t *self )
 {
 	edict_t	*grab = self->target_ent;
 	vec3_t	rope_end, rope_top, end_rest, end_vel, end_vec, end_dest;
@@ -362,7 +362,7 @@ void rope_end_think( edict_t *self )
 	rope_sway
 -----------------------------------------------*/
 
-void rope_sway(edict_t *self)
+static void rope_sway(edict_t *self)
 {
 	edict_t	*grab = self->teamchain;
 	vec3_t	rope_end, rope_top, grab_end;
@@ -460,7 +460,7 @@ void rope_sway(edict_t *self)
 	self->nextthink = level.time + FRAMETIME;
 }
 
-void rope_touch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
+static void rope_touch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
 {
 	if ( !Q_stricmp(other->classname, "player") )
 	{
@@ -478,17 +478,17 @@ void rope_touch(edict_t *self, edict_t *other, const cplane_t *plane, const csur
 	}
 }
 
-void grab_think(edict_t *self)
+static void grab_think(edict_t *self)
 {
 
 }
 
-void end_think(edict_t *self)
+static void end_think(edict_t *self)
 {
 
 }
 
-void hanging_chicken_pain(edict_t *self, edict_t *other, float kick, int damage)
+static void hanging_chicken_pain(edict_t *self, edict_t *other, float kick, int damage)
 {
 	self->health = 10000;
 	VectorCopy(self->teamchain->s.origin, self->s.origin);
@@ -521,7 +521,7 @@ void hanging_chicken_pain(edict_t *self, edict_t *other, float kick, int damage)
 	}
 }
 
-void hanging_chicken_think(edict_t *self)
+static void hanging_chicken_think(edict_t *self)
 {
 	vec3_t		vec, angles;
 	float		d_ang, knockbacktime;
@@ -669,7 +669,7 @@ void hanging_chicken_think(edict_t *self)
 	self->nextthink = level.time + 0.1;
 }
 
-void spawn_hanging_chicken(edict_t *self)
+static void spawn_hanging_chicken(edict_t *self)
 {
 	edict_t		*end_ent;
 	edict_t		*chicken;

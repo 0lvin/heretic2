@@ -970,7 +970,7 @@ ClearBBox
 returns true if there is nothing in you BBOX
 */
 
-qboolean ClearBBox (edict_t *self)
+static qboolean ClearBBox (edict_t *self)
 {
 	vec3_t	top, bottom, mins, maxs;
 	trace_t	trace;

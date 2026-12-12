@@ -116,7 +116,7 @@ static ClassResourceInfo_t resInfo;
 
 ===============================================================*/
 
-void harpy_throw_wings(edict_t *self)
+static void harpy_throw_wings(edict_t *self)
 {
 	int				throw_nodes = 0;
 	vec3_t			gore_spot;
@@ -137,13 +137,13 @@ void harpy_throw_wings(edict_t *self)
 	ThrowBodyPart(self, gore_spot, throw_nodes, 50, FRAME_partfly1);
 }
 
-void
+static void
 head_die(edict_t *self, edict_t *inflictor, edict_t *attacker, int damage, const vec3_t point)
 {
 	BecomeDebris(self);
 }
 
-void harpy_head_think (edict_t *self)
+static void harpy_head_think (edict_t *self)
 {
 	vec3_t	down;
 
@@ -338,7 +338,7 @@ void harpy_dive_noise(edict_t *self)
 	gi.sound(self, CHAN_BODY, sounds[SND_DIVE], 1, ATTN_NORM, 0);
 }
 
-int harpy_check_move(edict_t *self, float dist)
+static int harpy_check_move(edict_t *self, float dist)
 {
 	trace_t	trace;
 	vec3_t	vec, vf;
@@ -689,7 +689,7 @@ void harpy_fix_angles(edict_t *self)
 ===============================================================*/
 
 //receiver for MSG_DEATH
-void harpy_dead_pain(edict_t *self, G_Message_t *msg)
+static void harpy_dead_pain(edict_t *self, G_Message_t *msg)
 {
 	if (self->health <= -40) //gib death
 	{
@@ -962,7 +962,7 @@ void harpy_fly(edict_t *self, G_Message_t *msg)
 	SetAnim(self, ANIM_FLY1);
 }
 
-void harpy_evade(edict_t *self, G_Message_t *msg)
+static void harpy_evade(edict_t *self, G_Message_t *msg)
 {
 	if (self->curAnimID > ANIM_PIRCH1 && self->curAnimID < ANIM_PIRCH9)
 	{
@@ -1025,7 +1025,7 @@ void harpy_dead(edict_t *self)
 	M_EndDeath(self);
 }
 
-qboolean harpy_check_directions(edict_t *self, vec3_t goal, vec3_t vf, vec3_t vr, vec3_t vu, float checkdist, vec3_t ret)
+static qboolean harpy_check_directions(edict_t *self, vec3_t goal, vec3_t vf, vec3_t vr, vec3_t vu, float checkdist, vec3_t ret)
 {
 	trace_t	trace;
 	vec3_t	goalpos;
@@ -1123,7 +1123,7 @@ qboolean harpy_check_directions(edict_t *self, vec3_t goal, vec3_t vf, vec3_t vr
 	return false;
 }
 
-qboolean harpy_check_swoop(edict_t *self, vec3_t goal)
+static qboolean harpy_check_swoop(edict_t *self, vec3_t goal)
 {
 	trace_t	trace;
 	vec3_t	checkpos;

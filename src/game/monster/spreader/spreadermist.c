@@ -26,7 +26,7 @@ static void spreader_grenade_think(edict_t *self);
 /*-------------------------------------------------------------------------
 	VolumeEffectThink
 -------------------------------------------------------------------------*/
-void GenericRadiusDamageEntThink(edict_t *self)
+static void GenericRadiusDamageEntThink(edict_t *self)
 {
 	if (self->air_finished<level.time)
 	{

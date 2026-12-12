@@ -49,7 +49,7 @@ void mother_growl(edict_t *self)
 		gi.sound(self, CHAN_BODY, sounds[SND_GROWL2], 1, ATTN_NORM, 0);
 }
 
-void mother_pain(edict_t *self, G_Message_t *msg)
+static void mother_pain(edict_t *self, G_Message_t *msg)
 {
 	edict_t	*targ, *attacker;
 	int				temp, damage;
@@ -69,7 +69,7 @@ void mother_pain(edict_t *self, G_Message_t *msg)
 
 /*-------------------------------------------------------------------------
 -------------------------------------------------------------------------*/
-void mother_stand(edict_t *self, G_Message_t *msg)
+static void mother_stand(edict_t *self, G_Message_t *msg)
 {
 	SetAnim(self, MOTHER_ANIM_STAND);
 
@@ -82,7 +82,7 @@ void mother_pause (edict_t *self)
 }
 
 
-void mother_gib(edict_t *self, G_Message_t *msg)
+static void mother_gib(edict_t *self, G_Message_t *msg)
 {
 	gi.sound(self, CHAN_BODY, sounds[SND_GIB], 1, ATTN_NORM, 0);
 	self->think = BecomeDebris;

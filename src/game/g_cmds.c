@@ -1369,7 +1369,7 @@ Cmd_WeapPrev_f(edict_t *ent)
 	}
 }
 
-void
+static void
 Cmd_WeapNext_f(edict_t *ent)
 {
 	gclient_t *cl;
@@ -1436,7 +1436,7 @@ Cmd_WeapNext_f(edict_t *ent)
 Cmd_DefPrev_f
 =================
 */
-void
+static void
 Cmd_DefPrev_f(edict_t *ent)
 {
 	gclient_t	*cl;
@@ -1493,7 +1493,7 @@ Cmd_DefPrev_f(edict_t *ent)
 Cmd_DefNext_f
 =================
 */
-void
+static void
 Cmd_DefNext_f(edict_t *ent)
 {
 	gclient_t	*cl;
@@ -1840,7 +1840,7 @@ Cmd_Wave_f(edict_t *ent)
 	ent->s.frame --;
 }
 
-void
+static void
 Cmd_ToggleInventory_f(edict_t *ent)
 {
 	gclient_t *cl;
@@ -1860,7 +1860,7 @@ Kill all monsters on a level
 ===================
 */
 
-void
+static void
 Cmd_KillMonsters_f(edict_t *ent)
 {
 	edict_t *searchent;
@@ -1880,7 +1880,7 @@ Cmd_KillMonsters_f(edict_t *ent)
 	}
 }
 
-void
+static void
 Cmd_CrazyMonsters_f(edict_t *ent)
 {
 	edict_t *searchent;
@@ -1905,7 +1905,7 @@ Cmd_CrazyMonsters_f(edict_t *ent)
 	}
 }
 
-void
+static void
 Cmd_AngerMonsters_f(edict_t *ent)
 {
 	edict_t *searchent;
@@ -1930,7 +1930,7 @@ Go to next monster frame for frozen monsters
 
 extern qboolean MonsterAdvanceFrame;
 
-void
+static void
 Cmd_NextMonsterFrame_f(edict_t *ent)
 {
 	MonsterAdvanceFrame = true;
@@ -2776,7 +2776,7 @@ Cmd_ShowCoords_f(edict_t *ent)
 		ent->client->ps.viewangles[YAW], -ent->client->ps.viewangles[PITCH]);
 }
 
-void
+static void
 Cmd_TestFX_f(edict_t *ent)
 {
 	int i;

@@ -366,7 +366,7 @@ static void SpearProjTouch(edict_t *self,edict_t *Other, const cplane_t *Plane, 
 #define SPEARPROJ_SPEED			600.0
 
 // guts of creating a spearproj
-void create_spearproj(edict_t *spearproj)
+static void create_spearproj(edict_t *spearproj)
 {
 
 	spearproj->s.effects |= EF_ALWAYS_ADD_EFFECTS|EF_CAMERA_NO_CLIP;
@@ -551,7 +551,7 @@ or Veer([any number]), etc.
 void projectile_veer(edict_t *self, float amount);
 void projectile_homethink (edict_t *self);
 
-void yellowjacket_proj_think (edict_t *self)
+static void yellowjacket_proj_think (edict_t *self)
 {
 	vec3_t		vdir, edir;
 	//No enemy, stop tracking

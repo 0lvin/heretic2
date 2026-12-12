@@ -52,7 +52,7 @@ G_Message_t *G_Message_new(G_MsgID_t ID, G_MsgPriority_t priority)
 	return newMsg;
 }
 
-void G_Message_Des(G_Message_t *_this)
+static void G_Message_Des(G_Message_t *_this)
 {
 	SLList_Des(&_this->parms);
 }

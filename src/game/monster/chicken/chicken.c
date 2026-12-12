@@ -157,7 +157,7 @@ void chicken_death(edict_t *self, G_Message_t *msg)
 }
 
 // fade the original monster back in again
-void MorphOriginalIn(edict_t *self)
+static void MorphOriginalIn(edict_t *self)
 {
 	self->s.color[3] += MORPH_TELE_FADE;
 	self->nextthink = level.time + FRAMETIME;
@@ -168,7 +168,7 @@ void MorphOriginalIn(edict_t *self)
 }
 
 //Fade out the existing model till its gone
-void MorphChickenOut(edict_t *self)
+static void MorphChickenOut(edict_t *self)
 {
 	edict_t	*newent;
 
@@ -436,7 +436,7 @@ void chicken_stand(edict_t *self, G_Message_t *msg)
 	SetAnim(self, CHICKEN_ANIM_STAND1);
 }
 
-void chickensqueal (edict_t *self)
+static void chickensqueal (edict_t *self)
 {
 	if (!irand(0, 1))
 		gi.sound(self, CHAN_WEAPON, sounds[SND_PAIN1], 1, ATTN_NORM, 0);
@@ -444,7 +444,7 @@ void chickensqueal (edict_t *self)
 		gi.sound(self, CHAN_WEAPON, sounds[SND_PAIN2], 1, ATTN_NORM, 0);
 }
 
-void ChickenGlide (playerinfo_t *playerinfo)
+static void ChickenGlide (playerinfo_t *playerinfo)
 {
 }
 

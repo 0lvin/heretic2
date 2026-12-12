@@ -1847,14 +1847,14 @@ rotating_use(edict_t *self, edict_t *other /* unused */,
 	}
 }
 
-void
+static void
 FuncRotate_Deactivate(edict_t *self, G_Message_t *msg)
 {
 	VectorClear(self->velocity);
 	VectorClear(self->avelocity);
 }
 
-void
+static void
 FuncRotate_Activate(edict_t *self, G_Message_t *msg)
 {
 	self->use(self,NULL,NULL);
@@ -1868,14 +1868,14 @@ FuncRotateStaticsInit()
 	classStatics[CID_FUNC_ROTATE].msgReceivers[MSG_UNSUSPEND] = FuncRotate_Activate;
 }
 
-void
+static void
 FuncDoor_Deactivate(edict_t *self, G_Message_t *msg)
 {
 	VectorClear(self->velocity);
 	VectorClear(self->avelocity);
 }
 
-void
+static void
 FuncDoor_Activate(edict_t *self, G_Message_t *msg)
 {
 	self->use(self,NULL,NULL);
@@ -1889,7 +1889,7 @@ FuncDoorStaticsInit()
 	classStatics[CID_FUNC_DOOR].msgReceivers[MSG_UNSUSPEND] = FuncRotate_Activate;
 }
 
-void
+static void
 rotate_sounds(edict_t *ent)
 {
 	if (ent->sounds == 0)
@@ -2204,7 +2204,7 @@ button_killed(edict_t *self, edict_t *inflictor /* unused */, edict_t *attacker 
 
 void button_fire(edict_t *self);
 
-void
+static void
 button_killed2(edict_t *self, G_Message_t *msg)
 {
 	self->activator = self->enemy;
@@ -2219,7 +2219,7 @@ ButtonStaticsInit()
 	classStatics[CID_BUTTON].msgReceivers[MSG_DEATH] = button_killed2;
 }
 
-void
+static void
 button_sounds(edict_t *self)
 {
 	if (self->sounds == 1)
@@ -2698,14 +2698,14 @@ smart_water_go_up(edict_t *self)
 }
 
 /*
-qboolean smart_door_side_check (edict_t *self, edict_t *activator)
+static qboolean smart_door_side_check (edict_t *self, edict_t *activator)
 
   By Dan Kramer, da Man.  Stolen wholesale from SoF (No Kill I, Rick!)
 
   Checks to see if a rotating door will get in activator's way when it opens
   */
 
-qboolean
+static qboolean
 smart_door_side_check(edict_t *self, edict_t *activator)
 {
 	vec3_t doorpoints[3], inplane[2], normal, toplayer;
@@ -3584,7 +3584,7 @@ SP_func_water(edict_t *self)
 	gi.linkentity(self);
 }
 
-void
+static void
 train_anim(edict_t *self)
 {
 
@@ -3601,7 +3601,7 @@ train_anim(edict_t *self)
 		train_next (self);
 }
 
-void
+static void
 train_animbackwards(edict_t *self)
 {
 
@@ -4909,7 +4909,7 @@ SP_object_repair(edict_t *ent)
 	gi.linkentity(ent);
 }
 
-void monsterspawner_go(edict_t *self)
+static void monsterspawner_go(edict_t *self)
 {
 	edict_t	*monster;
 	vec3_t angle,holdorigin;
@@ -5079,7 +5079,7 @@ pickbuoy:
 	}
 }
 
-void monsterspawner_use(edict_t *self, edict_t *other, edict_t *activator)
+static void monsterspawner_use(edict_t *self, edict_t *other, edict_t *activator)
 {
 	self->enemy = activator;
 	monsterspawner_go(self);

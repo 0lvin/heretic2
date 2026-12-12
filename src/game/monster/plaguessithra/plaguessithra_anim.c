@@ -20,7 +20,7 @@ qboolean ssithraCheckInWater (edict_t *self);
 void MG_Pathfind(edict_t *self, qboolean check_clear_path);
 qboolean MG_SwimFlyToGoal(edict_t* self, float dist);
 
-void ssithra_ai_run (edict_t *self, float dist)
+static void ssithra_ai_run (edict_t *self, float dist)
 {
 	if (ssithraCheckInWater(self))
 	{

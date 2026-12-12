@@ -88,7 +88,7 @@ edict_t *findringradius (edict_t *from, vec3_t org, float rad, edict_t *ringent)
 }
 
 
-void RingThink(edict_t *self)
+static void RingThink(edict_t *self)
 {
 	int			hit;
 	edict_t		*ent = NULL, *newent;

@@ -67,7 +67,7 @@ static ClassResourceInfo_t resInfo;
 /*-------------------------------------------------------------------------
 	corvus8_c_anims
 -------------------------------------------------------------------------*/
-void corvus8_c_anims(edict_t *self, G_Message_t *msg)
+static void corvus8_c_anims(edict_t *self, G_Message_t *msg)
 {
 	int int_msg;
 	int curr_anim;

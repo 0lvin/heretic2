@@ -541,7 +541,7 @@ Draw instead of help message.
 Note that it isn't that hard to overflow the 1400 byte message limit!
 ==================
 */
-void
+static void
 DeathmatchScoreboard(edict_t *ent)
 {
 	DeathmatchScoreboardMessage(ent, ent->enemy);
@@ -578,7 +578,7 @@ G_GetShrineTime
 ===============
 */
 
-short
+static short
 GetShrineTime(float time)
 {
 	float		duration;

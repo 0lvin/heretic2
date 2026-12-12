@@ -3425,7 +3425,7 @@ static DebrisSound_t DebrisSound [NUM_MAT]=
 	{NULL},					// GIB_INSECT
 };
 
-void
+static void
 SpawnDebris(edict_t *self, float size, vec3_t origin)
 {
 	byte		sizeb, magb;
@@ -3761,7 +3761,7 @@ ThrowWeapon(edict_t *self, vec3_t spot, int BodyPart, float damage, int frame)
 					self->s.number);//my number
 }
 
-void
+static void
 ItemSpitterSpit(edict_t *self,edict_t *owner,edict_t *attacker)
 {
 	int i1;
@@ -3867,7 +3867,7 @@ SP_item_spitter(edict_t *self)
 
 //=================================================================================
 
-void Teleporter_Deactivate(edict_t *self, G_Message_t *msg)
+static void Teleporter_Deactivate(edict_t *self, G_Message_t *msg)
 {
 	self->touch = NULL;
 	// if there's an effect out there, kill it
@@ -3883,7 +3883,7 @@ void Teleporter_Deactivate(edict_t *self, G_Message_t *msg)
 	}
 }
 
-void Teleporter_Activate(edict_t *self, G_Message_t *msg)
+static void Teleporter_Activate(edict_t *self, G_Message_t *msg)
 {
 	vec3_t	real_origin;
 	edict_t	*effect;
@@ -4008,7 +4008,7 @@ SP_misc_teleporter_dest(edict_t *ent)
 }
 
 extern void use_target_changelevel (edict_t *self, edict_t *other, edict_t *activator);
-void
+static void
 misc_magic_portal_touch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
 {
 	edict_t *ent=NULL;
@@ -4034,7 +4034,7 @@ misc_magic_portal_touch(edict_t *self, edict_t *other, const cplane_t *plane, co
 	return;
 }
 
-void
+static void
 misc_magic_portal_use(edict_t *self, edict_t *other, edict_t *activator)
 {
 	if (level.time < self->impact_debounce_time)
@@ -4109,7 +4109,7 @@ SP_misc_magic_portal(edict_t *self)
 	gi.linkentity(self);
 }
 
-void flame_touch (edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
+static void flame_touch (edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
 {
 	if (other->damage_debounce_time < level.time)
 	{
@@ -4119,7 +4119,7 @@ void flame_touch (edict_t *self, edict_t *other, const cplane_t *plane, const cs
 	}
 }
 
-void
+static void
 flame_think(edict_t *self)
 {
 	self->nextthink = level.time + 200;
@@ -4128,7 +4128,7 @@ flame_think(edict_t *self)
 /* Server-side thinker for non-looping ambient sounds.
    Ports the logic from client-side fx_sound.c so the server directly
    plays random ambient sound samples on a periodic basis. */
-void
+static void
 soundambient_server_think(edict_t *self)
 {
 	int chance;
@@ -4255,7 +4255,7 @@ soundambient_server_think(edict_t *self)
 }
 
 
-void
+static void
 soundambient_think(edict_t *self)
 {
 	byte attenuation, volume;
@@ -4349,7 +4349,7 @@ soundambient_think(edict_t *self)
 	}
 }
 
-void
+static void
 sound_ambient_use(edict_t *self, edict_t *other, edict_t *activator)
 {
 	if (self->count)	// This is just a flag to show it's on
@@ -4665,7 +4665,7 @@ SP_sound_ambient_silverspring(edict_t *self)
 				- 4 don't delete camera
 */
 
-void
+static void
 remove_camera(edict_t *self)
 {
 	if (self->spawnflags & 1)
@@ -4699,7 +4699,7 @@ remove_camera(edict_t *self)
 	}
 }
 
-void
+static void
 misc_remote_camera_think(edict_t *self)
 {
 	// ********************************************************************************************
@@ -4758,7 +4758,7 @@ misc_remote_camera_think(edict_t *self)
 	}
 }
 
-void
+static void
 Use_misc_remote_camera(edict_t *self, edict_t *other, edict_t *activator)
 {
 	vec3_t forward;
@@ -4946,7 +4946,7 @@ SkyFly(edict_t *self)
 	return;
 }
 
-void
+static void
 fire_spark_think(edict_t *self)
 {
 	if (self->delay && self->delay < level.time)
@@ -4959,14 +4959,14 @@ fire_spark_think(edict_t *self)
 	self->nextthink = level.time + 0.1;//self->wait;
 }
 
-void fire_spark_gone (edict_t *self, edict_t *other, edict_t *activator)
+static void fire_spark_gone (edict_t *self, edict_t *other, edict_t *activator)
 {
 	self->use = NULL;
 	G_RemoveEffects(self, FX_SPARKS);
 	G_FreeEdict(self);
 }
 
-void
+static void
 fire_spark_use(edict_t *self, edict_t *other, edict_t *activator)
 {
 	gi.CreateEffect(self, FX_SPARKS, CEF_FLAG6 | CEF_FLAG7 | CEF_FLAG8, self->s.origin, "d", vec3_up);

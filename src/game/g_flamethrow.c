@@ -17,7 +17,7 @@
 void flamethrower_use( edict_t *self, edict_t *other, edict_t *activator );
 void flamethrower_touch( edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf);
 
-void FlameThrower_Deactivate(edict_t *self, G_Message_t *msg)
+static void FlameThrower_Deactivate(edict_t *self, G_Message_t *msg)
 {
 	self->solid = SOLID_NOT;
 	self->touch = NULL;
@@ -25,7 +25,7 @@ void FlameThrower_Deactivate(edict_t *self, G_Message_t *msg)
 }
 
 
-void FlameThrower_Activate(edict_t *self, G_Message_t *msg)
+static void FlameThrower_Activate(edict_t *self, G_Message_t *msg)
 {
 	self->solid = SOLID_TRIGGER;
 	self->use = flamethrower_use;
@@ -41,7 +41,7 @@ void FlameThrowerStaticsInit()
 }
 
 
-void flamethrower_trigger( edict_t *self )
+static void flamethrower_trigger( edict_t *self )
 {
 	vec3_t	dir;
 	int		flags = 0;

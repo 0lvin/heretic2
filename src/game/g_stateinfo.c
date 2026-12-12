@@ -16,7 +16,7 @@ void InitActionInfoMngr()
 	ResMngr_Con(&ActionInfoMngr, sizeof(ActionInfo_t), ActionINFO_BLOCK_SIZE);
 }
 
-void ReleaseActionInfoMngr()
+static void ReleaseActionInfoMngr()
 {
 	ResMngr_Des(&ActionInfoMngr);
 }

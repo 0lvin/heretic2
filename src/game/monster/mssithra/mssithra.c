@@ -63,12 +63,12 @@ static ClassResourceInfo_t resInfo;
 
 */
 
-void mssithra_stand(edict_t *self, G_Message_t *msg)
+static void mssithra_stand(edict_t *self, G_Message_t *msg)
 {
 	SetAnim(self, ANIM_IDLE1);
 }
 
-void mssithra_decide_stand(edict_t *self)
+static void mssithra_decide_stand(edict_t *self)
 {
 	if (mssithraCheckMood(self))
 		return;
@@ -76,7 +76,7 @@ void mssithra_decide_stand(edict_t *self)
 	SetAnim(self, ANIM_IDLE1);
 }
 
-void mssithra_pain(edict_t *self, G_Message_t *msg)
+static void mssithra_pain(edict_t *self, G_Message_t *msg)
 {
 	//fixme - make part fly dir the vector from hit loc to sever loc
 	edict_t	*targ, *attacker;
@@ -116,7 +116,7 @@ void mssithra_pain(edict_t *self, G_Message_t *msg)
 		SetAnim(self, ANIM_ROAR1);//make him tougher? more aggressive?
 }
 
-void mssithra_pain_react (edict_t *self)
+static void mssithra_pain_react (edict_t *self)
 {
 	if (!self->enemy)
 	{
@@ -136,7 +136,7 @@ void mssithra_pain_react (edict_t *self)
 //DEATHS
 //===========================================
 
-void mssithra_death(edict_t *self, G_Message_t *msg)
+static void mssithra_death(edict_t *self, G_Message_t *msg)
 {
 	self->svflags |= SVF_DEADMONSTER;
 	self->msgHandler=DyingMsgHandler;
@@ -172,7 +172,7 @@ void mssithra_dead(edict_t *self)
 	gi.linkentity(self);
 }
 
-void mssithraKillSelf (edict_t *self)
+static void mssithraKillSelf (edict_t *self)
 {
 	vec3_t gore_spot;
 
@@ -190,7 +190,7 @@ void mssithraKillSelf (edict_t *self)
 //ATTACKS
 //===========================================
 
-void mssithra_melee(edict_t *self, G_Message_t *msg)
+static void mssithra_melee(edict_t *self, G_Message_t *msg)
 {
 	vec3_t	v;
 	float	len, melee_range, min_seperation;
@@ -211,7 +211,7 @@ void mssithra_melee(edict_t *self, G_Message_t *msg)
 		G_QPostMessage(self, MSG_STAND,PRI_DIRECTIVE, NULL);
 }
 
-void mssithra_missile(edict_t *self, G_Message_t *msg)
+static void mssithra_missile(edict_t *self, G_Message_t *msg)
 {//NEWSTUFF: jump closer to claw, loop shooting anims
 	if (M_ValidTarget(self, self->enemy))
 	{
@@ -266,7 +266,7 @@ void mssithraSwipe (edict_t *self)
 	gi.sound(self, CHAN_WEAPON, Sounds[SND_SWIPE], 1, ATTN_NORM, 0);
 }
 
-void mssithra_missile_explode(edict_t *self)
+static void mssithra_missile_explode(edict_t *self)
 {
 	int damage = irand(8, 16);
 
@@ -324,7 +324,7 @@ edict_t *MssithraAlphaArrowReflect(edict_t *self, edict_t *other, vec3_t vel)
 }
 
 
-void mssithraAlphaArrowTouch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surface)
+static void mssithraAlphaArrowTouch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surface)
 {
 	// are we reflecting ?
 	if (self->reflect_debounce_time)
@@ -483,7 +483,7 @@ void mssithraArrow(edict_t *self)
 	}
 }
 
-void mssithraCheckLoop (edict_t *self, float frame)
+static void mssithraCheckLoop (edict_t *self, float frame)
 {//see if should fire again
 	vec3_t	v;
 	float	len, melee_range, min_seperation, jump_range;
@@ -565,7 +565,7 @@ void mssithraMood(edict_t *self)
 	(void)mssithraCheckMood(self);
 }
 
-void mssithra_postthink(edict_t *self)
+static void mssithra_postthink(edict_t *self)
 {
 	//Only display a lifemeter if we have an enemy
 	if (self->enemy)

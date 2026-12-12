@@ -484,7 +484,7 @@ DreamyHyperMechaAtomicGalaxyPhaseIIPlusEXAlphaSolidProRad_SpawnerUpdate (struct 
 	return (true);
 }
 
-void
+static void
 DreamyHyperMechaAtomicGalaxyPhaseIIPlusEXAlphaSolidProRad(centity_t *owner,int type,int flags, vec3_t org)
 {
 	client_entity_t	*fx;
@@ -1321,7 +1321,7 @@ beam_add_to_view(struct client_entity_s *self, centity_t *owner)
 	return true;
 }
 
-void
+static void
 FXMorkBeam2(centity_t *owner, vec3_t startpos)
 {
 	client_entity_t	*fx;
@@ -1425,7 +1425,7 @@ MorkMissileThink3(struct client_entity_s *self, centity_t *owner)
 	return true;
 }
 
-void
+static void
 FXMorkMissile(centity_t *owner, vec3_t startpos)
 {
 	client_entity_t	*fx;
@@ -1496,7 +1496,7 @@ extern client_entity_t *MakeLightningPiece(int type, float width, vec3_t start, 
 #define LIGHTNING_TYPE_BLUE		0
 #define LIGHTNING_WIDTH			1.0
 
-void
+static void
 FXMorkMissileHit(vec3_t origin, vec3_t dir)
 {
 	client_entity_t	*fx;
@@ -1579,7 +1579,7 @@ FXMMissileTrailThink(struct client_entity_s *self, centity_t *Owner)
 	return true;
 }
 
-void
+static void
 FXMorkTrackingMissile(centity_t *owner, vec3_t origin, vec3_t velocity)
 {
 	client_entity_t	*Trail;

@@ -36,7 +36,7 @@ static ClassResourceInfo_t resInfo;
 float mist_yaw;
 #define MIST_ADD 35
 
-void Elflord_c_gib(edict_t *self, G_Message_t *msg)
+static void Elflord_c_gib(edict_t *self, G_Message_t *msg)
 {
 	gi.CreateEffect(self, FX_WEAPON_SPHEREEXPLODE, CEF_OWNERS_ORIGIN, NULL,
 					"db", self->movedir, (byte)(AVG_VEC3T(self->rrs.scale) * 7.5));
@@ -111,7 +111,7 @@ void elflord_mist(edict_t *self, float x, float y, float z)
 /*-------------------------------------------------------------------------
 	Elflord_c_anims
 -------------------------------------------------------------------------*/
-void Elflord_c_anims(edict_t *self, G_Message_t *msg)
+static void Elflord_c_anims(edict_t *self, G_Message_t *msg)
 {
 	int int_msg;
 	int curr_anim;

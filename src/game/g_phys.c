@@ -1538,7 +1538,7 @@ SV_Physics_Step(edict_t *ent)
 	SV_RunThink(ent);
 }
 
-void
+static void
 SV_Physics_Script_Angular(edict_t *ent)
 {
 	vec3_t Forward;
@@ -3109,7 +3109,7 @@ void CheckInWater(FormMove_t *formMove)
 // Returns false if any part of the bottom of the entity is off an edge that
 // is not a staircase.
 //---------------------------------------------------------------------------------
-qboolean CheckFooting(edict_t *self, vec3_t origin)
+static qboolean CheckFooting(edict_t *self, vec3_t origin)
 {
 	vec3_t	mins, maxs, start, stop;
 	int		x, y;
@@ -3422,7 +3422,7 @@ void CreateMove_Step(edict_t *self, vec3_t move, float dist)
 //
 //---------------------------------------------------------------------------------
 
-void AttemptAdjustOriginToValidPosition(vec3_t adjustFrom, edict_t *self, vec3_t origin)
+static void AttemptAdjustOriginToValidPosition(vec3_t adjustFrom, edict_t *self, vec3_t origin)
 {
 	FormMove_t formMove;
 

@@ -13,13 +13,13 @@
 
 void create_redarrow(edict_t *redarrow);
 
-void RedRainRemove(edict_t *self)
+static void RedRainRemove(edict_t *self)
 {
 	G_RemoveEffects(self, FX_REMOVE_EFFECTS);
 	G_SetToFree(self);
 }
 
-void RedRainThink(edict_t *self)
+static void RedRainThink(edict_t *self)
 {
 	edict_t *victim=NULL;
 	vec3_t startpos, endpos, diffpos, min, max, hitpos, vec;
@@ -220,7 +220,7 @@ edict_t *RedRainMissileReflect(edict_t *self, edict_t *other, vec3_t vel)
 // RedRainMissile touch
 // ****************************************************************************
 
-void RedRainMissileTouch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surface)
+static void RedRainMissileTouch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surface)
 {
 	vec3_t				org, end;
 	edict_t				*damagearea;
@@ -342,7 +342,7 @@ void RedRainMissileTouch(edict_t *self, edict_t *other, const cplane_t *plane, c
 // RedRainMissile think
 // ****************************************************************************
 
-void RedRainMissileThink(edict_t *self)
+static void RedRainMissileThink(edict_t *self)
 {
 	self->svflags |= SVF_NOCLIENT;
 	self->think = NULL;

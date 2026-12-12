@@ -1094,7 +1094,7 @@ void WritePlayerinfo_effects(edict_t *ent)
 // Deal with incidental player stuff, like setting the personal light to OFF if its should be.
 // ************************************************************************************************
 
-void PlayerTimerUpdate(edict_t *ent)
+static void PlayerTimerUpdate(edict_t *ent)
 {
 	playerinfo_t *playerinfo;
 

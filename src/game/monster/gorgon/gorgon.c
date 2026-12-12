@@ -195,7 +195,7 @@ void gorgon_roar_sound (edict_t *self)
 }
 
 
-void gorgon_roar_response_go (edict_t *self)
+static void gorgon_roar_response_go (edict_t *self)
 {
 	self->pre_think = NULL;
 	self->next_pre_think = -1;
@@ -208,7 +208,7 @@ void gorgon_roar_response_go (edict_t *self)
 	self->nextthink = level.time + 0.1;
 }
 
-void gorgon_roar_response (edict_t *self, G_Message_t *msg)
+static void gorgon_roar_response (edict_t *self, G_Message_t *msg)
 {//respond to call
 	if (!irand(0, 3))
 		return;//25% don't roar back
@@ -258,7 +258,7 @@ void gorgonRoar (edict_t *self)
 	//	AlertMonsters(self, self->enemy, 5, 1);
 }
 
-qboolean gorgonFindAsleepGorgons (edict_t *self)
+static qboolean gorgonFindAsleepGorgons (edict_t *self)
 {//sees if there are any gorgons in range that aren't awake
 	edict_t *found = NULL;
 
@@ -325,7 +325,7 @@ void gorgon_watch(edict_t *self, G_Message_t *msg)
 		SetAnim(self, GORGON_ANIM_STAND1);
 }
 
-qboolean gorgon_check_attack(edict_t *self)
+static qboolean gorgon_check_attack(edict_t *self)
 {
 	vec3_t	v, vr, vf;
 	float	dot, dot2, len;
@@ -924,7 +924,7 @@ void gorgon_mood(edict_t *self)
 	}
 }
 
-void gorgon_check_mood (edict_t *self, G_Message_t *msg)
+static void gorgon_check_mood (edict_t *self, G_Message_t *msg)
 {
 	G_ParseMsgParms(msg, MSG_CHECK_MOOD_FORMAT, &self->ai_mood);
 
@@ -1370,7 +1370,7 @@ void gorgon_jump (edict_t *self)
 
 //Gorgon Evasion!
 
-void gorgon_evade (edict_t *self, G_Message_t *msg)
+static void gorgon_evade (edict_t *self, G_Message_t *msg)
 {
 	edict_t			*projectile;
 	HitLocation_t	HitLocation;
@@ -2124,7 +2124,7 @@ void gorgon_ai_eat(edict_t *self, float crap)
 	}
 }
 
-void gorgon_jump_msg (edict_t *self, G_Message_t *msg)
+static void gorgon_jump_msg (edict_t *self, G_Message_t *msg)
 {
 	if (self->jump_chance < irand(0, 100))
 		return;

@@ -11,7 +11,7 @@
 #include "common/h2rand.h"
 
 
-void env_dust_use(edict_t *self, edict_t *other, edict_t *activator)
+static void env_dust_use(edict_t *self, edict_t *other, edict_t *activator)
 {
 	byte	count, magb;
 	float	mag;
@@ -68,7 +68,7 @@ void SP_env_dust (edict_t *self)
 
 #define START_OFF 8
 
-void smoke_use (edict_t *self, edict_t *other, edict_t *activator)
+static void smoke_use (edict_t *self, edict_t *other, edict_t *activator)
 {
 	vec3_t	dir;
 	byte	scale,speed,wait,maxrange;

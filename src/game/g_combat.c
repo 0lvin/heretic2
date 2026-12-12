@@ -258,7 +258,7 @@ CanDamageFromLoc(edict_t *targ, edict_t *inflictor, vec3_t origin)
 	return false;
 }
 
-void
+static void
 SpawnReward(edict_t *self, edict_t *attacker)
 {
 	gitem_t	*item, *lookup;
@@ -855,7 +855,7 @@ CheckTeamDamage(const edict_t *targ, const edict_t *attacker)
 	return false;
 }
 
-qboolean flammable (edict_t *targ)
+static qboolean flammable (edict_t *targ)
 {
 	if (targ->gib == GIB_CLOTH||
 		targ->gib == GIB_ORGANIC||

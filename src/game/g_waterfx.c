@@ -10,7 +10,7 @@
 
 void monster_sync_scale_mins_maxs(edict_t *self);
 
-void waterdrip_go(edict_t *self)
+static void waterdrip_go(edict_t *self)
 {
 	byte	frame;
 
@@ -26,7 +26,7 @@ void waterdrip_go(edict_t *self)
 	self->think = NULL;
 }
 
-void waterdrip_use (edict_t *self, edict_t *other, edict_t *activator)
+static void waterdrip_use (edict_t *self, edict_t *other, edict_t *activator)
 {
 
 	if (!self->PersistantCFX)
@@ -70,7 +70,7 @@ void SP_env_water_drip(edict_t *self)
 
 #define FOUNTAIN_OFF 32
 
-void fountain_use (edict_t *self, edict_t *other, edict_t *activator)
+static void fountain_use (edict_t *self, edict_t *other, edict_t *activator)
 {
 	byte		frame;
 	short	drop;

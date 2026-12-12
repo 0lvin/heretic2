@@ -53,7 +53,7 @@ edict_t *PhoenixMissileReflect(edict_t *self, edict_t *other, vec3_t vel)
 // ****************************************************************************
 // PhoenixMissile touch
 // ****************************************************************************
-void PhoenixMissileTouch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surface)
+static void PhoenixMissileTouch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surface)
 {
 	int			makeScorch;
 	vec3_t		planedir;
@@ -128,7 +128,7 @@ void PhoenixMissileTouch(edict_t *self, edict_t *other, const cplane_t *plane, c
 // PhoenixMissile think
 // ****************************************************************************
 
-void PhoenixMissileThink(edict_t *self)
+static void PhoenixMissileThink(edict_t *self)
 {
 	self->svflags |= SVF_NOCLIENT;
 	self->think = NULL;

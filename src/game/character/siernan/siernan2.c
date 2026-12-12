@@ -38,7 +38,7 @@ static ClassResourceInfo_t resInfo;
 /*-------------------------------------------------------------------------
 	siernan2_c_anims
 -------------------------------------------------------------------------*/
-void siernan2_c_anims(edict_t *self, G_Message_t *msg)
+static void siernan2_c_anims(edict_t *self, G_Message_t *msg)
 {
 	int int_msg;
 	int curr_anim;

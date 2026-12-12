@@ -628,15 +628,15 @@ ClientObituary(edict_t *self, const edict_t *inflictor /* unused */,
 	}
 }
 
-void
-ClientSetSkinType(edict_t *ent, char *skinname)
+static void
+ClientSetSkinType(edict_t *ent)
 {
 	SetupPlayerinfo_effects(ent);
 	PlayerUpdateModelAttributes(ent);
 	WritePlayerinfo_effects(ent);
 }
 
-void
+static void
 BleederThink(edict_t *self)
 {
 	vec3_t	bleed_spot, bleed_dir, forward, right, up;
@@ -687,7 +687,7 @@ byebye:
 
 }
 
-void
+static void
 SpawnBleeder(edict_t *self, edict_t *other, vec3_t bleed_dir, vec3_t bleed_spot)//, byte refpoint)
 {
 	edict_t	*bleeder;
@@ -893,7 +893,7 @@ int Bit_for_MeshNode_player [16] =
 	BIT_HEAD,//		15 - head
 };
 
-qboolean
+static qboolean
 canthrownode_player(edict_t *self, int BP, int *throw_nodes)
 {//see if it's on, if so, add it to throw_nodes
 	//turn it off on thrower
@@ -908,7 +908,7 @@ canthrownode_player(edict_t *self, int BP, int *throw_nodes)
 	return false;
 }
 
-void
+static void
 player_dropweapon(edict_t *self, int damage, int whichweaps)
 {//FIXME: OR in the BIT_... to playerinfo->altparts!
 	vec3_t handspot, forward, right, up;
@@ -1396,7 +1396,7 @@ player_leader_effect(void)
 }
 
 
-void player_make_gib(edict_t *self, edict_t *attacker)
+static void player_make_gib(edict_t *self, edict_t *attacker)
 {
 	byte		magb;
 	float		mag;
@@ -2696,7 +2696,7 @@ CopyToBodyQue(edict_t *ent)
 	gi.linkentity(body);
 }
 
-void
+static void
 player_body_die(edict_t *self,edict_t *inflictor,edict_t *attacker,int damage, vec3_t point)
 {
 	byte	magb;
@@ -3726,9 +3726,7 @@ PutClientInServer(edict_t *ent)
 	PlayerUpdateModelAttributes(ent);
 	WritePlayerinfo_effects(ent);
 
-	// Make sure the skin attributes are transferred.
-
-	ClientSetSkinType(ent, Info_ValueForKey (ent->client->pers.userinfo, "skin"));
+	ClientSetSkinType(ent);
 
 	if (deathmatch->value||coop->value)
 	{
@@ -4159,7 +4157,7 @@ ClientUserinfoChanged(edict_t *ent, char *userinfo)
 	}
 
 	// Change skins, but lookup the proper skintype.
-	ClientSetSkinType(ent, s);
+	ClientSetSkinType(ent);
 
 	// FOV.
 

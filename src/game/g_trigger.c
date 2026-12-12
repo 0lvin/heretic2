@@ -373,7 +373,7 @@ Trigger_Activate(edict_t *self, G_Message_t *msg)
 	gi.linkentity(self);
 }
 
-void Trigger_Sounds(edict_t *self)
+static void Trigger_Sounds(edict_t *self)
 {
 	if (self->sounds == 1)
 		self->noise_index = gi.soundindex("misc/secret.wav");
@@ -667,7 +667,7 @@ SP_trigger_key(edict_t *self)
  * ------FIELDS------------
  * Use "item" to specify the required puzzle item, for example "key_data_cd"
  */
-void
+static void
 trigger_puzzle_use(edict_t *self, edict_t *other /* unused */,
 		edict_t *activator)
 {
@@ -1117,7 +1117,7 @@ void ActivateTrigger_Activated(edict_t *self, edict_t *activator)
 	}
 }
 
-void
+static void
 trigger_quit_to_menu_touch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
 {
 	if (!other->client)
@@ -1126,7 +1126,7 @@ trigger_quit_to_menu_touch(edict_t *self, edict_t *other, const cplane_t *plane,
 	gi.AddCommandString("menu_main\n");
 }
 
-void
+static void
 trigger_quit_to_menu_use(edict_t *self, edict_t *other, edict_t *activator)
 {
 	if (!activator->client)
@@ -1161,7 +1161,7 @@ SP_trigger_quit_to_menu(edict_t *self)
 	gi.linkentity(self);
 }
 
-void mappercentage_use (edict_t *self, edict_t *other)
+static void mappercentage_use (edict_t *self, edict_t *other)
 {
 	if (!other->client)	// Only players use these
 		return;
@@ -1194,7 +1194,7 @@ void SP_trigger_mappercentage (edict_t *self)
 }
 
 
-void lightning_use (edict_t *self, edict_t *other)
+static void lightning_use (edict_t *self, edict_t *other)
 {
 	edict_t *target=NULL;
 	byte	width, duration;
@@ -1228,7 +1228,7 @@ void lightning_use (edict_t *self, edict_t *other)
 	}
 }
 
-void lightning_go (edict_t *self, edict_t *other, edict_t *activator)
+static void lightning_go (edict_t *self, edict_t *other, edict_t *activator)
 {
 	lightning_use (self,other);
 }
@@ -1261,14 +1261,14 @@ void SP_trigger_lightning (edict_t *self)
 	self->use = lightning_go;	// This is so a trigger_relay can use it.
 }
 
-void quake_quiet(edict_t *self)
+static void quake_quiet(edict_t *self)
 {
 	gi.sound(self, CHAN_NO_PHS_ADD+CHAN_VOICE,self->moveinfo.sound_end, 1, ATTN_NORM, 0);
 	self->nextthink = level.time + FRAMETIME;
 	self->think = G_FreeEdict;
 }
 
-void quake_use (edict_t *self, edict_t *other)
+static void quake_use (edict_t *self, edict_t *other)
 {
 	edict_t *killsound;
 	int count,time;
@@ -1342,7 +1342,7 @@ void SP_trigger_quake (edict_t *self)
 	self->TriggerActivated = quake_use;
 }
 
-void
+static void
 ClipDistance_touch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
 {
 	char temp[10];
@@ -1387,14 +1387,14 @@ void SP_trigger_farclip (edict_t *self)
 
 }
 
-void trigger_endgame_think(edict_t *self)
+static void trigger_endgame_think(edict_t *self)
 {
 	gi.AddCommandString("newcoopgame\n");
 
 	G_SetToFree(self);
 }
 
-void
+static void
 Touch_endgame(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
 {
 	cvar_t *sv_loopcoop;
@@ -1439,7 +1439,7 @@ Touch_endgame(edict_t *self, edict_t *other, const cplane_t *plane, const csurfa
 	}
 }
 
-void
+static void
 Use_endgame(edict_t *self, edict_t *other, edict_t *activator)
 {
 	cvar_t *sv_loopcoop;
@@ -1524,20 +1524,20 @@ void SP_trigger_PlayerPushLever(edict_t *self)
 //----------------------------------------------------------------------
 
 
-void
+static void
 push_touch_trigger(edict_t *self, edict_t *activator)
 {
 	trigger_push_touch(self, activator, NULL, NULL);
 }
 
-void
+static void
 TrigPush_Deactivate(edict_t *self, G_Message_t *msg)
 {
 	self->solid = SOLID_NOT;
 	self->touch = NULL;
 }
 
-void
+static void
 TrigPush_Activate(edict_t *self, G_Message_t *msg)
 {
 	self->solid = SOLID_TRIGGER;
@@ -1593,7 +1593,7 @@ trigger_effect(edict_t *self)
 	}
 }
 
-void
+static void
 trigger_push_inactive(edict_t *self)
 {
 	if (!self)
@@ -2638,7 +2638,7 @@ choose_cdtrack_touch(edict_t *self, edict_t *other, const cplane_t *plane /* unu
 	G_SetToFree(self);
 }
 
-void
+static void
 choose_cdtrack_use(edict_t *self, edict_t *other, edict_t *activator)
 {
 	choose_cdtrack_touch(self, other, NULL, NULL);

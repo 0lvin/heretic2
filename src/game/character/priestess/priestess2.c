@@ -39,7 +39,7 @@ static ClassResourceInfo_t resInfo;
 /*-------------------------------------------------------------------------
 	priestess2_c_anims
 -------------------------------------------------------------------------*/
-void priestess2_c_anims(edict_t *self, G_Message_t *msg)
+static void priestess2_c_anims(edict_t *self, G_Message_t *msg)
 {
 	int int_msg;
 	int curr_anim;

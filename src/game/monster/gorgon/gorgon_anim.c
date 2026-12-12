@@ -35,7 +35,7 @@ void ai_moveright (edict_t *self, float dist);
 
 #define GORGON_SWERVE_MULT	(GORGON_SWERVE/GORGON_STEPS_INT1)
 
-void gorgon_ai_run (edict_t *self, float dist)
+static void gorgon_ai_run (edict_t *self, float dist)
 {
 	float offset;
 
@@ -188,7 +188,7 @@ mmove_t gorgon_move_walk = {FRAME_walk1, FRAME_walk12, NULL, gorgon_mood, gorgon
 /*----------------------------------------------------------------------
   Gorgon  Melee while Running
 -----------------------------------------------------------------------*/
-void gorgon_melee5check (edict_t *self)
+static void gorgon_melee5check (edict_t *self)
 {
 	if (self->monsterinfo.currframeindex == 0)
 	{
@@ -198,7 +198,7 @@ void gorgon_melee5check (edict_t *self)
 		gorgon_footstep(self);
 }
 
-void gorgon_ai_charge2 (edict_t *self, float dist)
+static void gorgon_ai_charge2 (edict_t *self, float dist)
 {
 	if (!visible(self, self->enemy))
 		return;
@@ -517,12 +517,12 @@ static mh2frame_t gorgon_frames_pain3 [] =
 };
 mmove_t gorgon_move_pain3 = {FRAME_painc1, FRAME_painc5, NULL, gorgon_mood, gorgon_frames_pain3};
 
-void gorgon_smoke(edict_t *self)
+static void gorgon_smoke(edict_t *self)
 {
 	gorgon_land(self);
 }
 
-void gorgondeath1_fall (edict_t *self)
+static void gorgondeath1_fall (edict_t *self)
 {
 	if (self->s.frame == FRAME_deatha13)
 		gorgon_smoke(self);
@@ -557,12 +557,12 @@ mmove_t gorgon_move_die1 = {FRAME_deatha1, FRAME_deatha19, NULL, gorgon_dead, go
 /*----------------------------------------------------------------------
   Gorgon Death2 - fly backwards and twitch
 -----------------------------------------------------------------------*/
-void gorgon_starttwitch(edict_t *self)
+static void gorgon_starttwitch(edict_t *self)
 {
 	self->monsterinfo.thinkinc = MONSTER_THINK_INC;//FRAMETIME;
 }
 
-void gorgon_nexttwitch(edict_t *self)
+static void gorgon_nexttwitch(edict_t *self)
 {
 	self->monsterinfo.thinkinc = FRAMETIME * 4  + flrand(0.0, 4.0);
 }
@@ -621,14 +621,14 @@ static mh2frame_t gorgon_frames_death2slide [] =
 };
 mmove_t gorgon_move_death2slide = {FRAME_slide1, FRAME_slide31, NULL, gorgon_dead, gorgon_frames_death2slide};
 
-void gorgon_death2_slide (edict_t *self)
+static void gorgon_death2_slide (edict_t *self)
 {
 
 	self->monsterinfo.currentmove = &gorgon_move_death2slide;
 	self->monsterinfo.nextframeindex = 0;
 }
 
-void gorgon_death2throw (edict_t *self)
+static void gorgon_death2throw (edict_t *self)
 {
 	vec3_t		forward;
 
@@ -638,7 +638,7 @@ void gorgon_death2throw (edict_t *self)
 	self->velocity[2] = 200;
 }
 
-void gorgon_death2 (edict_t *self)
+static void gorgon_death2 (edict_t *self)
 {
 	self->velocity[2] = -120;
 }

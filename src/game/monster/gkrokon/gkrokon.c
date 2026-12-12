@@ -250,7 +250,7 @@ void GkrokonSpoo(edict_t *self)
 	SkitterAway
 -----------------------------------------------*/
 
-void SkitterAway(edict_t *self)
+static void SkitterAway(edict_t *self)
 {
 	if (irand(0,10) < 2 && self->monsterinfo.attack_finished < level.time)
 	{
@@ -403,7 +403,7 @@ void beetle_idle_sound(edict_t *self)
 	beetle_skitter
 -----------------------------------------------*/
 
-void beetle_skitter(edict_t *self, G_Message_t *Msg)
+static void beetle_skitter(edict_t *self, G_Message_t *Msg)
 {
 	if (self->spawnflags&MSF_FIXED)
 		SetAnim(self, GKROKON_ANIM_DELAY);
@@ -415,7 +415,7 @@ void beetle_skitter(edict_t *self, G_Message_t *Msg)
 	beetle_check_mood
 -----------------------------------------------*/
 
-void beetle_check_mood (edict_t *self, G_Message_t *msg)
+static void beetle_check_mood (edict_t *self, G_Message_t *msg)
 {
 	G_ParseMsgParms(msg, MSG_CHECK_MOOD_FORMAT, &self->ai_mood);
 
@@ -426,7 +426,7 @@ void beetle_check_mood (edict_t *self, G_Message_t *msg)
 	beetle_walk
 -----------------------------------------------*/
 
-void beetle_walk(edict_t *self,G_Message_t *Msg)
+static void beetle_walk(edict_t *self,G_Message_t *Msg)
 {
 	if (self->spawnflags&MSF_FIXED)
 		SetAnim(self, GKROKON_ANIM_STAND3);
@@ -438,7 +438,7 @@ void beetle_walk(edict_t *self,G_Message_t *Msg)
 	beetle_run
 -----------------------------------------------*/
 
-void beetle_run(edict_t *self, G_Message_t *Msg)
+static void beetle_run(edict_t *self, G_Message_t *Msg)
 {
 	int		chance;
 	float	dist;
@@ -491,7 +491,7 @@ void beetle_run(edict_t *self, G_Message_t *Msg)
 	beetle_stand
 -----------------------------------------------*/
 
-void beetle_stand(edict_t *self,G_Message_t *Msg)
+static void beetle_stand(edict_t *self,G_Message_t *Msg)
 {
 	if (self->spawnflags & MSF_EXTRA1)
 		SetAnim(self, GKROKON_ANIM_STAND1);
@@ -503,7 +503,7 @@ void beetle_stand(edict_t *self,G_Message_t *Msg)
 	beetle_melee
 -----------------------------------------------*/
 
-void beetle_missile(edict_t *self,G_Message_t *Msg)
+static void beetle_missile(edict_t *self,G_Message_t *Msg)
 {
 	int		chance;
 	float	dist;
@@ -583,7 +583,7 @@ void beetle_missile(edict_t *self,G_Message_t *Msg)
 	G_QPostMessage(self, MSG_STAND, PRI_DIRECTIVE, NULL);
 }
 
-void beetle_melee(edict_t *self,G_Message_t *Msg)
+static void beetle_melee(edict_t *self,G_Message_t *Msg)
 {
 	beetle_missile(self, Msg);
 }
@@ -592,7 +592,7 @@ void beetle_melee(edict_t *self,G_Message_t *Msg)
 	beetle_pain
 -----------------------------------------------*/
 
-void beetle_pain(edict_t *self,G_Message_t *Msg)
+static void beetle_pain(edict_t *self,G_Message_t *Msg)
 {
 	edict_t	*targ, *attacker;
 	int	temp, damage;
@@ -622,7 +622,7 @@ void beetle_pain(edict_t *self,G_Message_t *Msg)
 	beetle_eat
 -----------------------------------------------*/
 
-void beetle_eat(edict_t *self,G_Message_t *Msg)
+static void beetle_eat(edict_t *self,G_Message_t *Msg)
 {
 	int chance = irand(0,2);
 
@@ -644,7 +644,7 @@ void beetle_eat(edict_t *self,G_Message_t *Msg)
 	beetle_death
 -----------------------------------------------*/
 
-void beetle_death(edict_t *self,G_Message_t *Msg)
+static void beetle_death(edict_t *self,G_Message_t *Msg)
 {
 	edict_t	*targ, *inflictor, *attacker;
 	float	damage;
@@ -699,7 +699,7 @@ int Bit_for_MeshNode_gk [NUM_MESH_NODES] =
 	BIT_SHELLB_P1,
 };
 
-qboolean canthrownode_gk (edict_t *self, int BP, int *throw_nodes)
+static qboolean canthrownode_gk (edict_t *self, int BP, int *throw_nodes)
 {//see if it's on, if so, add it to throw_nodes
 	//turn it off on thrower
 	if (!(self->s.fmnodeinfo[BP].flags & FMNI_NO_DRAW))
@@ -712,7 +712,7 @@ qboolean canthrownode_gk (edict_t *self, int BP, int *throw_nodes)
 	return false;
 }
 
-void beetle_dismember(edict_t *self, int damage, int HitLocation)
+static void beetle_dismember(edict_t *self, int damage, int HitLocation)
 {
 	int			throw_nodes = 0;
 	vec3_t		gore_spot, right;
@@ -948,7 +948,7 @@ void beetle_dismember(edict_t *self, int damage, int HitLocation)
 	}
 }
 
-void beetle_dead_pain (edict_t *self, G_Message_t *msg)
+static void beetle_dead_pain (edict_t *self, G_Message_t *msg)
 {
 	if (self->health<=-80)
 	{

@@ -34,14 +34,14 @@ static void FlyingFistFizzleThink(edict_t *self)
 // ****************************************
 // Creation functions
 // ****************************************
-void FlyingFistInitThink(edict_t *self)
+static void FlyingFistInitThink(edict_t *self)
 {
 	self->svflags |= SVF_NOCLIENT;
 	self->think = FlyingFistFizzleThink;
 	FlyingFistFizzleThink(self);
 }
 
-void CreateFlyingFist(edict_t *flyingfist)
+static void CreateFlyingFist(edict_t *flyingfist)
 {
 	flyingfist->s.effects |= EF_ALWAYS_ADD_EFFECTS;
 	flyingfist->svflags |= SVF_ALWAYS_SEND;

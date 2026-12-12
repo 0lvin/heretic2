@@ -18,7 +18,7 @@ static void HellboltTouch(edict_t *Self,edict_t *Other, const cplane_t *Plane, c
 #define HELLBOLT_RADIUS			0.0
 
 // guts of creating a hell bolt
-void create_hellbolt(edict_t *hellbolt)
+static void create_hellbolt(edict_t *hellbolt)
 {
 
 	hellbolt->s.effects |= EF_ALWAYS_ADD_EFFECTS;

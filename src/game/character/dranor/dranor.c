@@ -45,7 +45,7 @@ static ClassResourceInfo_t resInfo;
 /*-------------------------------------------------------------------------
 	victimSsithra_c_anims
 -------------------------------------------------------------------------*/
-void Dranor_c_anims(edict_t *self, G_Message_t *msg)
+static void Dranor_c_anims(edict_t *self, G_Message_t *msg)
 {
 	int int_msg;
 	int curr_anim;

@@ -64,7 +64,7 @@ static ClassResourceInfo_t resInfo;
 	elflord_projectile_blocked
 -----------------------------------------------*/
 
-void elflord_projectile_blocked( edict_t *self, trace_t *trace )
+static void elflord_projectile_blocked( edict_t *self, trace_t *trace )
 {
 	vec3_t vel;
 
@@ -425,7 +425,7 @@ void elflord_death_start(edict_t *self, G_Message_t *msg)
 	elflord_pain
 -----------------------------------------------*/
 
-void elflord_pain (edict_t *self, G_Message_t *msg)
+static void elflord_pain (edict_t *self, G_Message_t *msg)
 {
 	if (irand(0,9))
 		return;
@@ -449,7 +449,7 @@ void elflordSound(edict_t *self, float channel, float sndindex, float atten)
 	elflord_FindMoveTarget
 -----------------------------------------------*/
 
-void elflord_FindMoveTarget (edict_t *self)
+static void elflord_FindMoveTarget (edict_t *self)
 {
 	edict_t *movetarg = NULL, *lastvalid = NULL;
 	vec3_t	vel, target;
@@ -564,7 +564,7 @@ void elflord_FixAngles(edict_t *self)
 	elflord_MoveToFinalPosition
 -----------------------------------------------*/
 
-void elflord_MoveToFinalPosition( edict_t *self )
+static void elflord_MoveToFinalPosition( edict_t *self )
 {
 	edict_t *movetarg = NULL;
 	vec3_t	vel, target;
@@ -699,7 +699,7 @@ void elfLordPause(edict_t *self)
 	elfLordWakeUp
 -----------------------------------------------*/
 
-void elfLordWakeUp (edict_t *self, G_Message_t *msg)
+static void elfLordWakeUp (edict_t *self, G_Message_t *msg)
 {
 	SetAnim(self, ELFLORD_ANIM_COME_TO_LIFE);
 }
@@ -737,7 +737,7 @@ void elflord_SlideMeter( edict_t *self )
 	elflord_PreThink
 -----------------------------------------------*/
 
-void elflord_PreThink( edict_t *self )
+static void elflord_PreThink( edict_t *self )
 {
 	if (self->enemy && self->count >= self->max_health)
 	{

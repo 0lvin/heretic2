@@ -67,7 +67,7 @@ void Create_rand_relect_vect(vec3_t in, vec3_t out)
 }
 
 // https://github.com/mdeguzis/ftequake
-void VectorAngles(float* forward, float* up, float* result)	//up may be NULL
+static void VectorAngles(float* forward, float* up, float* result)	//up may be NULL
 {
 	float	yaw, pitch, roll;
 

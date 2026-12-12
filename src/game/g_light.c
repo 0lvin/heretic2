@@ -42,7 +42,7 @@ LightStaticsInit()
 {
 }
 
-void
+static void
 LightInit(edict_t *self)
 {
 	self->movetype = MOVETYPE_NONE;
@@ -56,7 +56,7 @@ LightInit(edict_t *self)
 	gi.linkentity(self);
 }
 
-void
+static void
 TorchInit(edict_t *self)
 {
 	// no targeted lights in deathmatch, because they cause global messages
@@ -75,7 +75,7 @@ TorchInit(edict_t *self)
 	}
 }
 
-void
+static void
 fire_touch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
 {
 	if (!other->client)
@@ -95,7 +95,7 @@ fire_touch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_
 }
 
 // This creates an entity that will burn the player if he's standing in the fire.
-void
+static void
 create_fire_touch(edict_t *owner, vec3_t origin)
 {
 	edict_t *flame;
@@ -154,7 +154,7 @@ SpawnFlame(edict_t *self, vec3_t origin)
 #define FIRE_OFF 8
 #define FIRE_MOVEABLE 16
 
-void
+static void
 fire_use(edict_t *self, edict_t *other, edict_t *activator)
 {
 	byte scale;
@@ -206,7 +206,7 @@ fire_use(edict_t *self, edict_t *other, edict_t *activator)
 }
 
 
-void
+static void
 firemove_think(edict_t *self)
 {
 	byte scale;
@@ -496,7 +496,7 @@ INVULNERABLE - N/A
 STARTOFF - Light will start off if targeted (default is on)
 -----------------------------------
 */
-void
+static void
 SP_light_flame(edict_t *self)
 {
 	VectorSet(self->mins, -16, -16, -34);

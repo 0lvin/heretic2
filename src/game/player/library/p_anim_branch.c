@@ -77,7 +77,7 @@ qboolean CheckUncrouch(playerinfo_t *playerinfo)
 	CheckCreep
 -----------------------------------------------*/
 
-qboolean CheckCreep(playerinfo_t *playerinfo, int dir)
+static qboolean CheckCreep(playerinfo_t *playerinfo, int dir)
 {
 	trace_t checktrace;
 	vec3_t startpos,endpos, vf, ang, mins;
@@ -1249,7 +1249,7 @@ int BranchLwrRunningStrafe(playerinfo_t *playerinfo)
 	BranchLwrStrafe
 -----------------------------------------------*/
 
-int BranchLwrStrafe(playerinfo_t *playerinfo)
+static int BranchLwrStrafe(playerinfo_t *playerinfo)
 {
 	int curseq;
 
@@ -1869,7 +1869,7 @@ int BranchLwrClimbing(playerinfo_t *playerinfo)
 	BranchUprReadyHands
 -----------------------------------------------*/
 
-int BranchUprReadyHands(playerinfo_t *playerinfo)
+static int BranchUprReadyHands(playerinfo_t *playerinfo)
 {
 	assert(playerinfo);
 
@@ -1904,7 +1904,7 @@ int BranchUprReadyHands(playerinfo_t *playerinfo)
 	BranchUprReadySwordStaff
 -----------------------------------------------*/
 
-int BranchUprReadySwordStaff(playerinfo_t *playerinfo)
+static int BranchUprReadySwordStaff(playerinfo_t *playerinfo)
 {
 	//No arm, no shot
 	if (playerinfo->flags & PLAYER_FLAG_NO_RARM)
@@ -1966,7 +1966,7 @@ int BranchUprReadySwordStaff(playerinfo_t *playerinfo)
 	BranchUprReadyHellStaff
 -----------------------------------------------*/
 
-int BranchUprReadyHellStaff(playerinfo_t *playerinfo)
+static int BranchUprReadyHellStaff(playerinfo_t *playerinfo)
 {
 	//No arm, no shot
 	if (playerinfo->flags & PLAYER_FLAG_NO_RARM)
@@ -1997,7 +1997,7 @@ int BranchUprReadyHellStaff(playerinfo_t *playerinfo)
 	BranchUprReadyBow
 -----------------------------------------------*/
 
-int BranchUprReadyBow(playerinfo_t *playerinfo)
+static int BranchUprReadyBow(playerinfo_t *playerinfo)
 {
 	//No arm, no shot
 	if (playerinfo->flags & PLAYER_FLAG_NO_LARM || playerinfo->flags & PLAYER_FLAG_NO_RARM)

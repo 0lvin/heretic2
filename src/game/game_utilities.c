@@ -241,7 +241,7 @@ reinstate_non_cinematic_entites(edict_t *owner)
 
 }
 
-void GetEdictCenter(edict_t *self, vec3_t out)
+static void GetEdictCenter(edict_t *self, vec3_t out)
 {
 	VectorAverage(self->mins, self->maxs, out);
 	Vec3AddAssign(self->s.origin, out);

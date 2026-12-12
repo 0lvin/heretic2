@@ -209,13 +209,13 @@ void ssithra_spinleft_go(edict_t *self)
 	SetAnim(self,ANIM_SPINLEFT_GO);
 }
 
-void ssithraStartle (edict_t *self)
+static void ssithraStartle (edict_t *self)
 {
 //	gi.dprintf("Startled!\n");
 	SetAnim(self,ANIM_STARTLE);
 }
 
-void ssithraLookRight (edict_t *self)
+static void ssithraLookRight (edict_t *self)
 {
 //	gi.dprintf("Startled to right!\n");
 	SetAnim(self,ANIM_IDLERIGHT);
@@ -425,7 +425,7 @@ qboolean ssithraCheckInWater (edict_t *self)
 	}
 }
 
-void ssithraNamorTriggered (edict_t *self, edict_t *other, edict_t *activator)
+static void ssithraNamorTriggered (edict_t *self, edict_t *other, edict_t *activator)
 {//FIXME: might work anyway?
 	SetAnim(self, ANIM_NAMOR);
 	monster_use(self, other, activator);
@@ -444,7 +444,7 @@ void ssithraVOfs(edict_t *self, float pofs, float yofs, float rofs)
 //make a find_water_top function... pass a vector
 //========================================
 
-qboolean ssithraWaterLedgeNearEnemy (edict_t *self)
+static qboolean ssithraWaterLedgeNearEnemy (edict_t *self)
 {
 	vec3_t enemy_dir, endpos, targ_org;
 	trace_t trace;
@@ -493,7 +493,7 @@ void ssithra_check_namor(edict_t *self)
 	}
 }
 
-void ssithraWhichJump(edict_t *self)
+static void ssithraWhichJump(edict_t *self)
 {
 	vec3_t	Forward, movedir;
 	vec3_t	targ_org;
@@ -1142,7 +1142,7 @@ void ssithraCheckFacedNamor (edict_t *self)
 //PAINS
 //========================================
 
-void ssithraSlideFall (edict_t *self)
+static void ssithraSlideFall (edict_t *self)
 {
 	if (self->mins[2]<0)
 	{
@@ -1168,7 +1168,7 @@ void ssithraSlideFall (edict_t *self)
 	}
 }
 
-void ssithraSlideOff (edict_t *self)
+static void ssithraSlideOff (edict_t *self)
 {
 	vec3_t right;
 
@@ -1178,7 +1178,7 @@ void ssithraSlideOff (edict_t *self)
 	self->nextthink = level.time + FRAMETIME;
 }
 
-void ssithraSplit (edict_t *self, int BodyPart)
+static void ssithraSplit (edict_t *self, int BodyPart)
 {//blood stripe
 	vec3_t	p1, p2, dir, up, right;
 	edict_t	*tophalf;
@@ -1292,7 +1292,7 @@ void ssithraSplit (edict_t *self, int BodyPart)
 11	hl_LegLowerRight,
 12	hl_Max,
 */
-qboolean canthrownode (edict_t *self, int BP, int *throw_nodes)
+static qboolean canthrownode (edict_t *self, int BP, int *throw_nodes)
 {//see if it's on, if so, add it to throw_nodes
 	//turn it off on thrower
 	if (!(self->s.fmnodeinfo[BP].flags & FMNI_NO_DRAW))
@@ -1305,7 +1305,7 @@ qboolean canthrownode (edict_t *self, int BP, int *throw_nodes)
 	return false;
 }
 
-int ssithra_convert_hitloc_dead(edict_t *self, int hl)
+static int ssithra_convert_hitloc_dead(edict_t *self, int hl)
 {
 	qboolean	fellback = false;
 
@@ -1674,7 +1674,7 @@ void ssithra_dismember(edict_t *self, int damage, int HitLocation)
 	}
 }
 
-void ssithra_dead_pain (edict_t *self, G_Message_t *msg)
+static void ssithra_dead_pain (edict_t *self, G_Message_t *msg)
 {
 	if (msg)
 		if (!(self->svflags & SVF_PARTS_GIBBED))
@@ -1952,7 +1952,7 @@ void ssithra_melee(edict_t *self, G_Message_t *msg)
 		G_QPostMessage(self, MSG_STAND, PRI_DIRECTIVE, NULL);
 }
 
-void ssithra_missile(edict_t *self, G_Message_t *msg)
+static void ssithra_missile(edict_t *self, G_Message_t *msg)
 {
 	int	chance;
 
@@ -1989,7 +1989,7 @@ void ssithra_missile(edict_t *self, G_Message_t *msg)
 	}
 }
 
-void ssithra_backup(edict_t *self, G_Message_t *msg)
+static void ssithra_backup(edict_t *self, G_Message_t *msg)
 {
 	if (M_ValidTarget(self, self->enemy))
 	{
@@ -2055,7 +2055,7 @@ void ssithraSwipe (edict_t *self)
 }
 
 // the arrow needs to bounce
-void make_arrow_reflect(edict_t *self, edict_t *arrow)
+static void make_arrow_reflect(edict_t *self, edict_t *arrow)
 {
 	create_ssith_arrow(arrow);
 	arrow->s.modelindex = self->s.modelindex;
@@ -2078,7 +2078,7 @@ void make_arrow_reflect(edict_t *self, edict_t *arrow)
 	G_LinkMissile(arrow);
 }
 
-void ssithraAlphaArrowTouch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surface)
+static void ssithraAlphaArrowTouch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surface)
 {
 	float damage;
 	vec3_t	normal;
@@ -2137,7 +2137,7 @@ void ssithraAlphaArrowTouch(edict_t *self, edict_t *other, const cplane_t *plane
 	G_FreeEdict(self);
 }
 
-void ssithraArrowTouch (edict_t *self,edict_t *Other, const cplane_t *Plane, const csurface_t *Surface)
+static void ssithraArrowTouch (edict_t *self,edict_t *Other, const cplane_t *Plane, const csurface_t *Surface)
 {
 	float damage;
 	vec3_t	normal;
@@ -2194,7 +2194,7 @@ void ssithraArrowTouch (edict_t *self,edict_t *Other, const cplane_t *Plane, con
 	G_FreeEdict(self);
 }
 
-void ssithraArrowExplode(edict_t *self)
+static void ssithraArrowExplode(edict_t *self)
 {
 	int damage = irand(SSITHRA_BIGARROW_DMG_MIN, SSITHRA_BIGARROW_DMG_MAX);
 
@@ -2212,7 +2212,7 @@ void ssithraArrowExplode(edict_t *self)
 	G_FreeEdict(self);
 }
 
-void
+static void
 ssithraDuckArrowTouch (edict_t *self,edict_t *other, const cplane_t *plane, const csurface_t *surface)
 {
 	if (surface&&(surface->flags&SURF_SKY))
@@ -2254,7 +2254,7 @@ void create_ssith_arrow(edict_t *arrow)
 	arrow->s.modelindex = gi.modelindex("models/objects/exarrow/tris.fm");
 }
 
-void ssithraDoArrow(edict_t *self, float z_offs)
+static void ssithraDoArrow(edict_t *self, float z_offs)
 {
 	vec3_t	Forward,check_lead, right, enemy_dir;
 	edict_t	*arrow;
@@ -2333,7 +2333,7 @@ void ssithraDoArrow(edict_t *self, float z_offs)
 	arrow->think=G_FreeEdict;//ssithraArrowThink;
 }
 
-void ssithraDoDuckArrow(edict_t *self, float z_offs)
+static void ssithraDoDuckArrow(edict_t *self, float z_offs)
 {
 	vec3_t	Forward,check_lead, right, enemy_dir;
 	edict_t	*arrow;
@@ -2606,7 +2606,7 @@ void ssithraUnCrouch(edict_t *self)
 	self->viewheight = self->maxs[2] * 0.8;
 }
 
-void ssithra_evade (edict_t *self, G_Message_t *msg)
+static void ssithra_evade (edict_t *self, G_Message_t *msg)
 {
 	edict_t			*projectile;
 	HitLocation_t	HitLocation;
@@ -2770,7 +2770,7 @@ void SsithraMood (edict_t *self)
 	(void)SsithraCheckMood(self);
 }
 
-void ssithra_check_mood (edict_t *self, G_Message_t *msg)
+static void ssithra_check_mood (edict_t *self, G_Message_t *msg)
 {
 	G_ParseMsgParms(msg, MSG_CHECK_MOOD_FORMAT, &self->ai_mood);
 
@@ -2782,7 +2782,7 @@ void ssithra_check_mood (edict_t *self, G_Message_t *msg)
 -----------------------------------------------*/
 #define SSITHRA_SUPPORT_RADIUS 200
 
-void ssithra_sight (edict_t *self, G_Message_t *msg)
+static void ssithra_sight (edict_t *self, G_Message_t *msg)
 {
 	edict_t	*enemy = NULL;
 	byte	sight_type;
@@ -2805,7 +2805,7 @@ void ssithra_sight (edict_t *self, G_Message_t *msg)
 	}
 }
 
-qboolean ssithraAlerted (edict_t *self, alertent_t *alerter, edict_t *enemy)
+static qboolean ssithraAlerted (edict_t *self, alertent_t *alerter, edict_t *enemy)
 {
 	alertent_t	*checkent = NULL;
 	vec3_t	saveangles;

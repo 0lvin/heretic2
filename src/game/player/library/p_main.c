@@ -156,7 +156,7 @@ PlayerUpdateCmdFlags(gclient_t *client)
 	playerinfo->upvel = 0;
 }
 
-int
+static int
 PlayerCheckSlide(playerinfo_t *playerinfo)
 {
 	return false;

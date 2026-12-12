@@ -301,12 +301,12 @@ qboolean MG_GoToRandomBuoy(edict_t *self)
 }
 
 /*
-MG_AssignMonsterNextBuoy(edict_t *self, buoy_t *startbuoy, buoy_t *endbuoy)
+static MG_AssignMonsterNextBuoy(edict_t *self, buoy_t *startbuoy, buoy_t *endbuoy)
 
 Actually assigns the bstartbuoy as the monster's buoy
 */
 
-void MG_AssignMonsterNextBuoy(edict_t *self, buoy_t *startbuoy, buoy_t *endbuoy)
+static void MG_AssignMonsterNextBuoy(edict_t *self, buoy_t *startbuoy, buoy_t *endbuoy)
 {
 	edict_t		*showme;
 
@@ -347,7 +347,7 @@ MG_ValidBestBuoyForEnt
 
 ========================
 */
-qboolean MG_ValidBestBuoyForEnt (edict_t *ent, buoy_t *test_buoy)
+static qboolean MG_ValidBestBuoyForEnt (edict_t *ent, buoy_t *test_buoy)
 {
 	vec3_t	v;
 	float	dist;
@@ -370,7 +370,7 @@ MG_ResolveBuoyConnection
 
 ========================
 */
-qboolean MG_ResolveBuoyConnection(edict_t *self, buoy_t *bestbuoy, buoy_t *e_bestbuoy, vec3_t goalpos, qboolean dont_use_last, qboolean skipjump)
+static qboolean MG_ResolveBuoyConnection(edict_t *self, buoy_t *bestbuoy, buoy_t *e_bestbuoy, vec3_t goalpos, qboolean dont_use_last, qboolean skipjump)
 {//When called directly, this does not and should not set player_buoy
 	buoy_t		*dest = NULL;
 
@@ -504,7 +504,7 @@ MG_MakeStartForcedConnection
 
 ========================
 */
-qboolean MG_MakeStartForcedConnection(edict_t *self, int sforced_buoy, qboolean dont_use_last, qboolean skipjump)
+static qboolean MG_MakeStartForcedConnection(edict_t *self, int sforced_buoy, qboolean dont_use_last, qboolean skipjump)
 {
 	buoy_t		*found_buoy = NULL;
 	buoy_t		*e_bestbuoy = NULL;
@@ -660,7 +660,7 @@ MG_MakeForcedConnection
 
 ========================
 */
-qboolean MG_MakeForcedConnection(edict_t *self, int forced_buoy, qboolean dont_use_last, qboolean skipjump)
+static qboolean MG_MakeForcedConnection(edict_t *self, int forced_buoy, qboolean dont_use_last, qboolean skipjump)
 {
 	buoy_t		*found_buoy = NULL;
 	buoy_t		*e_bestbuoy = NULL;
@@ -773,7 +773,7 @@ MG_MakeNormalConnection
 
 ========================
 */
-qboolean MG_MakeNormalConnection(edict_t *self, qboolean dont_use_last, qboolean skipjump)
+static qboolean MG_MakeNormalConnection(edict_t *self, qboolean dont_use_last, qboolean skipjump)
 {
 	buoy_t		*found_buoy = NULL;
 	buoy_t		*e_bestbuoy = NULL;
@@ -978,7 +978,7 @@ MG_MakeConnection
 
 ========================
 */
-int MG_MakeConnection_Go(edict_t *self, buoy_t *first_buoy, qboolean skipjump)
+static int MG_MakeConnection_Go(edict_t *self, buoy_t *first_buoy, qboolean skipjump)
 {
 	qboolean	found_path = false;
 	qboolean	dont_use_last;
@@ -1399,7 +1399,7 @@ qboolean MG_CheckClearPathToSpot(edict_t *self, vec3_t spot)
 	return true;
 }
 
-qboolean MG_OK_ToShoot(edict_t *self, edict_t *target)
+static qboolean MG_OK_ToShoot(edict_t *self, edict_t *target)
 {
 	if (target == self->enemy ||
 			(target->takedamage &&
@@ -1412,7 +1412,7 @@ qboolean MG_OK_ToShoot(edict_t *self, edict_t *target)
 	return false;
 }
 
-qboolean MG_CheckClearShotToEnemy(edict_t *self)
+static qboolean MG_CheckClearShotToEnemy(edict_t *self)
 {
 	trace_t		trace;
 	vec3_t		startpos, endpos;
@@ -2099,7 +2099,7 @@ void MG_BuoyNavigate(edict_t *self)
 		self->goalentity = self->enemy;
 }
 
-void MG_GenericMoodSet(edict_t *self)
+static void MG_GenericMoodSet(edict_t *self)
 {
 	vec3_t		v, forward, pursue_vel;
 	float		enemydist;

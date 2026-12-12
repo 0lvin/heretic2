@@ -265,7 +265,7 @@ void FXDarkSmoke(vec3_t origin, float scale, float range);
 qboolean FXDebris_Vanish(struct client_entity_s *self, centity_t *owner);
 qboolean FXDebris_Remove(struct client_entity_s *self, centity_t *owner);
 
-void FizzleEffect (client_entity_t *self, vec3_t surface_top, vec3_t normal)
+static void FizzleEffect (client_entity_t *self, vec3_t surface_top, vec3_t normal)
 {
 	vec3_t spot;
 	int	num_puffs, i;

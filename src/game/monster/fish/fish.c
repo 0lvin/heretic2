@@ -67,7 +67,7 @@ static ClassResourceInfo_t resInfo;
 void fish_dead_pain(edict_t *self, G_Message_t *msg);
 
 // bring all our movedir angles up positive again
-void reset_fish_movedir(edict_t *self)
+static void reset_fish_movedir(edict_t *self)
 {
 	while (self->movedir[0] > 360)
 		self->movedir[0] -= 360;
@@ -161,7 +161,7 @@ void fish_update_yaw(edict_t *self)
 
 
 //	generic 'decided on a new direction' reaction - make us select a new direction
-void fish_new_direction(edict_t *self)
+static void fish_new_direction(edict_t *self)
 {
 	if (!(irand(0,1)))
 		self->movedir[0] = crandk() * 30.0;
@@ -188,7 +188,7 @@ void fish_new_direction(edict_t *self)
 }
 
 //	generic 'hit something' reaction - make us bounce off in a new direction
-void fish_bounce_direction(edict_t *self)
+static void fish_bounce_direction(edict_t *self)
 {
 	// reverse our direction with some randomness in the angles too
 	VectorCopy(self->s.angles, self->movedir);
@@ -221,7 +221,7 @@ M_ChangeFishYaw
 
 ===============
 */
-float M_ChangeFishYaw (edict_t *ent)
+static float M_ChangeFishYaw (edict_t *ent)
 {
 	float	ideal;
 	float	current;
@@ -267,7 +267,7 @@ M_ChangeFishPitch
 
 ===============
 */
-float M_ChangeFishPitch (edict_t *ent)
+static float M_ChangeFishPitch (edict_t *ent)
 {
 	float	ideal;
 	float	current;
@@ -456,7 +456,7 @@ void fish_swim_sound (edict_t *self, float fast)
 /*-------------------------------------------------------------------------
 	The fish hit something
 -------------------------------------------------------------------------*/
-void fish_blocked(edict_t *self, trace_t *trace)
+static void fish_blocked(edict_t *self, trace_t *trace)
 {
 	vec3_t	v;
 	float	len;
@@ -685,7 +685,7 @@ void fish_pain(edict_t *self, G_Message_t *msg)
 //----------------------------------------------------------------------
 //  Fish Melee - choose a melee to use
 //----------------------------------------------------------------------
-void fish_melee(edict_t *self, G_Message_t *msg)
+static void fish_melee(edict_t *self, G_Message_t *msg)
 {
 
 	if (self->enemy->health <= 0)
@@ -710,7 +710,7 @@ void fish_melee(edict_t *self, G_Message_t *msg)
 //----------------------------------------------------------------------
 //  Fish Deadbob - (not really sure I like the name of this one)
 //----------------------------------------------------------------------
-void fish_deadbob(edict_t *self)
+static void fish_deadbob(edict_t *self)
 {
 
 	if (self->velocity[2] > 0)

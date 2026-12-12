@@ -59,15 +59,15 @@ static ClassResourceInfo_t resInfo;
 ==========================================================
 */
 
+static void guard_beam_blocked( edict_t *self, trace_t *trace );
+
 /*-----------------------------------------------
 	create_guard_proj
 -----------------------------------------------*/
 
 // create the guts of morcalavin's projectile
-void create_guard_proj(edict_t *self,edict_t *proj)
+static void create_guard_proj(edict_t *self,edict_t *proj)
 {
-	void guard_beam_blocked( edict_t *self, trace_t *trace );
-
 	proj->svflags |= SVF_ALWAYS_SEND;
 	proj->movetype = MOVETYPE_FLY;
 	proj->gravity = 0;
@@ -92,7 +92,7 @@ void create_guard_proj(edict_t *self,edict_t *proj)
 			guard_beam_blocked
 -----------------------------------------------*/
 
-void guard_beam_blocked( edict_t *self, trace_t *trace )
+static void guard_beam_blocked( edict_t *self, trace_t *trace )
 {
 	//edict_t	*proj;
 
@@ -152,13 +152,13 @@ void guard_beam_blocked( edict_t *self, trace_t *trace )
 	G_SetToFree(self);
 }
 
-void guard_beam_think (edict_t *self)
+static void guard_beam_think (edict_t *self)
 {
 	self->think = NULL;
 	self->nextthink = -1;
 }
 
-void guard_beam( edict_t *self)
+static void guard_beam( edict_t *self)
 {
 	edict_t	*proj;
 	vec3_t	Forward, vf, vr;
@@ -469,7 +469,7 @@ void seraph_guard_pause( edict_t *self )
 	}
 }
 
-void seraph_guard_check_mood (edict_t *self, G_Message_t *msg)
+static void seraph_guard_check_mood (edict_t *self, G_Message_t *msg)
 {
 	G_ParseMsgParms(msg, MSG_CHECK_MOOD_FORMAT, &self->ai_mood);
 
@@ -488,7 +488,7 @@ void seraph_guard_check_mood (edict_t *self, G_Message_t *msg)
 		void seraph_guard_pain
 ----------------------------------------*/
 
-void seraph_guard_pain(edict_t *self, G_Message_t *msg)
+static void seraph_guard_pain(edict_t *self, G_Message_t *msg)
 {
 	edict_t	*targ, *attacker;
 	int				temp, damage;
@@ -509,7 +509,7 @@ void seraph_guard_pain(edict_t *self, G_Message_t *msg)
 		void seraph_guard_stand
 ----------------------------------------*/
 
-void seraph_guard_stand(edict_t *self, G_Message_t *msg)
+static void seraph_guard_stand(edict_t *self, G_Message_t *msg)
 {
 	SetAnim(self, SERAPH_GUARD_ANIM_STAND);
 }
@@ -518,7 +518,7 @@ void seraph_guard_stand(edict_t *self, G_Message_t *msg)
 		void seraph_guard_melee
 ----------------------------------------*/
 
-void seraph_guard_melee(edict_t *self, G_Message_t *msg)
+static void seraph_guard_melee(edict_t *self, G_Message_t *msg)
 {
 	vec3_t	attackVel, vf;
 	float	dist;
@@ -644,7 +644,7 @@ void seraph_guard_fire (edict_t *self)
 		guard_beam (self);
 }
 
-void seraph_guard_missile(edict_t *self, G_Message_t *msg)
+static void seraph_guard_missile(edict_t *self, G_Message_t *msg)
 {
 	vec3_t	attackVel, vf;
 	float	dist;
@@ -690,7 +690,7 @@ void seraph_guard_missile(edict_t *self, G_Message_t *msg)
 		void seraph_guard_death
 ----------------------------------------*/
 
-void seraph_guard_death_pain(edict_t *self, G_Message_t *msg)
+static void seraph_guard_death_pain(edict_t *self, G_Message_t *msg)
 {
 	if (self->health < -80)
 	{
@@ -699,7 +699,7 @@ void seraph_guard_death_pain(edict_t *self, G_Message_t *msg)
 	}
 }
 
-void seraph_guard_dropweapon (edict_t *self);
+static void seraph_guard_dropweapon (edict_t *self);
 void seraph_guard_death(edict_t *self, G_Message_t *msg)
 {
 	edict_t	*targ, *inflictor, *attacker;
@@ -748,7 +748,7 @@ void seraph_guard_death(edict_t *self, G_Message_t *msg)
 		void seraph_guard_run
 ----------------------------------------*/
 
-void seraph_guard_run(edict_t *self, G_Message_t *msg)
+static void seraph_guard_run(edict_t *self, G_Message_t *msg)
 {
 	trace_t	trace;
 	vec3_t	attackVel, vf;
@@ -841,7 +841,7 @@ void seraph_guard_back (edict_t *self, float dist)
 	}
 }
 
-qboolean canthrownode_sg (edict_t *self, int BP, int *throw_nodes)
+static qboolean canthrownode_sg (edict_t *self, int BP, int *throw_nodes)
 {//see if it's on, if so, add it to throw_nodes
 	//turn it off on thrower
 	if (!(self->s.fmnodeinfo[BP].flags & FMNI_NO_DRAW))
@@ -874,7 +874,7 @@ void seraph_guard_dropweapon (edict_t *self)
 	}
 }
 
-void seraph_guard_dismember(edict_t *self, int damage, int HitLocation)
+static void seraph_guard_dismember(edict_t *self, int damage, int HitLocation)
 {
 	int			throw_nodes = 0;
 	vec3_t		gore_spot, right;
@@ -1072,7 +1072,7 @@ void seraph_guard_dismember(edict_t *self, int damage, int HitLocation)
 	}
 }
 
-void ser_grd_SightSound(edict_t *self, G_Message_t *Msg)
+static void ser_grd_SightSound(edict_t *self, G_Message_t *Msg)
 {
 	gi.sound(self, CHAN_VOICE, sounds[irand(SND_SIGHT1, SND_SIGHT4)], 1, ATTN_NORM, 0);
 }
@@ -1129,7 +1129,7 @@ void SeraphGuardStaticsInit()
 	classStatics[CID_SERAPH_GUARD].resInfo = &resInfo;
 }
 
-void golem_awaken (edict_t *self, edict_t *other, edict_t *activator)
+static void golem_awaken (edict_t *self, edict_t *other, edict_t *activator)
 {
 	if (!monster_start(self))		// Initialization failed
 		return;

@@ -173,7 +173,7 @@ void dying_elf_sounds (edict_t *self, int type);
   Cinematic Functions for the monster
 -----------------------------------------------------------------------*/
 
-void plagueElf_c_gib(edict_t *self, G_Message_t *msg)
+static void plagueElf_c_gib(edict_t *self, G_Message_t *msg)
 {
 	gi.sound(self, CHAN_BODY, sounds[SND_GIB], 1, ATTN_NORM, 0);
 	self->think = BecomeDebris;
@@ -520,7 +520,7 @@ void plagueElfattack(edict_t *self)
 	}
 }
 
-void create_pe_spell(edict_t *Spell)
+static void create_pe_spell(edict_t *Spell)
 {
 	Spell->movetype=MOVETYPE_FLYMISSILE;
 	Spell->solid=SOLID_BBOX;
@@ -534,7 +534,7 @@ void create_pe_spell(edict_t *Spell)
 }
 
 // the spell needs to bounce
-void make_pe_spell_reflect(edict_t *self, edict_t *spell)
+static void make_pe_spell_reflect(edict_t *self, edict_t *spell)
 {
 	create_pe_spell(spell);
 	spell->s.modelindex = self->s.modelindex;
@@ -783,7 +783,7 @@ void plagueElf_c_spell(edict_t *self)
 
 }
 
-void plagueElf_runaway (edict_t *self, G_Message_t *msg)
+static void plagueElf_runaway (edict_t *self, G_Message_t *msg)
 {
 	if (self->spawnflags&MSF_FIXED)
 		return;
@@ -792,7 +792,7 @@ void plagueElf_runaway (edict_t *self, G_Message_t *msg)
 	self->monsterinfo.flee_finished = level.time + flrand(2, 4);
 }
 
-void plagueElf_missile(edict_t *self, G_Message_t *msg)
+static void plagueElf_missile(edict_t *self, G_Message_t *msg)
 {
 	pelf_init_phase_in(self);
 
@@ -841,7 +841,7 @@ void plagueElf_melee(edict_t *self, G_Message_t *msg)
 	plagueElf_pain
 -------------------------------------------------------------------------*/
 
-void pelf_dismember_sound(edict_t *self)
+static void pelf_dismember_sound(edict_t *self)
 {
 	if (self->health <= 0)
 		return;
@@ -852,7 +852,7 @@ void pelf_dismember_sound(edict_t *self)
 		gi.sound(self, CHAN_BODY, sounds[SND_DISMEMBER2], 1, ATTN_NORM, 0);
 }
 
-qboolean canthrownode_pe (edict_t *self, int BP, int *throw_nodes)
+static qboolean canthrownode_pe (edict_t *self, int BP, int *throw_nodes)
 {//see if it's on, if so, add it to throw_nodes
 	//turn it off on thrower
 	if (!(self->s.fmnodeinfo[BP].flags & FMNI_NO_DRAW))
@@ -865,7 +865,7 @@ qboolean canthrownode_pe (edict_t *self, int BP, int *throw_nodes)
 	return false;
 }
 
-void plagueElf_chicken (edict_t *self, int coward, int flee, float fleetime)
+static void plagueElf_chicken (edict_t *self, int coward, int flee, float fleetime)
 {
 	float chance;
 
@@ -884,7 +884,7 @@ void plagueElf_chicken (edict_t *self, int coward, int flee, float fleetime)
 	}
 }
 
-void plagueElf_dead_pain (edict_t *self, G_Message_t *msg)
+static void plagueElf_dead_pain (edict_t *self, G_Message_t *msg)
 {
 	if (msg)
 		if (!(self->svflags & SVF_PARTS_GIBBED))
@@ -1385,7 +1385,7 @@ void pelf_go_inair(edict_t *self)
 	SetAnim(self, PLAGUEELF_ANIM_INAIR);
 }
 
-void pelf_jump (edict_t *self, G_Message_t *msg)
+static void pelf_jump (edict_t *self, G_Message_t *msg)
 {
 	if (self->spawnflags&MSF_FIXED)
 		SetAnim(self, PLAGUEELF_ANIM_DELAY);
@@ -1393,7 +1393,7 @@ void pelf_jump (edict_t *self, G_Message_t *msg)
 		SetAnim(self, PLAGUEELF_ANIM_FJUMP);
 }
 
-void pelf_check_mood (edict_t *self, G_Message_t *msg)
+static void pelf_check_mood (edict_t *self, G_Message_t *msg)
 {
 	G_ParseMsgParms(msg, MSG_CHECK_MOOD_FORMAT, &self->ai_mood);
 
@@ -1422,7 +1422,7 @@ void plagueElf_run(edict_t *self, G_Message_t *msg)
 /*----------------------------------------------------------------------
   plagueElf runorder - order the plagueElf to choose an run animation
 -----------------------------------------------------------------------*/
-void plagueElf_runorder(edict_t *self)
+static void plagueElf_runorder(edict_t *self)
 {
 	G_QPostMessage(self, MSG_RUN, PRI_DIRECTIVE, NULL);
 }
@@ -1495,7 +1495,7 @@ void plagueElf_go_run(edict_t *self)
 #define SE_PAIR		1
 #define SE_GROUP	2
 
-int pelf_ChooseSightSound ( edict_t *self, int event )
+static int pelf_ChooseSightSound ( edict_t *self, int event )
 {
 	int sound;
 
@@ -1518,7 +1518,7 @@ int pelf_ChooseSightSound ( edict_t *self, int event )
 	pelf_ChooseReponseSound
 -----------------------------------------------*/
 
-int pelf_ChooseResponseSound ( edict_t *self, int event, int sound_id )
+static int pelf_ChooseResponseSound ( edict_t *self, int event, int sound_id )
 {
 	int sound;
 

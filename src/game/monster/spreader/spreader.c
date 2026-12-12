@@ -243,7 +243,7 @@ void spreader_crouch(edict_t *self)
 	SetAnim(self, ANIM_DUCKDOWN);
 }
 
-qboolean spreader_check_uncrouch(edict_t *self)
+static qboolean spreader_check_uncrouch(edict_t *self)
 {//FIXME: Need to ultimately make sure this is ok!
 	vec3_t	mins, maxs, endpos;
 	trace_t	trace;
@@ -362,7 +362,7 @@ void spreader_pause(edict_t *self)
 	}
 }
 
-void spreader_check_mood (edict_t *self, G_Message_t *msg)
+static void spreader_check_mood (edict_t *self, G_Message_t *msg)
 {
 	G_ParseMsgParms(msg, MSG_CHECK_MOOD_FORMAT, &self->ai_mood);
 
@@ -375,7 +375,7 @@ void spreader_check_mood (edict_t *self, G_Message_t *msg)
 
 ==========================================================================*/
 
-void spreader_pain(edict_t *self, G_Message_t *msg)
+static void spreader_pain(edict_t *self, G_Message_t *msg)
 {
 	edict_t	*targ, *attacker;
 	int				temp, damage;
@@ -391,12 +391,12 @@ void spreader_pain(edict_t *self, G_Message_t *msg)
 	}
 }
 
-void spreader_stand(edict_t *self, G_Message_t *msg)
+static void spreader_stand(edict_t *self, G_Message_t *msg)
 {
 	SetAnim(self, ANIM_IDLE1);
 }
 
-void spreader_run(edict_t *self, G_Message_t *msg)
+static void spreader_run(edict_t *self, G_Message_t *msg)
 {
 	if (M_ValidTarget(self, self->enemy))
 	{
@@ -417,7 +417,7 @@ void spreader_run(edict_t *self, G_Message_t *msg)
 	G_QPostMessage(self, MSG_STAND, PRI_DIRECTIVE, NULL);
 }
 
-void spreader_walk(edict_t *self, G_Message_t *msg)
+static void spreader_walk(edict_t *self, G_Message_t *msg)
 {
 	if (self->spawnflags&MSF_FIXED)
 		SetAnim(self, ANIM_DELAY);
@@ -425,7 +425,7 @@ void spreader_walk(edict_t *self, G_Message_t *msg)
 		SetAnim(self, ANIM_WALK1);
 }
 
-void spreader_melee(edict_t *self, G_Message_t *msg)
+static void spreader_melee(edict_t *self, G_Message_t *msg)
 {
 	int		chance;
 	float	dist;
@@ -501,7 +501,7 @@ void spreader_melee(edict_t *self, G_Message_t *msg)
 	SetAnim(self, ANIM_IDLE1);
 }
 
-void spreader_missile(edict_t *self, G_Message_t *msg)
+static void spreader_missile(edict_t *self, G_Message_t *msg)
 {
 	float		dist;
 	int			chance;
@@ -555,7 +555,7 @@ void spreader_missile(edict_t *self, G_Message_t *msg)
 	SetAnim(self, ANIM_IDLE1);
 }
 
-void spreader_fallback(edict_t *self, G_Message_t *msg)
+static void spreader_fallback(edict_t *self, G_Message_t *msg)
 {
 	if (self->spawnflags&MSF_FIXED)
 		SetAnim(self, ANIM_DELAY);
@@ -565,7 +565,7 @@ void spreader_fallback(edict_t *self, G_Message_t *msg)
 		SetAnim(self, ANIM_BACKUP);
 }
 
-void spreader_evade(edict_t *self, G_Message_t *msg)
+static void spreader_evade(edict_t *self, G_Message_t *msg)
 {
 	edict_t			*projectile;
 	HitLocation_t	HitLocation;
@@ -701,7 +701,7 @@ static int Bit_for_MeshNode_ps [13] =
 	BIT_HOSE
 };
 
-qboolean canthrownode_ps (edict_t *self, int BP, int *throw_nodes)
+static qboolean canthrownode_ps (edict_t *self, int BP, int *throw_nodes)
 {//see if it's on, if so, add it to throw_nodes
 	//turn it off on thrower
 	if (!(self->s.fmnodeinfo[BP].flags & FMNI_NO_DRAW))
@@ -730,7 +730,7 @@ void spreader_dropweapon (edict_t *self)
 	self->rrs.mesh = GenNoDrawInfo(self->s.fmnodeinfo);
 }
 
-void spreader_dead_pain (edict_t *self, G_Message_t *msg)
+static void spreader_dead_pain (edict_t *self, G_Message_t *msg)
 {
 	if (msg)
 		if (!(self->svflags & SVF_PARTS_GIBBED))
@@ -923,7 +923,7 @@ void spreader_dismember(edict_t *self, int damage, int HitLocation)
 //	gi.dprintf(" done\n");
 }
 
-void spreader_stop (edict_t *self, trace_t *trace)
+static void spreader_stop (edict_t *self, trace_t *trace)
 {//aparently being on ground no longer causes you to lose avelocity so I do it manually
 	VectorClear(self->avelocity);
 	self->svflags &= ~SVF_TAKE_NO_IMPACT_DMG;
@@ -931,7 +931,7 @@ void spreader_stop (edict_t *self, trace_t *trace)
 	self->bounced = NULL;
 }
 
-void spreader_isblocked (edict_t *self, trace_t *trace)
+static void spreader_isblocked (edict_t *self, trace_t *trace)
 {
 	edict_t *other;
 	vec3_t	gore_spot;
@@ -1039,7 +1039,7 @@ void spreaderTakeOff (edict_t *self)
 	SetAnim(self, ANIM_FLY);
 }
 
-void spreaderSplat (edict_t *self, trace_t *trace)//, edict_s *other, cplane_s *plane, csurface_s *surf)/*(edict_t *self, trace_t *trace)*/
+static void spreaderSplat (edict_t *self, trace_t *trace)//, edict_s *other, cplane_s *plane, csurface_s *surf)/*(edict_t *self, trace_t *trace)*/
 {
 	vec3_t dir;
 	float speed = 0;
@@ -1114,7 +1114,7 @@ void spreaderSolidAgain (edict_t *self)
 	}
 }
 
-void spreaderDropDown (edict_t *self)
+static void spreaderDropDown (edict_t *self)
 {
 	self->movetype = MOVETYPE_NOCLIP;
 	self->solid=SOLID_NOT;

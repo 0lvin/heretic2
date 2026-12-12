@@ -128,7 +128,7 @@ PauseTime(edict_t *self, float time)
 	self->monsterinfo.pausetime = level.time + time;
 }
 
-void
+static void
 M_MonsterCatPos(edict_t *ent)
 {
 	vec3_t point;
@@ -2279,7 +2279,7 @@ monster_death_use(edict_t *self)
 
 /* ================================================================== */
 
-void
+static void
 MG_CheckInGround(edict_t *self)
 {
 	if (gi.pointcontents(self->s.origin)&CONTENTS_SOLID)
@@ -2477,7 +2477,7 @@ monster_start(edict_t *self)
 	return true;
 }
 
-void
+static void
 MG_BBoxAndOriginAdjustForScale (edict_t *self)
 {
 	float	o_mins2;
@@ -3338,7 +3338,7 @@ float M_DistanceToTarget ( edict_t *self, edict_t *target )
 
 ======================================================================================================================*/
 
-qboolean M_ValidOldEnemy (edict_t *self)
+static qboolean M_ValidOldEnemy (edict_t *self)
 {
 	if (!self->oldenemy)
 		return false;

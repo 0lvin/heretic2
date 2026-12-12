@@ -196,7 +196,7 @@ void SP_obj_corpse_ogle(edict_t *self)
 /*-------------------------------------------------------------------------
 	ogle_c_anims
 -------------------------------------------------------------------------*/
-void ogle_c_anims(edict_t *self, G_Message_t *msg)
+static void ogle_c_anims(edict_t *self, G_Message_t *msg)
 {
 	int int_msg;
 	int curr_anim;
@@ -376,7 +376,7 @@ void ogle_c_anims(edict_t *self, G_Message_t *msg)
 	SetAnim(self, curr_anim);
 }
 
-void ogle_mood_think ( edict_t *self )
+static void ogle_mood_think ( edict_t *self )
 {
 	vec3_t		v;
 	float		len;
@@ -465,7 +465,7 @@ void ogle_mood_think ( edict_t *self )
 */
 
 //Cast off the tools which have oppressed the ogle people for centuries... or something
-void ogle_cast_off_tools_of_oppression ( edict_t *self )
+static void ogle_cast_off_tools_of_oppression ( edict_t *self )
 {
 	int		throw_nodes = 0;
 
@@ -505,7 +505,7 @@ void ogle_cast_off_tools_of_oppression ( edict_t *self )
 }
 
 //The ogle's been yelled at or struck by the overlord, get back to work!
-void ogle_use(edict_t *self, edict_t *other, edict_t *activator)
+static void ogle_use(edict_t *self, edict_t *other, edict_t *activator)
 {
 	switch (self->curAnimID)
 	{
@@ -526,7 +526,7 @@ void ogle_use(edict_t *self, edict_t *other, edict_t *activator)
 }
 
 //When the ogle is spawned, he checks around to figure out who his tormentor is
-void ogle_init_overlord(edict_t *self)
+static void ogle_init_overlord(edict_t *self)
 {
 	edict_t	*seraph = NULL;
 
@@ -549,7 +549,7 @@ void ogle_init_overlord(edict_t *self)
 }
 
 //Ogle Singing Technology (tm) All Right Reserved
-void ogle_sing (edict_t *self)
+static void ogle_sing (edict_t *self)
 {
 	edict_t *ogle = NULL;
 
@@ -939,7 +939,7 @@ void ogle_pick_dust(edict_t *self)
 ==========================================================
 */
 
-void ogle_pain (edict_t *self, G_Message_t *msg)
+static void ogle_pain (edict_t *self, G_Message_t *msg)
 {
 	edict_t		*targ, *attacker;
 	int			chance, damage, temp;
@@ -963,7 +963,7 @@ void ogle_pain (edict_t *self, G_Message_t *msg)
 	gi.sound(self, CHAN_VOICE, sounds[irand(SND_PAIN1, SND_PAIN2)], 1, ATTN_NORM, 0);
 }
 
-void ogle_dismember(edict_t *self, int damage, int HitLocation)
+static void ogle_dismember(edict_t *self, int damage, int HitLocation)
 {
 	int				throw_nodes = 0;
 	vec3_t			gore_spot, right;
@@ -1170,7 +1170,7 @@ void ogle_dismember(edict_t *self, int damage, int HitLocation)
 	self->rrs.mesh = GenNoDrawInfo(self->s.fmnodeinfo);
 }
 
-void ogle_death_pain(edict_t *self, G_Message_t *msg)
+static void ogle_death_pain(edict_t *self, G_Message_t *msg)
 {
 	if (self->health <= -80) //gib death
 	{
@@ -1181,7 +1181,7 @@ void ogle_death_pain(edict_t *self, G_Message_t *msg)
 		MG_parse_dismember_msg(self, msg);
 }
 
-void ogle_death(edict_t *self, G_Message_t *msg)
+static void ogle_death(edict_t *self, G_Message_t *msg)
 {
 	edict_t	*targ, *inflictor, *attacker;
 	float	damage;
@@ -1225,7 +1225,7 @@ void ogle_death(edict_t *self, G_Message_t *msg)
 }
 
 //Get to work!
-void ogle_work1(edict_t *self, G_Message_t *msg)
+static void ogle_work1(edict_t *self, G_Message_t *msg)
 {
 	SetAnim(self, ANIM_WORK1);
 }
@@ -1273,7 +1273,7 @@ qboolean ogle_findtarget (edict_t *self)
 	return false;
 }
 //Classic melee function (fear the ogles)
-void ogle_melee( edict_t *self, G_Message_t *msg )
+static void ogle_melee( edict_t *self, G_Message_t *msg )
 {
 	qboolean	ret;
 	int chance = irand(0,4);
@@ -1312,7 +1312,7 @@ void ogle_melee( edict_t *self, G_Message_t *msg )
 }
 
 //do a little dance.. make a little.. oh, sorry
-void ogle_stand1(edict_t *self, G_Message_t *msg)
+static void ogle_stand1(edict_t *self, G_Message_t *msg)
 {
 	if (self->monsterinfo.awake)
 	{
@@ -1330,7 +1330,7 @@ void ogle_stand1(edict_t *self, G_Message_t *msg)
 }
 
 //Classic run-attack function, who thought mortal combat could be so cute?
-void ogle_run1(edict_t *self, G_Message_t *msg)
+static void ogle_run1(edict_t *self, G_Message_t *msg)
 {
 	trace_t		trace;
 	vec3_t		start, end, mins;
@@ -1433,7 +1433,7 @@ void ogle_run1(edict_t *self, G_Message_t *msg)
 	G_QPostMessage(self, MSG_STAND, PRI_DIRECTIVE, NULL);
 }
 
-void ogle_check_leadsong (edict_t *self)
+static void ogle_check_leadsong (edict_t *self)
 {
 	edict_t *ogle = NULL;
 
@@ -1446,7 +1446,7 @@ void ogle_check_leadsong (edict_t *self)
 	self->monsterinfo.ogleflags |= OF_SONG_LEADER;
 }
 
-void ogle_start_push (edict_t *self, edict_t *other, edict_t *activator)
+static void ogle_start_push (edict_t *self, edict_t *other, edict_t *activator)
 {
 	if (!irand(0, 2))
 		SetAnim(self, ANIM_PUSH1);

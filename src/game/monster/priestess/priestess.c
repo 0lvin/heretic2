@@ -130,7 +130,7 @@ void priestess_teleport_end ( edict_t *self )
 	priestess_teleport_move
 -----------------------------------------------*/
 
-void blocker_throw ( edict_t *self, trace_t *trace )
+static void blocker_throw ( edict_t *self, trace_t *trace )
 {
 	gi.dprintf("ERROR blocker_throw : Entity touched teleport destination!\n");
 }
@@ -297,7 +297,7 @@ void priestess_teleport_return ( edict_t *self )
 /*-----------------------------------------------
 	priestess_proj1_drunken
 -----------------------------------------------*/
-void priestess_proj1_drunken( edict_t *self )
+static void priestess_proj1_drunken( edict_t *self )
 {
 	VectorRandomCopy(self->velocity, self->velocity, 64);
 
@@ -308,7 +308,7 @@ void priestess_proj1_drunken( edict_t *self )
 	priestess_proj1_think
 -----------------------------------------------*/
 
-void priestess_proj1_think( edict_t *self )
+static void priestess_proj1_think( edict_t *self )
 {
 	vec3_t olddir, newdir, huntdir;
 	float oldvelmult , newveldiv, speed_mod;
@@ -378,7 +378,7 @@ void priestess_proj1_think( edict_t *self )
 	priestess_proj2_die
 -----------------------------------------------*/
 
-void
+static void
 priestess_proj2_die(edict_t *self, edict_t *inflictor, edict_t *attacker, int damage, const vec3_t point)
 {
 	gi.sound(self, CHAN_AUTO, sounds[SND_BUGHIT], 1, ATTN_NORM, 0);
@@ -399,7 +399,7 @@ priestess_proj2_die(edict_t *self, edict_t *inflictor, edict_t *attacker, int da
 	priestess_proj2_think
 -----------------------------------------------*/
 
-void priestess_proj2_think( edict_t *self )
+static void priestess_proj2_think( edict_t *self )
 {
 	//Timeout?
 	if (self->monsterinfo.attack_finished < level.time)
@@ -433,7 +433,7 @@ void priestess_proj2_think( edict_t *self )
 	priestess_proj1_blocked
 -----------------------------------------------*/
 
-void priestess_proj1_blocked( edict_t *self, trace_t *trace )
+static void priestess_proj1_blocked( edict_t *self, trace_t *trace )
 {
 	edict_t	*proj;
 	vec3_t	hitDir;
@@ -546,7 +546,7 @@ void priestess_proj1_blocked( edict_t *self, trace_t *trace )
 			priestess_proj1_touch
 -----------------------------------------------*/
 
-void priestess_proj1_touch( edict_t *self, edict_t *other, cplane_t *plane, csurface_t *surface )
+static void priestess_proj1_touch( edict_t *self, edict_t *other, cplane_t *plane, csurface_t *surface )
 {
 	vec3_t	hitDir;
 	int		damage;
@@ -708,7 +708,7 @@ void priestess_fire1( edict_t *self, float pitch_ofs, float yaw_ofs, float roll_
 -----------------------------------------------*/
 
 //Tracking, anime style missiles
-void priestess_fire2( edict_t *self, float pitch_ofs, float yaw_ofs, float roll_ofs )
+static void priestess_fire2( edict_t *self, float pitch_ofs, float yaw_ofs, float roll_ofs )
 {
 	edict_t	*proj;
 	vec3_t	vf, vr, ang;
@@ -768,7 +768,7 @@ void priestess_fire2( edict_t *self, float pitch_ofs, float yaw_ofs, float roll_
 -----------------------------------------------*/
 
 //The light bugs
-void priestess_fire3( edict_t *self, float pitch_ofs, float yaw_ofs, float roll_ofs )
+static void priestess_fire3( edict_t *self, float pitch_ofs, float yaw_ofs, float roll_ofs )
 {
 	edict_t	*proj;
 	vec3_t	vf, vr, ang, startPos;
@@ -841,7 +841,7 @@ void priestess_fire3( edict_t *self, float pitch_ofs, float yaw_ofs, float roll_
 -----------------------------------------------*/
 
 //Big special light show of doom and chaos and destruction... or something...
-void priestess_fire4( edict_t *self, float pitch_ofs, float yaw_ofs, float roll_ofs )
+static void priestess_fire4( edict_t *self, float pitch_ofs, float yaw_ofs, float roll_ofs )
 {
 	trace_t trace;
 	vec3_t	vf, vr, startPos, endPos;
@@ -1422,7 +1422,7 @@ void priestess_dead( edict_t *self )
 	priestess_death
 -----------------------------------------------*/
 
-void priestess_death( edict_t *self, G_Message_t *msg )
+static void priestess_death( edict_t *self, G_Message_t *msg )
 {
 	self->msgHandler = DeadMsgHandler;
 
@@ -1446,7 +1446,7 @@ void priestess_death( edict_t *self, G_Message_t *msg )
 	priestess_evade
 -----------------------------------------------*/
 
-void priestess_evade( edict_t *self, G_Message_t *msg )
+static void priestess_evade( edict_t *self, G_Message_t *msg )
 {
 	if (irand(0,1))
 		SetAnim(self, PRIESTESS_ANIM_DODGE_LEFT);
@@ -1458,7 +1458,7 @@ void priestess_evade( edict_t *self, G_Message_t *msg )
 	priestess_stand
 -----------------------------------------------*/
 
-void priestess_stand(edict_t *self, G_Message_t *msg)
+static void priestess_stand(edict_t *self, G_Message_t *msg)
 {
 	SetAnim(self, PRIESTESS_ANIM_STAND1);
 }
@@ -1467,7 +1467,7 @@ void priestess_stand(edict_t *self, G_Message_t *msg)
 	priestess_missile
 -----------------------------------------------*/
 
-void priestess_missile(edict_t *self, G_Message_t *msg)
+static void priestess_missile(edict_t *self, G_Message_t *msg)
 {
 	SetAnim(self, PRIESTESS_ANIM_ATTACK2);
 }
@@ -1476,7 +1476,7 @@ void priestess_missile(edict_t *self, G_Message_t *msg)
 	priestess_run
 -----------------------------------------------*/
 
-void priestess_run(edict_t *self, G_Message_t *msg)
+static void priestess_run(edict_t *self, G_Message_t *msg)
 {
 	SetAnim(self, PRIESTESS_ANIM_WALK);
 }
@@ -1485,7 +1485,7 @@ void priestess_run(edict_t *self, G_Message_t *msg)
 	priestess_pain
 -----------------------------------------------*/
 
-void priestess_pain(edict_t *self, G_Message_t *msg)
+static void priestess_pain(edict_t *self, G_Message_t *msg)
 {
 	edict_t	*targ, *attacker;
 	int	temp, damage;
@@ -1509,7 +1509,7 @@ void priestess_pain(edict_t *self, G_Message_t *msg)
 	}
 }
 
-void priestess_postthink(edict_t *self)
+static void priestess_postthink(edict_t *self)
 {
 	//Only display a lifemeter if we have an enemy
 	if (self->enemy)
