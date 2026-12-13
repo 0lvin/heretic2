@@ -571,6 +571,12 @@ FXHPMissileExplode(struct client_entity_s *self, centity_t *Owner)
 	client_entity_t	*SmokePuff;
 	int				i;
 
+	if (!Owner)
+	{
+		Com_Printf("%s: owner is not provided\n", __func__);
+		return;
+	}
+
 	VectorSet(dir, 1, 1, 1);
 
 	i = GetScaledCount(irand(6,8), 0.8);
@@ -580,9 +586,9 @@ FXHPMissileExplode(struct client_entity_s *self, centity_t *Owner)
 		float scale;
 
 		if (!i)
-			SmokePuff=ClientEntity_new(FX_HP_MISSILE,0,Owner->origin,NULL,500);
+			SmokePuff=ClientEntity_new(FX_HP_MISSILE,0, Owner->origin,NULL,500);
 		else
-			SmokePuff=ClientEntity_new(FX_HP_MISSILE,0,Owner->origin,NULL,1500);
+			SmokePuff=ClientEntity_new(FX_HP_MISSILE,0, Owner->origin,NULL,1500);
 
 		SmokePuff->r.model = hpproj_models[3];
 		scale = flrand(0.5, 1.0);

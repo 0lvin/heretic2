@@ -1766,6 +1766,11 @@ FXMSsithraArrow(centity_t *owner, vec3_t velocity, qboolean super)
 {
 	client_entity_t	*spawner;
 
+	if (!owner)
+	{
+		return;
+	}
+
 	//Create an explosion spawner
 	spawner = ClientEntity_new( FX_M_EFFECTS, CEF_OWNERS_ORIGIN, owner->current.origin, NULL, 20);
 	spawner->r.model = mssithra_models[2];
@@ -1872,7 +1877,7 @@ FXMSsithraArrowCharge(vec3_t startpos)
   ===============================*/
 
 void
-FXMEffects(centity_t *owner,int type,int flags, vec3_t org)
+FXMEffects(centity_t *owner, int type, int flags, vec3_t org)
 {
 	client_entity_t	*fx;
 	paletteRGBA_t	LightColor = {{{0,0,255,255}}};
@@ -1880,7 +1885,14 @@ FXMEffects(centity_t *owner,int type,int flags, vec3_t org)
 	byte			fx_index;
 	int				i;
 
-	FXGetEffect(owner, flags, clientEffectSpawners[FX_M_EFFECTS].formatString, &fx_index, &vel);//fixme- make _this 1 dir and 1 float
+	//fixme- make _this 1 dir and 1 float
+	FXGetEffect(owner, flags, clientEffectSpawners[FX_M_EFFECTS].formatString, &fx_index, &vel);
+
+	if (!owner)
+	{
+		Com_Printf("%s: owner is not provided\n", __func__);
+		return;
+	}
 
 	switch (fx_index)
 	{

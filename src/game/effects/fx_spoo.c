@@ -34,16 +34,17 @@ static qboolean
 FXSpooTrailThink(struct client_entity_s *self, centity_t *owner)
 {
 	client_entity_t	*TrailEnt;
-	//vec3_t			org, dir;
-	//float			len;
 	int				count;
+
+	if (!owner)
+	{
+		return true;
+	}
 
 	count = GetScaledCount(8, 0.85);
 
 	while (count--)
 	{
-		//VectorAdd(org, dir, org);
-
 		TrailEnt=ClientEntity_new(FX_SPOO,
 								  self->flags & ~(CEF_OWNERS_ORIGIN|CEF_NO_DRAW),
 								  owner->origin,
@@ -98,6 +99,12 @@ FXSpooSplat(centity_t *owner,int type,int Flags,vec3_t origin)
 	int				count;
 
 	FXGetEffect(owner, Flags, clientEffectSpawners[FX_SPOO_SPLAT].formatString, &dir);
+
+	if (!owner)
+	{
+		Com_Printf("%s: owner is not provided\n", __func__);
+		return;
+	}
 
 	count = GetScaledCount(16, 0.85);
 

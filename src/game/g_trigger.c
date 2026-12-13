@@ -183,7 +183,11 @@ multi_trigger(edict_t *ent)
 		return; /* already been triggered */
 	}
 
-	assert(ent->TriggerActivated);
+	if (!ent->TriggerActivated)
+	{
+		gi.dprintf("%s: broken trigger\n", __func__);
+		return;
+	}
 
 	ent->TriggerActivated(ent, ent->activator);
 

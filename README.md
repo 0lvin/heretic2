@@ -85,12 +85,31 @@ b92d295e769b2c5a94ee2dbf1bbe12e4 baseq2/video/intro.mpg
 
 Maps checked:
 
-| Name                     | map         | Video                                                                                                                |
-| ------------------------ | ----------- | -------------------------------------------------------------------------------------------------------------------- |
-| Silverspring Docks       | ssdocks     | [![ssdocks](https://img.youtube.com/vi/HKvQvU5iQ9s/hqdefault.jpg)](https://www.youtube.com/watch?v=HKvQvU5iQ9s)     |
-| Silverspring Warehouses  | sswarehouse | [![sswarehouse](https://img.youtube.com/vi/xZdPHOV7swg/hqdefault.jpg)](https://www.youtube.com/watch?v=xZdPHOV7swg) |
-| The Town of Silverspring | sstown      | [![sstown](https://img.youtube.com/vi/C40PO0utzfQ/hqdefault.jpg)](https://www.youtube.com/watch?v=C40PO0utzfQ)      |
-| Silverspring Palace      | sspalace    | [![ssdocks](https://img.youtube.com/vi/JVkE3_QtQ0o/hqdefault.jpg)](https://www.youtube.com/watch?v=JVkE3_QtQ0o)     |
+| Name                           | map           | Video                                                                                                                |
+| ------------------------------ | ------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Silverspring Docks             | ssdocks       | [![ssdocks](https://img.youtube.com/vi/HKvQvU5iQ9s/hqdefault.jpg)](https://www.youtube.com/watch?v=HKvQvU5iQ9s)      |
+| Silverspring Warehouses        | sswarehouse   | [![sswarehouse](https://img.youtube.com/vi/xZdPHOV7swg/hqdefault.jpg)](https://www.youtube.com/watch?v=xZdPHOV7swg)  |
+| The Town of Silverspring       | sstown        | [![sstown](https://img.youtube.com/vi/C40PO0utzfQ/hqdefault.jpg)](https://www.youtube.com/watch?v=C40PO0utzfQ)       |
+| Silverspring Palace            | sspalace      | [![ssdocks](https://img.youtube.com/vi/1wUy_rBfN8E/hqdefault.jpg)](https://www.youtube.com/watch?v=1wUy_rBfN8E)      |
+| Darkmire Swamps                | dmireswamp    |                                                                                                                      |
+| Andoria Healer's Tower         | andhealer     |                                                                                                                      |
+| Andoria Plaza                  | andplaza      |                                                                                                                      |
+| Andoria Academic Quarters      | andacademic   |                                                                                                                      |
+| Andoria Slums                  | andslums      |                                                                                                                      |
+| Kell Caves                     | kellcaves     |                                                                                                                      |
+| Katlit'k Canyon                | canyon        |                                                                                                                      |
+| K'Chekrik Hive                 | hive1         |                                                                                                                      |
+| K'Chekrik Hive 2               | hive2         |                                                                                                                      |
+| The Gauntlet                   | gauntlet      |                                                                                                                      |
+| The Trial Pit                  | hivetrialpit  |                                                                                                                      |
+| Lair of the Mothers            | hivepriestess |                                                                                                                      |
+| Ogle Mines                     | oglemine1     |                                                                                                                      |
+| Ogle Mines 2                   | oglemine2     |                                                                                                                      |
+| Morcalavin's Dungeons          | dungeon       |                                                                                                                      |
+| The Cloud Fortress             | cloudhub      |                                                                                                                      |
+| Cloud Fortress Living Quarters | cloudquarters |                                                                                                                      |
+| Cloud Fortress Labs            | cloudlabs     |                                                                                                                      |
+| Inner Sanctum                  | cloudsanctum  |                                                                                                                      |
 
 Code checked with:
 ```

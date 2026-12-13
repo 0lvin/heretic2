@@ -85,8 +85,20 @@ void FreeSkeleton(int root)
 {
 	int child;
 
+	if (root < 0 || root >= MAX_ARRAYED_SKELETAL_JOINTS)
+	{
+		gi.dprintf("%s: broken\n", __func__);
+		return;
+	}
+
 	for(child = skeletalJoints[root].children; child != ARRAYEDLISTNODE_NULL; child = jointNodes[child].next)
 	{
+		if (child == root)
+		{
+			gi.dprintf("%s: root == child (%d)\n", __func__, root);
+			break;
+		}
+
 		FreeSkeleton(jointNodes[child].data);
 
 		FreeNode(jointNodes, child);
