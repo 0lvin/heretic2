@@ -2634,13 +2634,13 @@ body_die(edict_t *self, edict_t *inflictor /* unused */,
 		edict_t *attacker /* unused */, int damage,
 		const vec3_t point /* unused */)
 {
-	BecomeDebris(self);
-#if 0
 	if (!self)
 	{
 		return;
 	}
 
+	BecomeDebris(self);
+#if 0
 	if (self->health < -40)
 	{
 		int n;
@@ -2657,48 +2657,7 @@ body_die(edict_t *self, edict_t *inflictor /* unused */,
 		ThrowClientHead(self, damage);
 		self->takedamage = DAMAGE_NO;
 	}
-#endif
-}
-
-void
-CopyToBodyQue(edict_t *ent)
-{
-	edict_t *body;
-
-	if (!ent)
-	{
-		return;
-	}
-
-	/* grab a body que and cycle to the next one */
-	body = &g_edicts[(int)maxclients->value + level.body_que + 1];
-	level.body_que = (level.body_que + 1) % BODY_QUEUE_SIZE;
-
-	gi.unlinkentity(ent);
-	gi.unlinkentity(body);
-	body->s = ent->s;
-	body->s.number = body - g_edicts;
-
-	body->svflags = ent->svflags;
-	VectorCopy(ent->mins, body->mins);
-	VectorCopy(ent->maxs, body->maxs);
-	VectorCopy(ent->absmin, body->absmin);
-	VectorCopy(ent->absmax, body->absmax);
-	VectorCopy(ent->size, body->size);
-	body->solid = ent->solid;
-	body->clipmask = ent->clipmask;
-	body->owner = ent->owner;
-	body->movetype = ent->movetype;
-
-	body->die = body_die;
-	body->takedamage = DAMAGE_YES;
-
-	gi.linkentity(body);
-}
-
-static void
-player_body_die(edict_t *self,edict_t *inflictor,edict_t *attacker,int damage, vec3_t point)
-{
+#else
 	byte	magb;
 	float	mag;
 	vec3_t	mins;
@@ -2736,6 +2695,43 @@ player_body_die(edict_t *self,edict_t *inflictor,edict_t *attacker,int damage, v
 	self->s.modelindex = 0;
 
 	gi.linkentity(self);
+#endif
+}
+
+void
+CopyToBodyQue(edict_t *ent)
+{
+	edict_t *body;
+
+	if (!ent)
+	{
+		return;
+	}
+
+	/* grab a body que and cycle to the next one */
+	body = &g_edicts[(int)maxclients->value + level.body_que + 1];
+	level.body_que = (level.body_que + 1) % BODY_QUEUE_SIZE;
+
+	gi.unlinkentity(ent);
+	gi.unlinkentity(body);
+	body->s = ent->s;
+	body->s.number = body - g_edicts;
+
+	body->svflags = ent->svflags;
+	VectorCopy(ent->mins, body->mins);
+	VectorCopy(ent->maxs, body->maxs);
+	VectorCopy(ent->absmin, body->absmin);
+	VectorCopy(ent->absmax, body->absmax);
+	VectorCopy(ent->size, body->size);
+	body->solid = ent->solid;
+	body->clipmask = ent->clipmask;
+	body->owner = ent->owner;
+	body->movetype = ent->movetype;
+
+	body->die = body_die;
+	body->takedamage = DAMAGE_YES;
+
+	gi.linkentity(body);
 }
 
 void

@@ -15,11 +15,6 @@ void InitMoveInfoMngr()
 	ResMngr_Con(&MoveInfoMngr, sizeof(MoveInfo_t), MOVEINFO_BLOCK_SIZE);
 }
 
-static void ReleaseMoveInfoMngr()
-{
-	ResMngr_Des(&MoveInfoMngr);
-}
-
 MoveInfo_t *MoveInfo_new()
 {
 	MoveInfo_t *newInfo;

@@ -678,26 +678,6 @@ void fish_pain(edict_t *self, G_Message_t *msg)
 	{
 		gi.sound(self, CHAN_WEAPON, sounds[SND_PAIN2], 1, ATTN_NORM, 0);
 	}
-
-}
-
-
-//----------------------------------------------------------------------
-//  Fish Melee - choose a melee to use
-//----------------------------------------------------------------------
-static void fish_melee(edict_t *self, G_Message_t *msg)
-{
-
-	if (self->enemy->health <= 0)
-	{
-		if (!FindTarget(self))
-		{
-			SetAnim(self, ANIM_STAND1);
-			return;
-		}
-	}
-
-	SetAnim(self, ANIM_MELEE);
 }
 
 /*----------------------------------------------------------------------

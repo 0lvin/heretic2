@@ -921,22 +921,8 @@ void projectile_homethink (edict_t *self)
 }
 
 /*
-
-	morcalavin Projectile Functions
-
-*/
-
-/*-----------------------------------------------
-			morcalavin_proj1_think
------------------------------------------------*/
-
-static void morcalavin_proj1_think( edict_t *self )
-{
-	if (clear_visible(self, self->enemy))
-		projectile_homethink(self);
-
-	self->nextthink = level.time + 0.1;
-}
+ * morcalavin Projectile Functions
+ */
 
 /*-----------------------------------------------
 			morcalavin_proj1_blocked
@@ -1377,12 +1363,6 @@ static void morcalavin_run(edict_t *self, G_Message_t *msg)
 		SetAnim(self, ANIM_GLIDE);
 	else
 		SetAnim(self, ANIM_WALK);
-}
-
-static void morcalavin_rush(edict_t *self, G_Message_t *msg)
-{
-//	self->gravity = 0.0f;
-	SetAnim(self, ANIM_FLY);
 }
 
 enum

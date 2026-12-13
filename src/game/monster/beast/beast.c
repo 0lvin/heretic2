@@ -558,17 +558,6 @@ static void tbeast_run(edict_t *self, G_Message_t *msg)
 	}
 }
 
-
-/*----------------------------------------------------------------------
-  TBeast Pain - make the decision between pains 1, 2, or 3
------------------------------------------------------------------------*/
-
-static int tbeast_foot_damaged(edict_t *self, edict_t *attacker, float knockback, int take)
-{
-	G_QPostMessage(self->owner, MSG_PAIN, PRI_DIRECTIVE, MSG_PAIN_FORMAT, self->owner, attacker, knockback, take, 0);
-	return false;
-}
-
 static void tbeast_pain(edict_t *self, G_Message_t *msg)
 {
 	edict_t	*targ, *attacker;
@@ -891,16 +880,7 @@ void tbeast_pause (edict_t *self)
 	}
 }
 
-
-static void tbeast_runorder (edict_t *self)
-{
-	if (tbeastCheckMood(self))
-		return;
-
-	G_QPostMessage(self, MSG_RUN, PRI_DIRECTIVE, NULL);
-}
-
-void tbeastbite (edict_t *self, float ofsf, float ofsr, float ofsu)
+void tbeastbite(edict_t *self, float ofsf, float ofsr, float ofsu)
 {
 	vec3_t	v;
 	float	damage;
@@ -1062,48 +1042,8 @@ void tbeast_eatorder (edict_t *self)
 
 void tbeast_apply_jump (edict_t *self)
 {
-//	gi.dprintf("Jump from TB_CheckJump\n");
-//	self->gravity = TB_JUMP_GRAV;
 	VectorCopy(self->movedir, self->velocity);
 	VectorNormalize(self->movedir);
-}
-
-
-static qboolean CheckMoveFoot (edict_t *self, edict_t *foot, vec3_t dest)
-{
-	vec3_t	dir;
-	trace_t	trace;
-
-	VectorSubtract(dest, foot->s.origin, dir);
-	VectorNormalize(dir);
-
-	trace = gi.trace(foot->s.origin, foot->mins, foot->maxs, dest, foot, MASK_MONSTERSOLID);
-
-	if (trace.ent)
-	{
-		if (trace.ent->takedamage)
-		{
-			T_Damage(trace.ent, self, self, dir, trace.endpos, dir, 1000, 250, DAMAGE_DISMEMBER,MOD_DIED);
-			VectorCopy(foot->s.origin, foot->last_org);
-			VectorCopy(dest, foot->s.origin);
-//			VectorCopy(trace.endpos, foot->s.origin);
-			return true;
-		}
-//		else
-//			return false;
-	}
-
-//	if (trace.allsolid||trace.startsolid)
-//		return false;
-
-//	if (trace.fraction<0.9)
-//		return false;
-
-	VectorCopy(foot->s.origin, foot->last_org);
-	VectorCopy(dest, foot->s.origin);
-//	VectorCopy(trace.endpos, foot->s.origin);
-
-	return true;
 }
 
 qboolean TB_CheckBottom (edict_t *self)
@@ -1516,11 +1456,6 @@ void tbeast_gore_toy(edict_t *self, float jumpht)
 			self->enemy = NULL;
 		self->teamchain = NULL;
 	}
-}
-
-static void tbeast_miss_sound (edict_t *self)
-{
-	gi.sound(self, CHAN_WEAPON, sounds[SND_SNATCH], 1, ATTN_NORM, 0);
 }
 
 void tbeast_anger_sound (edict_t *self)

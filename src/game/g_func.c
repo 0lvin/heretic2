@@ -1868,20 +1868,6 @@ FuncRotateStaticsInit()
 	classStatics[CID_FUNC_ROTATE].msgReceivers[MSG_UNSUSPEND] = FuncRotate_Activate;
 }
 
-static void
-FuncDoor_Deactivate(edict_t *self, G_Message_t *msg)
-{
-	VectorClear(self->velocity);
-	VectorClear(self->avelocity);
-}
-
-static void
-FuncDoor_Activate(edict_t *self, G_Message_t *msg)
-{
-	self->use(self,NULL,NULL);
-	gi.linkentity(self);
-}
-
 void
 FuncDoorStaticsInit()
 {

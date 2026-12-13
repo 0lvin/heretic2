@@ -243,42 +243,6 @@ static void spreader_grenade_bounce ( edict_t *self, trace_t *trace )
 }
 
 /*-------------------------------------------------------------------------
-	spreader_grenade_touch
--------------------------------------------------------------------------*/
-static void
-spreader_grenade_touch (edict_t *self, edict_t *other, cplane_t *plane,
-							csurface_t *surf)
-{
-	vec3_t	vel;
-
-	if (other == self->owner)
-		return;
-
-	if (surf && (surf->flags & SURF_SKY))
-	{
-		G_FreeEdict(self);
-		return;
-	}
-
-	VectorCopy(self->velocity, vel);
-	VectorNormalize(vel);
-	VectorScale(vel, 100, vel);
-
-	vel[0] += crandk() * 100;
-	vel[1] += crandk() * 100;
-	vel[2] = flrand(10, 100);
-
-	gi.CreateEffect(self, FX_PLAGUEMIST, CEF_OWNERS_ORIGIN, self->s.origin, "vb", vel, 50);
-
-	spreader_grenade_explode (self);
-
-	self->touch = NULL;
-	self->bounced = NULL;
-	self->isBlocked = NULL;
-}
-
-
-/*-------------------------------------------------------------------------
 	spreader_mist
 -------------------------------------------------------------------------*/
 void spreader_mist(edict_t *self, float x, float y, float z)
@@ -442,12 +406,9 @@ void spreader_toss_grenade(edict_t *self) //self is the tosser
 
 	grenade->s.modelindex = gi.modelindex ("models/monsters/spreader/bomb/tris.fm");
 	grenade->owner = self;
-	//grenade->touch = spreader_grenade_touch;
 	grenade->bounced = spreader_grenade_bounce;
 	grenade->isBlocked = spreader_grenade_bounce;
 	self->delay = 5.0;
-	//grenade->isBlocked = spreader_grenade_blocked;
-	//grenade->think = spreader_grenade_explode;
 	grenade->dmg = SPREADER_GRENADE_DAMAGE;
 
 	//FIXME: difficulty modifier here

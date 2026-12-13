@@ -116,22 +116,6 @@ static void mssithra_pain(edict_t *self, G_Message_t *msg)
 		SetAnim(self, ANIM_ROAR1);//make him tougher? more aggressive?
 }
 
-static void mssithra_pain_react (edict_t *self)
-{
-	if (!self->enemy)
-	{
-		mssithra_decide_stand(self);
-		return;
-	}
-
-	if (self->enemy->health<=0||self->enemy == self||!self->enemy->takedamage)
-	{
-		self->enemy=NULL;
-		mssithra_decide_stand(self);
-		return;
-	}
-}
-
 //===========================================
 //DEATHS
 //===========================================
@@ -170,20 +154,6 @@ void mssithra_dead(edict_t *self)
 	self->flags |= FL_DONTANIMATE;
 
 	gi.linkentity(self);
-}
-
-static void mssithraKillSelf (edict_t *self)
-{
-	vec3_t gore_spot;
-
-	self->svflags &= ~SVF_DEADMONSTER;	// now treat as a different content type
-	self->msgHandler = DefaultMsgHandler;
-	self->deadflag = false;
-	VectorCopy(self->s.origin,gore_spot);
-	gore_spot[2]+=12;
-	self->health = 1;
-	T_Damage (self, self, self, vec3_origin, gore_spot, vec3_origin, 10, 0,0,MOD_DIED);
-	self->health = -69;
 }
 
 //===========================================
@@ -481,42 +451,6 @@ void mssithraArrow(edict_t *self)
 
 		num_shots--;
 	}
-}
-
-static void mssithraCheckLoop (edict_t *self, float frame)
-{//see if should fire again
-	vec3_t	v;
-	float	len, melee_range, min_seperation, jump_range;
-
-	if (!self->enemy)
-		return;
-
-	ai_charge2(self, 0);
-
-	if (!visible(self, self->enemy))
-		return;
-
-	if (!infront(self, self->enemy))
-		return;
-
-	if (irand(0,10)<5)
-		return;
-
-	VectorSubtract (self->s.origin, self->enemy->s.origin, v);
-	len = VectorLength (v);
-	melee_range = 64;
-	jump_range = 128;
-	min_seperation = self->maxs[0] + self->enemy->maxs[0];
-
-	if (infront(self, self->enemy))
-	{//don't loop if enemy close enough
-		if (len < min_seperation + melee_range)
-			return;
-		else if (len < min_seperation + jump_range && irand(0,10)<3)
-			return;
-	}
-
-	self->monsterinfo.currframeindex = (int)frame;
 }
 
 /*-------------------------------------------------------------------------

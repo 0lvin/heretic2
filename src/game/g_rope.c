@@ -478,16 +478,6 @@ static void rope_touch(edict_t *self, edict_t *other, const cplane_t *plane, con
 	}
 }
 
-static void grab_think(edict_t *self)
-{
-
-}
-
-static void end_think(edict_t *self)
-{
-
-}
-
 static void hanging_chicken_pain(edict_t *self, edict_t *other, float kick, int damage)
 {
 	self->health = 10000;

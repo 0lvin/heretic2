@@ -489,27 +489,6 @@ SP_light_floortorch(edict_t *self)
 
 
 /*
- * QUAKED light_flame (1 .5 0) (-16 -16 0) (16 16 34) NODAMAGE STARTOFF
-A 30 frame flame.
--------  FIELDS  ------------------
-INVULNERABLE - N/A
-STARTOFF - Light will start off if targeted (default is on)
------------------------------------
-*/
-static void
-SP_light_flame(edict_t *self)
-{
-	VectorSet(self->mins, -16, -16, -34);
-	VectorSet(self->maxs, 16, 16, 0);
-
-	self->nextthink = level.time + 2;
-
-	LightInit(self);
-
-	TorchInit(self);
-}
-
-/*
  * QUAKED light_torch1 (1 .5 0) (-4 -6 -5) (6 6 20) NODAMAGE STARTOFF NOHALO
 Wall torch that uses a blue gem, animated
 -------  FIELDS  ------------------

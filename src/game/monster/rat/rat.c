@@ -495,14 +495,6 @@ void ratjump(edict_t *self)
 }
 
 /*----------------------------------------------------------------------
-  Rat WatchOrder - order the rat to watch
------------------------------------------------------------------------*/
-static void rat_watchorder(edict_t *self)
-{
-	G_QPostMessage(self, MSG_WATCH, PRI_DIRECTIVE, NULL);
-}
-
-/*----------------------------------------------------------------------
   Rat EatOrder - order the rat to choose an eat animation
 -----------------------------------------------------------------------*/
 void rat_eatorder(edict_t *self)

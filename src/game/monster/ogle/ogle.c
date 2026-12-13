@@ -1221,13 +1221,6 @@ static void ogle_death(edict_t *self, G_Message_t *msg)
 	}
 
 	gi.sound(self, CHAN_BODY, sounds[SND_DEATH], 1, ATTN_NORM, 0);
-
-}
-
-//Get to work!
-static void ogle_work1(edict_t *self, G_Message_t *msg)
-{
-	SetAnim(self, ANIM_WORK1);
 }
 
 qboolean ogle_findtarget (edict_t *self)

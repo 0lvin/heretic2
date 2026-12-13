@@ -783,15 +783,6 @@ void plagueElf_c_spell(edict_t *self)
 
 }
 
-static void plagueElf_runaway (edict_t *self, G_Message_t *msg)
-{
-	if (self->spawnflags&MSF_FIXED)
-		return;
-
-	self->monsterinfo.aiflags |= AI_FLEE;
-	self->monsterinfo.flee_finished = level.time + flrand(2, 4);
-}
-
 static void plagueElf_missile(edict_t *self, G_Message_t *msg)
 {
 	pelf_init_phase_in(self);
@@ -1418,15 +1409,6 @@ void plagueElf_run(edict_t *self, G_Message_t *msg)
 	else//If our enemy is dead, we need to stand
 		G_QPostMessage(self, MSG_STAND, PRI_DIRECTIVE, NULL);
 }
-
-/*----------------------------------------------------------------------
-  plagueElf runorder - order the plagueElf to choose an run animation
------------------------------------------------------------------------*/
-static void plagueElf_runorder(edict_t *self)
-{
-	G_QPostMessage(self, MSG_RUN, PRI_DIRECTIVE, NULL);
-}
-
 
 /*-------------------------------------------------------------------------
 	plagueElfsqueal

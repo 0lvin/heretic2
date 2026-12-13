@@ -1487,14 +1487,6 @@ void assassin_go_run(edict_t *self, float dist)
 	else
 		ai_walk(self, dist);
 }
-/*----------------------------------------------------------------------
-  assassin runorder - order the assassin to choose an run animation
------------------------------------------------------------------------*/
-static void assassin_runorder(edict_t *self)
-{
-	G_QPostMessage(self, MSG_RUN, PRI_DIRECTIVE, NULL);
-}
-
 
 /*-------------------------------------------------------------------------
 	assassinsqueal
@@ -1675,11 +1667,6 @@ static void assassinJump (edict_t *self)
 static void assassinCrouch (edict_t *self)
 {
 	SetAnim(self, ASSASSIN_ANIM_CROUCH);
-}
-
-static void assassinCrouchedAttack (edict_t *self)
-{
-	SetAnim(self, ASSASSIN_ANIM_DAGGERC);
 }
 
 static void assassin_evade (edict_t *self, G_Message_t *msg)

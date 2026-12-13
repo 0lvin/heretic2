@@ -1129,24 +1129,6 @@ void SeraphGuardStaticsInit()
 	classStatics[CID_SERAPH_GUARD].resInfo = &resInfo;
 }
 
-static void golem_awaken (edict_t *self, edict_t *other, edict_t *activator)
-{
-	if (!monster_start(self))		// Initialization failed
-		return;
-
-	self->think = walkmonster_start_go;
-	self->msgHandler = DefaultMsgHandler;
-	self->ai_mood_flags |= AI_MOOD_FLAG_PREDICT;
-	self->monsterinfo.dismember = seraph_guard_dismember;
-	MG_InitMoods(self);
-	G_QPostMessage(self, MSG_STAND, PRI_DIRECTIVE, NULL);
-	self->melee_range *= AVG_VEC3T(self->rrs.scale);
-
-	self->enemy = activator;
-	FoundTarget(self, false);
-}
-
-
 /*QUAKED monster_seraph_guard(1 .5 0) (-24 -24 -34) (24 24 34) AMBUSH ASLEEP GOLEM 8 16 32 64 FIXED WANDER MELEE_LEAD STALK COWARD EXTRA1 EXTRA2 EXTRA3 EXTRA4
 The big, ugly, brutal Guard..
 
@@ -1244,9 +1226,6 @@ void SP_monster_seraph_guard(edict_t *self)
 		self->rrs.mesh = GenNoDrawInfo(self->s.fmnodeinfo);
 
 		self->s.frame = FRAME_idle;
-
-		//enable this and use guards to make them wake up on command
-		//self->use = golem_awaken;
 	}
 	else
 	{

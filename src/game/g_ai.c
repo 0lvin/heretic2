@@ -231,66 +231,6 @@ ai_trystep(edict_t *ent, vec3_t move)
 }
 
 // ****************************************************************************
-// ai_maintain_waypoints
-//
-// checks all waypoints and corrects all buoys
-// ****************************************************************************
-
-static void
-ai_maintain_waypoints(edict_t *self, float mintel, float foo1, float foo2)
-{
-	vec3_t	vec;
-	float	len;
-
-	if (self->enemy)
-	{
-		if (visible(self, self->enemy))
-		{
-			VectorCopy(self->pos1, self->pos2);
-			VectorCopy(self->enemy->s.origin, self->pos1);
-		}
-	}
-
-	if (self->monsterinfo.searchType == SEARCH_COMMON)
-		return;
-	else if (self->monsterinfo.searchType == SEARCH_BUOY)
-	{
-		VectorSubtract(self->s.origin, self->monsterinfo.nav_goal, vec);
-		len = VectorLength(vec);
-
-		if (len < 24)
-		{
-			//gi.dprintf("gkrokon_maintain_waypoints: arrived at target buoy\n");
-
-			if ((self->monsterinfo.stepState == PATHDIR_FORWARD && self->goalentity->enemy == NULL) ||
-				(self->monsterinfo.stepState == PATHDIR_BACKWARD && self->goalentity->owner == NULL))
-			{
-				//gi.dprintf("gkrokon_maintain_waypoints: path exhausted, seeking target");
-				FindTarget(self);
-				self->monsterinfo.searchType = SEARCH_COMMON;
-
-				return;
-			}
-
-			if (self->monsterinfo.stepState == PATHDIR_FORWARD)
-			{
-				//gi.dprintf("gkrokon_maintain_waypoints: forward targetting %s\n", self->goalentity->targetname);
-				self->enemy = self->movetarget = self->goalentity = self->goalentity->enemy;
-				VectorCopy(self->goalentity->s.origin, self->monsterinfo.nav_goal);
-			}
-			else if (self->monsterinfo.stepState == PATHDIR_BACKWARD)
-			{
-				//gi.dprintf("gkrokon_maintain_waypoints: reverse targetting %s\n", self->goalentity->owner->targetname);
-				self->enemy = self->movetarget = self->goalentity = self->goalentity->owner;
-				VectorCopy(self->goalentity->s.origin, self->monsterinfo.nav_goal);
-			}
-			/*else
-				gi.dprintf("gkrokon_maintain_waypoints: volatile assignment\n");*/
-		}
-	}
-}
-
-// ****************************************************************************
 // ai_hopdown
 //
 // Checks to see if entity can hop down safely
@@ -2012,26 +1952,6 @@ ai_checkattack(edict_t *self, float dist)
 		return false;
 
 	return self->monsterinfo.checkattack (self);
-}
-
-static qboolean
-ai_inpack(edict_t *self)
-{
-	edict_t *ent;
-
-	ent = NULL;
-	while ((ent = newfindradius(ent, self->s.origin, 1024)) != NULL)
-	{
-		if (ent == self)
-			continue;
-
-		if (Q_stricmp(ent->classname, self->classname))
-			continue;
-
-		return true;
-	}
-
-	return false;
 }
 
 /*
@@ -4871,19 +4791,6 @@ qboolean canmove (edict_t *self)
 	return false;
 }
 
-static void mg_remove_body(edict_t *self)
-{
-	vec3_t	origin;
-	int		flag = 0;
-
-	VectorCopy(self->s.origin, origin);
-	origin[2] += (self->mins[2] + 8.0f);
-	if (self->classID == CID_RAT)
-		flag |= CEF_FLAG6;
-	gi.CreateEffect(NULL, FX_CORPSE_REMOVE, flag, origin, "");
-	G_SetToFree(self);
-}
-
 static void body_phase_out (edict_t *self)
 {
 	int	interval = 30;
@@ -5334,34 +5241,6 @@ qboolean EqualAngle(float angle1, float angle2, float leniency)
 	return true;
 }
 
-/*
-static qboolean ok_to_break (edict_t *target)
-
-  Ok to just smash this damn thing in my way?
-*/
-static qboolean ok_to_break (edict_t *target)
-{
-	if (!target)
-		return false;
-
-	if (!target->takedamage)
-		return false;
-
-	if (target->health>MAX_BLOCKING_THING_HEALTH)//general damage for pots, barrels, etc.
-		return false;
-
-	if (target->targetname)//supposed to be triggered for some reason
-		return false;
-
-	if (target->svflags&SVF_MONSTER)//another monster
-		return false;
-
-	if (Vec3IsZero(target->s.origin))//breakable_brushes have no origin
-		return false;
-
-	return true;//break it!
-}
-
 qboolean MG_MoveToGoal (edict_t *self, float dist)
 {
 	trace_t trace;
@@ -5515,33 +5394,6 @@ qboolean MG_MoveToGoal (edict_t *self, float dist)
 			}
 		}
 
-/*
-//FIXME: this needs to make sure they can break it
-//also: do not do this if the monsters' enemy is visible (MASK_SOLID check, though)
-		else if (!irand(0, 5))
-		{//fixme: need to make sure the melee anims can break this
-			if (self->classID > CID_RAT && classStatics[self->classID].msgReceivers[MSG_MELEE])
-			{
-				if (!(self->monsterinfo.aiflags&AI_NO_MELEE))
-				{
-					if (ok_to_break(trace.ent))
-					{
-						if (infront(self, trace.ent))
-						{//smash it!
-							if (mgai_debug->value)
-								gi.dprintf("%s breaking blocking %s!\n", self->classname, trace.ent->classname);
-							self->monsterinfo.aiflags |= AI_STRAIGHT_TO_ENEMY;//go straight at enemy, not buoys
-							self->oldenemy_debounce_time = level.time + 7;//attack it for 7 seconds max
-							self->oldenemy = self->enemy;//remember who I was after
-							self->enemy = self->goalentity = trace.ent;//let's nail this sucker
-							G_QPostMessage(self, MSG_MELEE, PRI_DIRECTIVE, NULL);//SMACK!
-							return true;
-						}
-					}
-				}
-			}
-		}
-*/
 		if (!hitworld)
 		{
 			if (self->monsterinfo.idle_time < level.time)

@@ -4109,22 +4109,6 @@ SP_misc_magic_portal(edict_t *self)
 	gi.linkentity(self);
 }
 
-static void flame_touch (edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surf)
-{
-	if (other->damage_debounce_time < level.time)
-	{
-		other->damage_debounce_time = level.time + 0.2;
-
-		T_Damage (other, world, world, other->s.origin, vec3_origin, vec3_origin, 10, 0, DAMAGE_SPELL|DAMAGE_AVOID_ARMOR,MOD_DIED);//Fixme: propper params.
-	}
-}
-
-static void
-flame_think(edict_t *self)
-{
-	self->nextthink = level.time + 200;
-}
-
 /* Server-side thinker for non-looping ambient sounds.
    Ports the logic from client-side fx_sound.c so the server directly
    plays random ambient sound samples on a periodic basis. */

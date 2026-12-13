@@ -30,7 +30,7 @@
 #include "../header/g_playstats.h"
 #include "../header/g_itemstats.h"
 
-qboolean PossessCorrectItem(edict_t *ent, gitem_t *item);
+qboolean PossessCorrectItem(edict_t *ent, const gitem_t *item);
 
 /*
  * ======================================================================

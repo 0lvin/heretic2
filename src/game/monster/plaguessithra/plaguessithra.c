@@ -425,12 +425,6 @@ qboolean ssithraCheckInWater (edict_t *self)
 	}
 }
 
-static void ssithraNamorTriggered (edict_t *self, edict_t *other, edict_t *activator)
-{//FIXME: might work anyway?
-	SetAnim(self, ANIM_NAMOR);
-	monster_use(self, other, activator);
-}
-
 void ssithraVOfs(edict_t *self, float pofs, float yofs, float rofs)
 {
 	self->v_angle_ofs[PITCH] = pofs;
@@ -2076,65 +2070,6 @@ static void make_arrow_reflect(edict_t *self, edict_t *arrow)
 	Vec3ScaleAssign(SSITHRA_SPOO_SPEED/2,arrow->velocity);
 
 	G_LinkMissile(arrow);
-}
-
-static void ssithraAlphaArrowTouch(edict_t *self, edict_t *other, const cplane_t *plane, const csurface_t *surface)
-{
-	float damage;
-	vec3_t	normal;
-	edict_t	*arrow;
-
-	// are we reflecting ?
-	if (EntReflecting(other, true, true))
-	{
-		arrow = G_Spawn();
-
-		make_arrow_reflect(self, arrow);
-
-		gi.CreateEffect(arrow,
-			FX_SSITHRA_ARROW,
-			CEF_OWNERS_ORIGIN,
-			NULL,
-			"bv",
-			FX_SS_MAKE_ARROW2,
-			arrow->velocity);
-
-		G_SetToFree(self);
-
-		return;
-	}
-
-
-	VectorSet(normal, 0, 0, 1);
-	if (plane)
-	{
-		VectorCopy(plane->normal, normal);
-	}
-
-	if (other->takedamage)
-	{
-		damage = flrand(SSITHRA_DMG_MIN,SSITHRA_DMG_MAX);
-		T_Damage(other,self,self->owner,self->movedir,self->s.origin,normal,damage,0,0,MOD_DIED);
-	}
-	else
-		damage = 0;
-
-	T_DamageRadius(self, self->owner, self->owner, SSITHRA_DMG_ARROW_RADIUS,
-			(20 - damage*2), (30 - damage), DAMAGE_ATTACKER_IMMUNE,MOD_DIED);
-
-	VectorNormalize(self->velocity);
-
-	gi.CreateEffect(NULL,
-		FX_SSITHRA_ARROW,
-		0,
-		self->s.origin,
-		"bv",
-		FX_SS_EXPLODE_ARROW2,
-		self->velocity);
-
-	VectorClear(self->velocity);
-
-	G_FreeEdict(self);
 }
 
 static void ssithraArrowTouch (edict_t *self,edict_t *Other, const cplane_t *Plane, const csurface_t *Surface)

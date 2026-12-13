@@ -16,11 +16,6 @@ void InitActionInfoMngr()
 	ResMngr_Con(&ActionInfoMngr, sizeof(ActionInfo_t), ActionINFO_BLOCK_SIZE);
 }
 
-static void ReleaseActionInfoMngr()
-{
-	ResMngr_Des(&ActionInfoMngr);
-}
-
 ActionInfo_t *ActionInfo_new()
 {
 	ActionInfo_t *newInfo;

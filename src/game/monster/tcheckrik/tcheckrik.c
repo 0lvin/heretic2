@@ -739,37 +739,14 @@ static qboolean canthrownode_tc (edict_t *self, int BP, int *throw_nodes)
 	return false;
 }
 
-static void insect_chicken (edict_t *self, int coward, int flee, float fleetime)
-{
-	float chance;
-
-	chance = (frandk() * 10);
-	if (chance<coward)
-	{
-		self->monsterinfo.aiflags |= AI_COWARD;
-		return;
-	}
-
-	if (chance<flee)
-	{
-		self->monsterinfo.aiflags |= AI_FLEE;
-		self->monsterinfo.flee_finished = level.time + fleetime;
-	}
-}
-
 //THROWS weapon, turns off those nodes, sets that weapon as gone
 void insect_dropweapon (edict_t *self, int weapon)
 {//NO PART FLY FRAME!
 	vec3_t handspot, forward, right, up;
-//	float chance;
 
 	VectorClear(handspot);
 	AngleVectors(self->s.angles,forward,right,up);
 
-//	if (self->deadflag == DEAD_DEAD||(self->s.fmnodeinfo[MESH__R_ARM].flags & FMNI_NO_DRAW))
-//		chance = 0;
-//	else
-//		chance = 3;
 	if ((!weapon || weapon&BIT_STAFF) &&
 		!(self->s.fmnodeinfo[MESH__STAFF].flags & FMNI_NO_DRAW))
 	{
@@ -780,7 +757,6 @@ void insect_dropweapon (edict_t *self, int weapon)
 		self->s.fmnodeinfo[MESH__STAFF].flags |= FMNI_NO_DRAW;
 		self->s.fmnodeinfo[MESH__GEM].flags |= FMNI_NO_DRAW;
 		self->rrs.mesh = GenNoDrawInfo(self->s.fmnodeinfo);
-//		insect_chicken(self,2,4,flrand(3,8));
 		return;
 	}
 	if ((!weapon || weapon&BIT_SPEAR)&&
@@ -790,21 +766,17 @@ void insect_dropweapon (edict_t *self, int weapon)
 		VectorMA(handspot,4,right,handspot);
 		ThrowWeapon(self, handspot, BIT_SPEAR, 0, FRAME_partfly);
 		self->s.fmnodeinfo[MESH__SPEAR].flags |= FMNI_NO_DRAW;
-//		insect_chicken(self,2,4,flrand(3,8));
 		self->rrs.mesh = GenNoDrawInfo(self->s.fmnodeinfo);
 		return;
 	}
 	if ((!weapon || weapon&BIT_SWORD)&&
 		!(self->s.fmnodeinfo[MESH__MALEHAND].flags & FMNI_NO_DRAW))
-//		!(self->s.fmnodeinfo[MESH__SWORD].flags & FMNI_NO_DRAW))
 	{
 		VectorMA(handspot,6,forward,handspot);
 		VectorMA(handspot,-6,right,handspot);
 		VectorMA(handspot,-6,up,handspot);
 		ThrowWeapon(self, handspot, BIT_SWORD, 0, FRAME_partfly);
 		self->s.fmnodeinfo[MESH__MALEHAND].flags |= FMNI_NO_DRAW;
-//		self->s.fmnodeinfo[MESH__SWORD].flags |= FMNI_NO_DRAW;
-//		insect_chicken(self,2,4,flrand(3,8));
 		self->rrs.mesh = GenNoDrawInfo(self->s.fmnodeinfo);
 		return;
 	}
@@ -941,7 +913,6 @@ void insect_dismember(edict_t *self, int damage, int HitLocation)
 						AngleVectors(self->s.angles,NULL,right,NULL);
 						gore_spot[2]+=self->maxs[2]*0.3;
 						VectorMA(gore_spot,-10,right,gore_spot);
-//						insect_chicken(self,6,8,flrand(7,15));
 						ThrowBodyPart(self, gore_spot, throw_nodes, damage, FRAME_partfly);
 						if (self->s.fmnodeinfo[MESH__R2NDARM].flags & FMNI_NO_DRAW&&
 							!(self->s.fmnodeinfo[MESH__SPEAR].flags & FMNI_NO_DRAW))
@@ -1006,7 +977,6 @@ void insect_dismember(edict_t *self, int damage, int HitLocation)
 						AngleVectors(self->s.angles,NULL,right,NULL);
 						gore_spot[2]+=self->maxs[2]*0.3;
 						VectorMA(gore_spot,-10,right,gore_spot);
-//						insect_chicken(self,6,8,flrand(7,15));
 						ThrowBodyPart(self, gore_spot, throw_nodes, damage, FRAME_partfly);
 						if (self->s.fmnodeinfo[MESH__L2NDARM].flags & FMNI_NO_DRAW&&
 							!(self->s.fmnodeinfo[MESH__SPEAR].flags & FMNI_NO_DRAW))
@@ -1313,16 +1283,6 @@ void insect_run(edict_t *self, G_Message_t *msg)
 		G_QPostMessage(self, MSG_STAND, PRI_DIRECTIVE, NULL);
 	}
 }
-
-
-/*----------------------------------------------------------------------
-  insect runorder - order the insect to choose an run animation
------------------------------------------------------------------------*/
-static void insect_runorder(edict_t *self)
-{
-	G_QPostMessage(self, MSG_RUN, PRI_DIRECTIVE, NULL);
-}
-
 
 /*-------------------------------------------------------------------------
 	insect_stand

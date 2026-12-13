@@ -964,31 +964,6 @@ KillBox(edict_t *ent)
 	return true; /* all clear */
 }
 
-/*
-ClearBBox
-
-returns true if there is nothing in you BBOX
-*/
-
-static qboolean ClearBBox (edict_t *self)
-{
-	vec3_t	top, bottom, mins, maxs;
-	trace_t	trace;
-	VectorSet(mins, self->mins[0], self->mins[1], 0);
-	VectorSet(maxs, self->maxs[0], self->maxs[1], 1);
-	VectorSet(bottom, self->s.origin[0], self->s.origin[1], self->absmin[2]);
-	VectorSet(top, self->s.origin[0], self->s.origin[1], self->absmax[2] - 1);
-
-	trace = gi.trace(top, mins, maxs, bottom, self, self->clipmask);
-	if (trace.startsolid || trace.allsolid)
-		return false;
-
-	if (trace.fraction == 1.0)
-		return true;
-
-	return false;
-}
-
 // ========================================
 // LinkMissile(edict_t *self)
 //
@@ -1037,7 +1012,8 @@ void G_SetToFree(edict_t *self)
 	gi.linkentity(self);
 }
 
-qboolean PossessCorrectItem(edict_t *ent, gitem_t *item)
+qboolean
+PossessCorrectItem(edict_t *ent, const gitem_t *item)
 {
 	edict_t	*t;
 

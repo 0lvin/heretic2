@@ -543,67 +543,6 @@ static void priestess_proj1_blocked( edict_t *self, trace_t *trace )
 }
 
 /*-----------------------------------------------
-			priestess_proj1_touch
------------------------------------------------*/
-
-static void priestess_proj1_touch( edict_t *self, edict_t *other, cplane_t *plane, csurface_t *surface )
-{
-	vec3_t	hitDir;
-	int		damage;
-
-	if (other == self->owner)
-		return;
-
-	if (!Q_stricmp(other->classname, "HPriestess_Missile"))
-		return;
-
-	//Do the rest of the stuff
-	switch ( self->monsterinfo.attack_state )
-	{
-	case AS_QUEENS_FURY:
-		damage = irand(HP_DMG_FURY_MIN, HP_DMG_FURY_MAX);
-		gi.sound(self, CHAN_AUTO, sounds[SND_HOMINGHIT], 1, ATTN_NORM, 0);
-		break;
-
-	case AS_BROODS_SACRIFICE:
-		damage = irand(HP_DMG_BROOD_MIN, HP_DMG_BROOD_MAX);
-		gi.sound(self, CHAN_AUTO, sounds[SND_BUGHIT], 1, ATTN_NORM, 0);
-		break;
-
-	case AS_HEAVENS_RAIN:
-		damage = HP_DMG_RAIN;
-		gi.sound(self, CHAN_AUTO, sounds[SND_ZAPHIT], 1, ATTN_NORM, 0);
-		break;
-
-	case AS_LIGHT_MISSILE:
-		damage = irand(HP_DMG_MISSILE_MIN, HP_DMG_MISSILE_MAX);
-		gi.sound(self, CHAN_AUTO, sounds[SND_BALLHIT], 1, ATTN_NORM, 0);
-		break;
-
-	default:
-		assert(0);
-		break;
-	}
-
-	if ( other->takedamage )
-	{
-		VectorCopy( self->velocity, hitDir );
-		VectorNormalize( hitDir );
-
-		T_Damage( other, self, self->owner, hitDir, self->s.origin, plane->normal, damage, 0, DAMAGE_SPELL | DAMAGE_NO_KNOCKBACK,MOD_DIED );
-	}
-
-	if (other == self->owner)
-		return;
-
-	if (!Q_stricmp(other->classname, "HPriestess_Missile"))
-		return;
-
-	self->think = G_FreeEdict;
-	self->nextthink = level.time + 0.1;
-}
-
-/*-----------------------------------------------
 	create_priestess_proj
 -----------------------------------------------*/
 
@@ -623,7 +562,6 @@ void create_priestess_proj(edict_t *self,edict_t *proj)
 	proj->bounced = priestess_proj1_blocked;
 	proj->isBlocking = priestess_proj1_blocked;
 	proj->isBlocked = priestess_proj1_blocked;
-	//proj->touch = priestess_proj1_touch;
 
 	proj->s.effects = EF_MARCUS_FLAG1|EF_CAMERA_NO_CLIP;
 	proj->enemy = self->enemy;

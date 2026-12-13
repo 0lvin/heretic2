@@ -3105,95 +3105,6 @@ void CheckInWater(FormMove_t *formMove)
 	}
 }
 
-//---------------------------------------------------------------------------------
-// Returns false if any part of the bottom of the entity is off an edge that
-// is not a staircase.
-//---------------------------------------------------------------------------------
-static qboolean CheckFooting(edict_t *self, vec3_t origin)
-{
-	vec3_t	mins, maxs, start, stop;
-	int		x, y;
-	float	mid, bottom;
-	qboolean solid;
-	float stepHeight = classStatics[self->classID].moveInfo->stepHeight;
-	FormMove_t formMove;
-
-	VectorAdd(origin, self->mins, mins);
-	VectorAdd(origin, self->maxs, maxs);
-
-	// if all of the points under the corners are solid world, don't bother
-	// with the tougher checks
-	start[2] = mins[2] - 1;
-
-	for(x = 0; x <= 1; ++x)
-	{
-		for(y = 0; y <= 1; ++y)
-		{
-			start[0] = x ? maxs[0] : mins[0];
-			start[1] = y ? maxs[1] : mins[1];
-
-			if (G_GetContentsAtPoint(start) != CONTENTS_SOLID)
-			{
-				solid = false;
-			}
-		}
-	}
-
-	if (solid)
-	{
-		return true;
-	}
-
-	start[0] = stop[0] = (mins[0] + maxs[0])*0.5;
-	start[1] = stop[1] = (mins[1] + maxs[1])*0.5;
-	start[2] = mins[2];
-
-	stop[2] = start[2] - 2*stepHeight;
-
-	VectorClear(formMove.mins);
-	VectorClear(formMove.maxs);
-
-	formMove.start = start;
-	formMove.end = stop;
-	formMove.passEntity = self;
-	formMove.clipMask = MASK_MONSTERSOLID;
-
-	G_TraceBoundingForm(&formMove);
-
-	if (formMove.trace.fraction == 1.0)
-	{
-		return false;
-	}
-
-	mid = bottom = formMove.trace.endpos[2];
-
-	for(x = 0; x <= 1; ++x)
-	{
-		for(y = 0; y <= 1; ++y)
-		{
-			start[0] = stop[0] = x ? maxs[0] : mins[0];
-			start[1] = stop[1] = y ? maxs[1] : mins[1];
-
-			formMove.start = start;
-			formMove.end = stop;
-
-			G_TraceBoundingForm(&formMove);
-
-			if (formMove.trace.fraction != 1.0 && formMove.trace.endpos[2] > bottom)
-			{
-				bottom = formMove.trace.endpos[2];
-			}
-
-			if (formMove.trace.fraction == 1.0 || mid - formMove.trace.endpos[2] > stepHeight)
-			{
-				return false;
-			}
-		}
-	}
-
-	return true;
-}
-
 static void DiscreteMove_Step_FailedDueToCollision(edict_t *self, vec3_t move, FormMove_t *formMove, qboolean forceful)
 {
 	if (!(formMove->processFlags & PPF_INFO_GRAB))
@@ -3323,14 +3234,6 @@ qboolean DiscreteMove_Step(edict_t *self, vec3_t move, FormMove_t *formMove)
 	{
 		return false;
 	}
-
-#if 0
-	// check point traces down for dangling corners
-	if (!CheckFooting(self, formMove->trace.endpos))
-	{
-		return false;
-	}
-#endif
 
 	if (stepUp || formMove->trace.endpos[2] >= neworg[2] - formMove->dropHeight)
 	{

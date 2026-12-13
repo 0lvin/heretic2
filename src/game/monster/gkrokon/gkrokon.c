@@ -423,18 +423,6 @@ static void beetle_check_mood (edict_t *self, G_Message_t *msg)
 }
 
 /*-----------------------------------------------
-	beetle_walk
------------------------------------------------*/
-
-static void beetle_walk(edict_t *self,G_Message_t *Msg)
-{
-	if (self->spawnflags&MSF_FIXED)
-		SetAnim(self, GKROKON_ANIM_STAND3);
-	else
-		SetAnim(self, GKROKON_ANIM_WALK1);
-}
-
-/*-----------------------------------------------
 	beetle_run
 -----------------------------------------------*/
 

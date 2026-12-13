@@ -436,18 +436,6 @@ void chicken_stand(edict_t *self, G_Message_t *msg)
 	SetAnim(self, CHICKEN_ANIM_STAND1);
 }
 
-static void chickensqueal (edict_t *self)
-{
-	if (!irand(0, 1))
-		gi.sound(self, CHAN_WEAPON, sounds[SND_PAIN1], 1, ATTN_NORM, 0);
-	else
-		gi.sound(self, CHAN_WEAPON, sounds[SND_PAIN2], 1, ATTN_NORM, 0);
-}
-
-static void ChickenGlide (playerinfo_t *playerinfo)
-{
-}
-
 void chickenSound (edict_t *self, float channel, float sndindex, float atten)
 {
 	gi.sound(self, channel, sounds[(int)(sndindex)], 1, atten, 0);

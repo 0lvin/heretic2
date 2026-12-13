@@ -116,27 +116,6 @@ static ClassResourceInfo_t resInfo;
 
 ===============================================================*/
 
-static void harpy_throw_wings(edict_t *self)
-{
-	int				throw_nodes = 0;
-	vec3_t			gore_spot;
-
-	if (!(self->s.fmnodeinfo[MESH_RWING].flags & FMNI_NO_DRAW))
-	{
-		throw_nodes |= BPN_for_hitloc[hl_rwing];
-	}
-
-	if (!(self->s.fmnodeinfo[MESH_LWING].flags & FMNI_NO_DRAW))
-	{
-		throw_nodes |= BPN_for_hitloc[hl_lwing];
-	}
-
-	VectorCopy(vec3_origin, gore_spot);
-	gore_spot[2]+=10;
-
-	ThrowBodyPart(self, gore_spot, throw_nodes, 50, FRAME_partfly1);
-}
-
 static void
 head_die(edict_t *self, edict_t *inflictor, edict_t *attacker, int damage, const vec3_t point)
 {
@@ -693,7 +672,6 @@ static void harpy_dead_pain(edict_t *self, G_Message_t *msg)
 {
 	if (self->health <= -40) //gib death
 	{
-		//harpy_throw_wings(self);
 		BecomeDebris(self);
 		self->think = NULL;
 		self->nextthink = 0;
@@ -722,7 +700,6 @@ void harpy_die(edict_t *self, G_Message_t *msg)
 
 	if (self->health <= -40) //gib death
 	{
-		//harpy_throw_wings(self);
 		gi.sound(self, CHAN_BODY, sounds[SND_GIB], 1, ATTN_NORM, 0);
 
 		BecomeDebris(self);

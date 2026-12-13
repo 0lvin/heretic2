@@ -72,17 +72,6 @@ destructible_die(edict_t *self, edict_t *inflictor, edict_t *attacker, int damag
 	}
 }
 
-static void
-DynamicObjectSpawn(edict_t *self)
-{
-	self->movetype = MOVETYPE_NONE;
-	self->takedamage = DAMAGE_YES;
-
-	self->die = destructible_die;
-
-	gi.linkentity(self);
-}
-
 void
 ObjectStaticsInit(void)
 {
