@@ -3061,7 +3061,8 @@ the monster.  If it doesn't find a surface, it does nothinh\g
 and returns.
 ====================================================================
 */
-void pitch_roll_for_slope (edict_t *forwhom, vec3_t *pass_slope)
+void
+pitch_roll_for_slope (edict_t *forwhom, vec3_t *pass_slope)
 {
 	vec3_t	slope;
 	vec3_t	nvf, ovf, ovr, startspot, endspot, new_angles = { 0, 0, 0 };

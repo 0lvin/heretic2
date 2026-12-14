@@ -121,12 +121,6 @@ extern mmove_t assassin_move_c_attack1;
 extern mmove_t assassin_move_c_attack2;
 
 
-void MG_CheckLanded (edict_t *self, float next_anim);
-void MG_InAirMove (edict_t *self, float fwdspd,float upspd,float rtspd);
-void MG_ApplyJump (edict_t *self);
-void MG_InitMoods(edict_t *self);
-
-
 void assassin_blocked(edict_t *self, G_Message_t *msg);
 void assassin_death(edict_t *self, G_Message_t *msg);
 void assassin_run(edict_t *self, G_Message_t *msg);
@@ -144,14 +138,12 @@ void assassinbite(edict_t *self);
 void assassin_think_pain(edict_t *self);
 void assassin_pause (edict_t *self);
 void assassin_dropweapon (edict_t *self, int whichknives);
-void ai_charge2 (edict_t *self, float dist);
 void assassinCrouchedCheckAttack (edict_t *self, float attack);
 void assassinSetCrouched (edict_t *self);
 void assassinUndoCrouched (edict_t *self);
 void assassinGoJump (edict_t *self, float upspd,float fwdspd,float rtspd);
 void assassinStop (edict_t *self);
 void assassin_go_run(edict_t *self, float dist);
-void mg_ai_charge (edict_t *self, float dist);
 void assassinCheckLoop (edict_t *self, float frame);
 void assassinCheckLanded (edict_t *self, float nextanim);
 void assassin_go_inair(edict_t *self);
@@ -166,21 +158,16 @@ qboolean assassinCheckTeleport (edict_t *self, int type);
 qboolean assassinChooseTeleportDestination(edict_t *self, int type, qboolean imperative, qboolean instant);
 void assassinGone(edict_t *self);
 void assassinSmoke(edict_t *self);
-void SP_monster_assassin (edict_t *self);
 void assassin_post_pain (edict_t *self);
 void assassinCloak (edict_t *self);
-void M_MoveFrame (edict_t *self);
 void assassinInitCloak (edict_t *self);
 void assassinDeCloak (edict_t *self);
 void assassinReadyTeleport (edict_t *self);
 void assassinUnCrouch (edict_t *self);
 void assassinSkipFrameSkillCheck (edict_t *self);
-void MG_CheckEvade (edict_t *self);
-void FoundTarget (edict_t *self, qboolean setsightent);
 void assasin_walk_loop_go (edict_t *self);
 void assassin_ai_walk (edict_t *self, float dist);
 void assassin_crouch_idle_decision (edict_t *self);
-
 
 #define BIT_DADDYNULL	0
 #define BIT_TORSOFT		1

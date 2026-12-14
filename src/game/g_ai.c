@@ -906,7 +906,6 @@ FoundTarget(edict_t *self, qboolean setsightent)
 {
 	edict_t *combatpoint;
 	vec3_t v;
-	char *o_target;
 
 	if (!self || !self->enemy || !self->enemy->inuse)
 	{
@@ -925,6 +924,8 @@ FoundTarget(edict_t *self, qboolean setsightent)
 
 	if (self->wakeup_target)
 	{
+		const char *o_target;
+
 		o_target = self->target;
 		self->target = self->wakeup_target;
 		G_UseTargets(self, self->enemy);
@@ -3174,13 +3175,6 @@ ok_to_wake(edict_t *monster, qboolean gorgon_roar, qboolean ignore_ambush)
 
 ==============================
 */
-
-void pitch_roll_for_slope (edict_t *forwhom, vec3_t *slope);
-void BecomeDebris(edict_t *self);
-qboolean MG_GoToRandomBuoy(edict_t *self);
-
-qboolean TB_CheckBottom (edict_t *self);
-qboolean TB_CheckJump (edict_t *self);
 
 static vec3_t JUMP_MINS = {-8, -8, 0};
 static vec3_t JUMP_MAXS = {8, 8, 4};

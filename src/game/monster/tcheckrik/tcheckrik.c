@@ -299,8 +299,8 @@ void insect_random_idle_sound (edict_t *self)
 	}
 }
 
-static void M_MoveFrame (edict_t *self);
-void insect_dead_pain (edict_t *self, G_Message_t *msg)
+void
+insect_dead_pain(edict_t *self, G_Message_t *msg)
 {
 	if (msg)
 		if (!(self->svflags & SVF_PARTS_GIBBED))

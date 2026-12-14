@@ -1446,7 +1446,8 @@ MG_MonsterFirePathTarget(edict_t *self, const char *ptarg)
 	}
 }
 
-qboolean MG_MonsterAttemptTeleport(edict_t *self, vec3_t destination, qboolean ignoreLOS)
+qboolean
+MG_MonsterAttemptTeleport(edict_t *self, vec3_t destination, qboolean ignoreLOS)
 {
 	qboolean no_teleport = false;
 	trace_t trace;

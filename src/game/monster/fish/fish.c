@@ -29,9 +29,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include "fish_anim.h"
 #include "../stats/stats.h"
 
-extern void M_MoveFrame (edict_t *self);
-void fish_hunt(edict_t *self);
-void fish_think(edict_t *self);
+static void fish_hunt(edict_t *self);
 
 #define WALK_TURN_ANGLE 40
 #define RUN_TURN_ANGLE 70
@@ -867,7 +865,8 @@ void fish_target(edict_t *self)
 }
 
 // figure out where our prey is, and go get him
-void fish_hunt(edict_t *self)
+static void
+fish_hunt(edict_t *self)
 {
 
 	// make sure we still have a target - bouncing off stuff tends to clear it out
