@@ -177,7 +177,8 @@ void Corvus7StaticsInit()
 /*QUAKED character_corvus7 (1 .5 0) (-17 -25 -32) (22 12 32) INVISIBLE
 The cinematic corvus for the Morcalavin scene
 */
-void SP_character_corvus7 (edict_t *self)
+void
+SP_character_corvus7(edict_t *self)
 {
-	c_corvus_init(self,CID_CORVUS7);
+	c_corvus_init(self, CID_CORVUS7);
 }

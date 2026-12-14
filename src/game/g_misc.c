@@ -3928,10 +3928,13 @@ MULT_DEST - pad is targeted at more than one destination
 style - number of destinations this pad has.
 
 */
-void SP_misc_teleporter (edict_t *ent)
+void
+SP_misc_teleporter (edict_t *ent)
 {
 	vec3_t	real_origin;
 	edict_t	*effect;
+
+	ent->s.modelindex = 0;
 
 	if (!ent->target && (!(ent->spawnflags&DEATHMATCH_RANDOM) || !deathmatch->value))
 	{
@@ -3993,6 +3996,7 @@ SP_misc_teleporter_dest(edict_t *ent)
 		return;
 	}
 
+	ent->s.modelindex = 0;
 	ent->s.skinnum = 0;
 	ent->solid = SOLID_NOT;
 	VectorSet(ent->mins, -32, -32, -24);
