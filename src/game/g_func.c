@@ -1171,7 +1171,8 @@ plat2_kill_danger_area(const edict_t *ent)
 	}
 }
 
-static void
+/* ->moveinfo.endfunc = plat2_hit_top; */
+void
 plat2_hit_top(edict_t *ent)
 {
 	if (!ent)
@@ -1228,7 +1229,8 @@ plat2_hit_top(edict_t *ent)
 	G_UseTargets(ent, ent);
 }
 
-static void
+/* ->moveinfo.endfunc = plat2_hit_bottom; */
+void
 plat2_hit_bottom(edict_t *ent)
 {
 	if (!ent)
