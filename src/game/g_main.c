@@ -156,6 +156,7 @@ qboolean MonsterAdvanceFrame = false;
 
 /* ========================================================= */
 
+/* gamemsg_centerprintf */
 void
 G_CPrintf(edict_t* ent, int printlevel, short stringid)
 {
@@ -177,51 +178,7 @@ G_CPrintf(edict_t* ent, int printlevel, short stringid)
 	}
 }
 
-void
-G_BCaption(int printlevel, short stringid)
-{
-	char message[10];
-	int sound_index = 0;
-
-	snprintf(message, sizeof(message), "%d", stringid);
-	gi.bprintf(printlevel, "%s", gi.LocalizationMessage(message, &sound_index));
-
-	if (sound_index)
-	{
-		gi.sound(NULL, CHAN_AUTO, sound_index, 1, ATTN_NORM, 0);
-	}
-}
-
-void
-G_LevelMsgCenterPrintf(edict_t* ent, short stringid)
-{
-	char message[10];
-	int sound_index = 0;
-
-	snprintf(message, sizeof(message), "%d", stringid);
-	gi.centerprintf(ent, "%s", gi.LocalizationMessage(message, &sound_index));
-
-	if (sound_index)
-	{
-		gi.sound(ent, CHAN_AUTO, sound_index, 1, ATTN_NORM, 0);
-	}
-}
-
-void
-G_CaptionPrintf(edict_t* ent, short stringid)
-{
-	char message[10];
-	int sound_index = 0;
-
-	snprintf(message, sizeof(message), "%d", stringid);
-	gi.centerprintf(ent, "%s", gi.LocalizationMessage(message, &sound_index));
-
-	if (sound_index)
-	{
-		gi.sound(ent, CHAN_AUTO, sound_index, 1, ATTN_NORM, 0);
-	}
-}
-
+/* Obituary */
 void
 G_BroadcastObituary(int printlevel, short stringid, short client1, short client2)
 {

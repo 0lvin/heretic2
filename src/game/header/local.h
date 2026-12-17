@@ -3342,9 +3342,6 @@ trace_t MG_WalkMove(edict_t *self, float yaw, float dist, qboolean *trace_succee
 trace_t MG_MoveStep(edict_t *self, vec3_t move, qboolean relink, qboolean *trace_succeeded);
 unsigned GenNoDrawInfo(fmnodeinfo_t *fmnodeinfo);
 void G_CPrintf(edict_t* ent, int printlevel, short stringid);
-void G_BCaption(int printlevel, short stringid);
-void G_LevelMsgCenterPrintf(edict_t* ent, short msg);
-void G_CaptionPrintf(edict_t* ent, short msg);
 void G_BroadcastObituary(int printlevel, short stringid, short client1, short client2);
 int G_GetContentsAtPoint(vec3_t point);
 int G_FindEntitiesInBounds(vec3_t mins, vec3_t maxs, struct SinglyLinkedList_s* list, int areatype);

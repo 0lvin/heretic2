@@ -3024,22 +3024,15 @@ void CScript::HandlePrint(void)
 	{
 		if (Flags & PRINT_CAPTIONED)
 		{
-			if (ent)
-			{
-				G_CaptionPrintf(ent, TextIndex);		// Send the ID for the text to the single player
-			}
-			else
-			{
-				G_BCaption(PRINT_HIGH, TextIndex);		// Send the ID for the text to all players
-			}
+			// Send the ID for the text to all players
+			gi.WriteByte(svc_captionprint);
+			gi.WriteShort(TextIndex);
 		}
 		else if (Flags & PRINT_CENTERED)
 		{
-			if (ent)
-			{
-				// Send the ID over the net rather than the string itself...
-				G_LevelMsgCenterPrintf(ent, TextIndex);
-			}
+			// Send the ID over the net rather than the string itself...
+			gi.WriteByte(svc_levelmsg_centerprint);
+			gi.WriteShort(TextIndex);
 		}
 		else
 		{
@@ -3210,18 +3203,18 @@ void CScript::HandleFeature(bool Enable)
 					{
 						gi.cvar_set("sv_jumpcinematic","0");
 						null_snd = gi.soundindex("misc/null.wav");
-						G_BCaption(PRINT_HIGH, 270);		// Send the ID for the text to all players
+						// Send the ID for the text to all players
+						gi.WriteByte(svc_captionprint);
+						gi.WriteShort(270);
 						for (i=0;i<CinematicSound_cnt;++i)
 						{
 							if (CinematicSound[i].ent)	// Does the entity still exist
 							{
 								gi.sound(CinematicSound[i].ent, CinematicSound[i].channel,
 									null_snd, 1, ATTN_NORM, 0);
-
 							}
 						}
 					}
-
 
 					gi.cvar_set("sv_cinematicfreeze","0");
 					reinstate_non_cinematic_entites(NULL);

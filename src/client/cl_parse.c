@@ -89,6 +89,7 @@ CL_RegisterSounds(void)
 	int i;
 
 	S_BeginRegistration();
+	CL_RegisterTEntSounds();
 
 	for (i = 1; i < MAX_SOUNDS; i++)
 	{
