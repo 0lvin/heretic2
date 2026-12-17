@@ -3777,7 +3777,7 @@ ItemSpitterSpit(edict_t *self,edict_t *owner,edict_t *attacker)
 
 	self->style = 0;	// Show spitter has been used
 
-	delta =(float) 360 / self->count;
+	delta = 360.0 / self->count;
 	VectorCopy(owner->s.angles,holdangles);
 	holdangles[YAW]= 0;
 
@@ -3929,12 +3929,13 @@ style - number of destinations this pad has.
 
 */
 void
-SP_misc_teleporter (edict_t *ent)
+SP_misc_teleporter(edict_t *ent)
 {
 	vec3_t	real_origin;
 	edict_t	*effect;
 
-	ent->s.modelindex = 0;
+	gi.setmodel(ent, "models/objects/dmspot/tris.md2");
+	DynamicSpawnRemoveUnexistedModels(ent);
 
 	if (!ent->target && (!(ent->spawnflags&DEATHMATCH_RANDOM) || !deathmatch->value))
 	{
@@ -3996,7 +3997,8 @@ SP_misc_teleporter_dest(edict_t *ent)
 		return;
 	}
 
-	ent->s.modelindex = 0;
+	gi.setmodel(ent, "models/objects/dmspot/tris.md2");
+	DynamicSpawnRemoveUnexistedModels(ent);
 	ent->s.skinnum = 0;
 	ent->solid = SOLID_NOT;
 	VectorSet(ent->mins, -32, -32, -24);
