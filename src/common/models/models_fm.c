@@ -52,7 +52,6 @@
 #define FLEX_MESH_NODE_SIZE 516
 #define FLEX_MAX_MESH_NODES 32
 #define FLEX_SKIN_MAX_BONES 64
-#define FLEX_SKIN_FRAME_STRIDE 4
 
 /* decoded flex data used as fit input */
 typedef struct
@@ -83,6 +82,11 @@ typedef struct
 	/* then one bone per mesh node and fm joint, generated bones follow */
 	int base_count;
 	int *vertex_bone;
+	int *vertex_work;
+	/* either generated bone  got or lost vertices */
+	qboolean dirty[FLEX_SKIN_MAX_BONES];
+	double *errors;
+	int stride;
 	int parents[FLEX_SKIN_MAX_BONES];
 	int nodes[FLEX_SKIN_MAX_BONES];
 	/* fm joint the bone follows, -1 for none */
@@ -548,41 +552,53 @@ typedef struct
 {
 	const flex_model_t *model;
 	flex_fit_t *fit;
-	int stride;
 	const int *counts;
+	int num_vertices;
 } flex_fit_job_t;
 
 static void
 Mod_FlexFitBones_Worker(size_t start, size_t end, void *user)
 {
-	const flex_fit_job_t *job = (const flex_fit_job_t *)user;
-	const flex_model_t *model = job->model;
-	flex_fit_t *fit = job->fit;
-	const int *counts = job->counts;
-	const int stride = job->stride;
-	const vec3_t *rest = model->verts;
-	size_t i;
+	const flex_fit_job_t *job;
+	const flex_model_t *model;
+	const vec3_t *rest;
+	const int *counts;
+	size_t i, stride;
+	flex_fit_t *fit;
+
+	job = (const flex_fit_job_t *)user;
+	model = job->model;
+	fit = job->fit;
+	counts = job->counts;
+	rest = model->verts;
+	stride = fit->stride;
 
 	for (i = start; i < end; i++)
 	{
-		int frame = (int)i * stride;
-		const vec3_t *current = model->verts + (size_t)frame * model->num_xyz;
+		size_t frame = i * stride;
+		const vec3_t *current = model->verts + frame * model->num_xyz;
 		double covariance[FLEX_SKIN_MAX_BONES][9];
 		vec3_t targets[FLEX_SKIN_MAX_BONES];
-		int bone, vertex, j, k;
+		int bone, vertex, n, j, k;
 
 		memset(covariance, 0, sizeof(covariance));
 		memset(targets, 0, sizeof(targets));
 
 		/* frame centroid of each bone */
-		for (vertex = 0; vertex < model->num_xyz; vertex++)
+		for (n = 0; n < job->num_vertices; n++)
 		{
+			vertex = fit->vertex_work[n];
 			bone = fit->vertex_bone[vertex];
 			VectorAdd(targets[bone], current[vertex], targets[bone]);
 		}
 
 		for (bone = fit->fixed_count; bone < fit->bone_count; bone++)
 		{
+			if (!fit->dirty[bone])
+			{
+				continue;
+			}
+
 			if (counts[bone])
 			{
 				VectorScale(targets[bone], 1.0f / counts[bone], targets[bone]);
@@ -594,15 +610,12 @@ Mod_FlexFitBones_Worker(size_t start, size_t end, void *user)
 		}
 
 		/* S = sum (rest - rest centroid) * (frame - frame centroid)^T */
-		for (vertex = 0; vertex < model->num_xyz; vertex++)
+		for (n = 0; n < job->num_vertices; n++)
 		{
 			vec3_t a, b;
 
+			vertex = fit->vertex_work[n];
 			bone = fit->vertex_bone[vertex];
-			if (bone < fit->fixed_count)
-			{
-				continue;
-			}
 
 			VectorSubtract(rest[vertex], fit->centers[bone], a);
 			VectorSubtract(current[vertex], targets[bone], b);
@@ -618,6 +631,10 @@ Mod_FlexFitBones_Worker(size_t start, size_t end, void *user)
 		for (bone = fit->fixed_count; bone < fit->bone_count; bone++)
 		{
 			const size_t index = (size_t)frame * FLEX_SKIN_MAX_BONES + bone;
+			if (!fit->dirty[bone])
+			{
+				continue;
+			}
 
 			VectorCopy(targets[bone], fit->positions[index]);
 			Mod_FlexRotationFromCovariance(covariance[bone], fit->orients[index]);
@@ -634,12 +651,12 @@ Mod_FlexFitBones_Worker(size_t start, size_t end, void *user)
  * stride skips the frames that the error functions do not sample
  */
 static void
-Mod_FlexFitBones(const flex_model_t *model, flex_fit_t *fit, int stride)
+Mod_FlexFitBones(const flex_model_t *model, flex_fit_t *fit)
 {
 	const vec3_t *rest = model->verts;
-	int counts[FLEX_SKIN_MAX_BONES];
 	vec3_t sums[FLEX_SKIN_MAX_BONES];
-	int bone, vertex;
+	int counts[FLEX_SKIN_MAX_BONES];
+	size_t bone, vertex, stride;
 	flex_fit_job_t job;
 
 	/* rest centroid of each bone */
@@ -663,11 +680,36 @@ Mod_FlexFitBones(const flex_model_t *model, flex_fit_t *fit, int stride)
 
 	job.model = model;
 	job.fit = fit;
-	job.stride = stride;
 	job.counts = counts;
+	job.num_vertices = 0;
 
+	for (vertex = 0; vertex < model->num_xyz; vertex++)
+	{
+		bone = fit->vertex_bone[vertex];
+		if (bone >= fit->fixed_count && fit->dirty[bone])
+		{
+			fit->vertex_work[job.num_vertices++] = vertex;
+		}
+	}
+
+	/* cached error entries of a refitted bone are stale */
+	for (bone = fit->fixed_count; bone < fit->bone_count; bone++)
+	{
+		if (!fit->dirty[bone])
+		{
+			continue;
+		}
+
+		for (vertex = 0; vertex < model->num_xyz; vertex++)
+		{
+			fit->errors[(size_t)vertex * FLEX_SKIN_MAX_BONES + bone] = -1.0;
+		}
+	}
+
+	stride = fit->stride;
 	R_ParallelTasks((model->num_frames + stride - 1) / stride, 1024,
 		Mod_FlexFitBones_Worker, &job, __func__);
+	memset(fit->dirty, 0, sizeof(fit->dirty));
 }
 
 /* rigid bone transform of a rest vertex: frame position + R * (rest - center) */
@@ -693,7 +735,7 @@ Mod_FlexVertexError(const flex_model_t *model, const flex_fit_t *fit, int vertex
 	double error = 0.0;
 	int frame;
 
-	for (frame = 0; frame < model->num_frames; frame += FLEX_SKIN_FRAME_STRIDE)
+	for (frame = 0; frame < model->num_frames; frame += fit->stride)
 	{
 		vec3_t predicted, delta;
 
@@ -704,6 +746,19 @@ Mod_FlexVertexError(const flex_model_t *model, const flex_fit_t *fit, int vertex
 	}
 
 	return error;
+}
+
+static double
+Mod_FlexCachedError(const flex_model_t *model, flex_fit_t *fit, int vertex, int bone)
+{
+	double *error = &fit->errors[(size_t)vertex * FLEX_SKIN_MAX_BONES + bone];
+
+	if (*error < 0.0)
+	{
+		*error = Mod_FlexVertexError(model, fit, vertex, bone);
+	}
+
+	return *error;
 }
 
 /* keep the fm rotation chain of every vertex and stay inside its mesh nodes */
@@ -746,6 +801,7 @@ Mod_FlexCompact(const flex_model_t *model, flex_fit_t *fit)
 		}
 
 		remap[bone] = count;
+		fit->dirty[count] = (count != bone) || fit->dirty[bone];
 		fit->parents[count] = fit->parents[bone];
 		fit->nodes[count] = fit->nodes[bone];
 		fit->categories[count] = fit->categories[bone];
@@ -774,25 +830,27 @@ Mod_FlexAssign_Worker(size_t start, size_t end, void *user)
 {
 	const flex_assign_job_t *job = (const flex_assign_job_t *)user;
 	const flex_model_t *model = job->model;
-	flex_fit_t *fit = job->fit;
+	flex_fit_t *fit;
 	size_t vertex;
+
+	fit = job->fit;
 
 	for (vertex = start; vertex < end; vertex++)
 	{
 		int best = fit->vertex_bone[vertex];
-		double best_error = Mod_FlexVertexError(model, fit, (int)vertex, best);
+		double best_error = Mod_FlexCachedError(model, fit, vertex, best);
 		int bone;
 
 		for (bone = 0; bone < fit->bone_count; bone++)
 		{
 			double error;
 
-			if (bone == best || !Mod_FlexBoneAllowed(model, fit, (int)vertex, bone))
+			if (bone == best || !Mod_FlexBoneAllowed(model, fit, vertex, bone))
 			{
 				continue;
 			}
 
-			error = Mod_FlexVertexError(model, fit, (int)vertex, bone);
+			error = Mod_FlexCachedError(model, fit, vertex, bone);
 			if (error < best_error)
 			{
 				best_error = error;
@@ -800,7 +858,7 @@ Mod_FlexAssign_Worker(size_t start, size_t end, void *user)
 			}
 		}
 
-		fit->vertex_bone[vertex] = best;
+		fit->vertex_work[vertex] = best;
 	}
 }
 
@@ -813,11 +871,24 @@ static void
 Mod_FlexAssign(const flex_model_t *model, flex_fit_t *fit)
 {
 	flex_assign_job_t job;
+	int vertex;
 
 	job.model = model;
 	job.fit = fit;
 
 	R_ParallelTasks(model->num_xyz, 1024, Mod_FlexAssign_Worker, &job, __func__);
+
+	for (vertex = 0; vertex < model->num_xyz; vertex++)
+	{
+		const int bone = fit->vertex_work[vertex];
+
+		if (bone != fit->vertex_bone[vertex])
+		{
+			fit->dirty[fit->vertex_bone[vertex]] = true;
+			fit->dirty[bone] = true;
+			fit->vertex_bone[vertex] = bone;
+		}
+	}
 
 	Mod_FlexCompact(model, fit);
 }
@@ -854,7 +925,7 @@ Mod_FlexSplitWorst(const flex_model_t *model, flex_fit_t *fit)
 		double error;
 
 		bone = fit->vertex_bone[vertex];
-		error = Mod_FlexVertexError(model, fit, vertex, bone);
+		error = Mod_FlexCachedError(model, fit, vertex, bone);
 		bone_error[bone] += error;
 		if (!counts[bone]++ || error > worst_error[bone])
 		{
@@ -907,6 +978,8 @@ Mod_FlexSplitWorst(const flex_model_t *model, flex_fit_t *fit)
 	fit->parents[bone] = fit->anchors[split];
 	VectorCopy(fit->centers[split], fit->centers[bone]);
 	Mod_FlexQuatIdentity(fit->bind_orients[bone]);
+	fit->dirty[split] = true;
+	fit->dirty[bone] = true;
 	fit->bone_count++;
 
 	return true;
@@ -938,7 +1011,7 @@ Mod_FlexBlendError(const flex_model_t *model, const flex_fit_t *fit,
 	double numerator = 0.0, denominator = 0.0, error = 0.0;
 	int frame, i;
 
-	for (frame = 0; frame < model->num_frames; frame += FLEX_SKIN_FRAME_STRIDE)
+	for (frame = 0; frame < model->num_frames; frame += fit->stride)
 	{
 		vec3_t a, b, d, r;
 
@@ -968,7 +1041,7 @@ Mod_FlexBlendError(const flex_model_t *model, const flex_fit_t *fit,
 	}
 
 	/* error of the blended prediction */
-	for (frame = 0; frame < model->num_frames; frame += FLEX_SKIN_FRAME_STRIDE)
+	for (frame = 0; frame < model->num_frames; frame += fit->stride)
 	{
 		vec3_t a, b, p, d;
 
@@ -1154,26 +1227,68 @@ static void
 Mod_FMFreeTempData(flex_fit_t *fit)
 {
 	free(fit->vertex_bone);
+	free(fit->vertex_work);
+	free(fit->errors);
 	free(fit->positions);
 	free(fit->orients);
 	free(fit->matrices);
 	free(fit->items);
 }
 
+static void
+Mod_FlexResetFixErrors(const flex_model_t *model, flex_fit_t *fit, int stride)
+{
+	size_t bone, vertex;
+
+	fit->stride = stride;
+
+	for (bone = 0; bone < FLEX_SKIN_MAX_BONES; bone++)
+	{
+		fit->dirty[bone] = true;
+	}
+
+	for (vertex = 0; vertex < model->num_xyz; vertex++)
+	{
+		for (bone = 0; bone < FLEX_SKIN_MAX_BONES; bone++)
+		{
+			fit->errors[vertex * FLEX_SKIN_MAX_BONES + bone] = -1.0;
+		}
+	}
+}
+
 /* fm frames carry no weights, so fit rigid bones to the baked vertex animation */
 static qboolean
 Mod_FlexConvert(const char *mod_name, const flex_model_t *model, model_skin_t *skin)
 {
-	const size_t slots = (size_t)model->num_frames * FLEX_SKIN_MAX_BONES;
+	size_t slots, vertex, bone;
 	flex_fit_t fit;
-	int vertex, bone;
+
+	slots = (size_t)model->num_frames * FLEX_SKIN_MAX_BONES;
 
 	memset(&fit, 0, sizeof(fit));
+
 	fit.vertex_bone = malloc(model->num_xyz * sizeof(*fit.vertex_bone));
 	if (!fit.vertex_bone)
 	{
 		Mod_FMFreeTempData(&fit);
 		YQ2_COM_CHECK_OOM(fit.vertex_bone, "calloc()", model->num_xyz * sizeof(*fit.vertex_bone))
+		return false;
+	}
+
+	fit.vertex_work = malloc(model->num_xyz * sizeof(*fit.vertex_work));
+	if (!fit.vertex_work)
+	{
+		Mod_FMFreeTempData(&fit);
+		YQ2_COM_CHECK_OOM(fit.vertex_work, "malloc()", model->num_xyz * sizeof(*fit.vertex_work))
+		return false;
+	}
+
+	fit.errors = malloc((size_t)model->num_xyz * FLEX_SKIN_MAX_BONES * sizeof(*fit.errors));
+	if (!fit.errors)
+	{
+		Mod_FMFreeTempData(&fit);
+		YQ2_COM_CHECK_OOM(fit.errors, "malloc()",
+				(size_t)model->num_xyz * FLEX_SKIN_MAX_BONES * sizeof(*fit.errors))
 		return false;
 	}
 
@@ -1254,20 +1369,26 @@ Mod_FlexConvert(const char *mod_name, const flex_model_t *model, model_skin_t *s
 	}
 	fit.base_count = fit.bone_count;
 
+	/* max 35 frames in animation group, 135 animation groups, 1423 frames,
+	 * 20 ~ average animation group */
+	Mod_FlexResetFixErrors(model, &fit, model->num_frames / 20);
+
 	/* steps 3-4 on the seed bones, fit again after vertices moved,
 	 * only on the frames the error functions look at */
-	Mod_FlexFitBones(model, &fit, FLEX_SKIN_FRAME_STRIDE);
+	Mod_FlexFitBones(model, &fit);
 	Mod_FlexAssign(model, &fit);
-	Mod_FlexFitBones(model, &fit, FLEX_SKIN_FRAME_STRIDE);
+	Mod_FlexFitBones(model, &fit);
 	/* step 5: grow bones until the limit or nothing is left to split */
 	while (fit.bone_count < FLEX_SKIN_MAX_BONES && Mod_FlexSplitWorst(model, &fit))
 	{
-		Mod_FlexFitBones(model, &fit, FLEX_SKIN_FRAME_STRIDE);
+		Mod_FlexFitBones(model, &fit);
 		Mod_FlexAssign(model, &fit);
-		Mod_FlexFitBones(model, &fit, FLEX_SKIN_FRAME_STRIDE);
+		Mod_FlexFitBones(model, &fit);
 	}
 
-	Mod_FlexFitBones(model, &fit, 1);
+	Mod_FlexResetFixErrors(model, &fit, 1);
+
+	Mod_FlexFitBones(model, &fit);
 
 	skin->joints = calloc(fit.bone_count, sizeof(*skin->joints));
 	if (!skin->joints)

@@ -1051,7 +1051,18 @@ CL_ParsePlayerstateGetFlags(int protocol)
 	}
 
 	flags = (unsigned short)flag_short;
-	if (cls.serverProtocol != PROTOCOL_Q2TEST_VERSION && flags & PS_MOREBITS)
+	if (cls.serverProtocol == PROTOCOL_H2DEMO_VERSION)
+	{
+		/* Heretic 2 Demo always has 3 mask bytes of future flags, instead direct flgs usage */
+		flag_short = MSG_ReadByte(&net_message);
+		if (flag_short == -1)
+		{
+			Com_Error(ERR_DROP, "%s: unexpected message end", __func__);
+		}
+
+		flags |= (unsigned short)flag_short << 16;
+	}
+	else if (cls.serverProtocol != PROTOCOL_Q2TEST_VERSION && flags & PS_MOREBITS)
 	{
 		flag_short = MSG_ReadShort(&net_message);
 		if (flag_short == -1)
@@ -2340,6 +2351,23 @@ CL_ParseStartSoundPacket(void)
 		return;
 	}
 
+	if ((cls.serverProtocol == PROTOCOL_H2DEMO_VERSION) && (flags & SND_H2_EVENTID))
+	{
+		float leveltime;
+		int event_id;
+
+		event_id = MSG_ReadByte(&net_message);
+		if (event_id < 0)
+		{
+			Com_Error(ERR_DROP, "%s: unexpected message end", __func__);
+			return;
+		}
+
+		leveltime = MSG_ReadFloat(&net_message);
+		Com_DPrintf("%s: Heretic 2 event_id %d and leveltime %.1f\n",
+			__func__, event_id, leveltime);
+	}
+
 	if (flags & SND_VOLUME)
 	{
 		volume = MSG_ReadByte(&net_message);
@@ -2394,7 +2422,7 @@ CL_ParseStartSoundPacket(void)
 	if (flags & SND_ENT)
 	{
 		/* entity relative */
-		if (flags & SND_LARGE_ENT)
+		if (IS_QIIRR_PROTOCOL(cls.serverProtocol) && (flags & SND_LARGE_ENT))
 		{
 			channel = MSG_ReadLong(&net_message);
 		}

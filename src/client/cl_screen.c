@@ -1134,20 +1134,35 @@ SCR_DrawNum(int x, int y, int stat, float scale, qboolean inverse)
 	}
 }
 
+/*
+ * SCR_RenderBar
+ * Renders a health/status bar (horizontal or vertical) with background and filling icon.
+ * Parameters:
+ *   - x, y: Screen coordinates
+ *   - width, height: Bar dimensions
+ *   - stat_prefix: Base stat index in playerstate.stats[] where:
+ *                    stat_prefix     = icon image index
+ *                    stat_prefix + 1 = background image index
+ *                    stat_prefix + 2 = current value / percentage
+ *   - scale: UI scale factor
+ */
 static void
 SCR_RenderBar(int x, int y, int width, int height, int stat_prefix, float scale)
 {
+	const char *icon_name;
 	int icon_image_id;
-	char* icon_name;
 
 	icon_image_id = cl.frame.playerstate.stats[stat_prefix];
 	icon_name = cl.configstrings[CS_IMAGES + icon_image_id];
 	if (*icon_name)
 	{
 		int background_image_id;
+		const char *bg_name;
 		int value;
 
 		background_image_id = cl.frame.playerstate.stats[stat_prefix + 1];
+		bg_name = cl.configstrings[CS_IMAGES + background_image_id];
+
 		SCR_AddDirtyPoint(x, y - 3 * scale);
 		SCR_AddDirtyPoint(x + width * scale, height * scale + y + 3 * scale);
 		value = cl.frame.playerstate.stats[stat_prefix + 2];
@@ -1161,11 +1176,11 @@ SCR_RenderBar(int x, int y, int width, int height, int stat_prefix, float scale)
 		{
 			int bar_width;
 
-			if (cl.configstrings[CS_IMAGES + background_image_id][0])
+			if (*bg_name)
 			{
-				re.DrawStretchPic(x - 3 * scale, y, (width + 6)  * scale, height * scale,
-					cl.configstrings[CS_IMAGES + background_image_id]);
+				re.DrawStretchPic(x - 3 * scale, y, (width + 6)  * scale, height * scale, bg_name);
 			}
+
 			bar_width = width - (width * value * 0.01);
 			re.DrawStretchPic(x, y,
 				(width - bar_width) * scale,
@@ -1176,10 +1191,9 @@ SCR_RenderBar(int x, int y, int width, int height, int stat_prefix, float scale)
 		{
 			int bar_height;
 
-			if (cl.configstrings[CS_IMAGES + background_image_id][0])
+			if (*bg_name)
 			{
-				re.DrawStretchPic(x, y - 3 * scale, width * scale, (height + 6) * scale,
-					cl.configstrings[CS_IMAGES + background_image_id]);
+				re.DrawStretchPic(x, y - 3 * scale, width * scale, (height + 6) * scale, bg_name);
 			}
 			bar_height = height - (height * value * 0.01);
 			re.DrawStretchPic(x, y + bar_height * scale,
@@ -1606,12 +1620,16 @@ SCR_ExecuteLayoutString(char *s)
 			continue;
 		}
 
+		/*
+		 * pici <index>
+		 * Draws a scaled picture whose image ID is retrieved dynamically from playerstate.stats[index].
+		 */
 		if (!strcmp(token, "pici"))
 		{
 			int value, index;
 
 			token = COM_Parse(&s);
-			index = (int)strtol(token, (char **)NULL, 10);
+			index = strtol(token, (char **)NULL, 10);
 
 			if (!(cl.frame.playerstate.stats[STAT_LAYOUTS] & LAYOUTS_HIDE_HUD))
 			{
@@ -1650,22 +1668,38 @@ SCR_ExecuteLayoutString(char *s)
 			continue;
 		}
 
+		/*
+		 * bar <statvalue2> <statnum> <height>
+		 * Draws a status bar with explicit width (<statnum>), height, and stat prefix (<statvalue2>).
+		 */
 		if (!strcmp(token, "bar"))
 		{
+			int statvalue2, statnum, height;
+
 			token = COM_Parse(&s);
-			int statvalue2 = atoi(token);
+			statvalue2 = strtol(token, (char **)NULL, 10);
+
 			token = COM_Parse(&s);
-			int statnum = atoi(token);
+			statnum = strtol(token, (char **)NULL, 10);
+
 			token = COM_Parse(&s);
-			int height = atoi(token);
+			height = strtol(token, (char **)NULL, 10);
+
 			SCR_RenderBar(x, y, statnum, height, statvalue2, scale);
 			continue;
 		}
 
+		/*
+		 * gbar <statetype>
+		 * Draws a group/dynamic bar where width and height come from stats[statetype] and stats[statetype + 1],
+		 * and stat_prefix is statetype + 2.
+		 */
 		if (!strcmp(token, "gbar"))
 		{
+			int statetype;
+
 			token = COM_Parse(&s);
-			int statetype = atoi(token);
+			statetype = strtol(token, (char **)NULL, 10);
 			SCR_RenderBar(x, y,
 				cl.frame.playerstate.stats[statetype],
 				cl.frame.playerstate.stats[statetype + 1],
