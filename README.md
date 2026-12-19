@@ -91,7 +91,7 @@ Maps checked:
 | Silverspring Warehouses        | sswarehouse   | [![sswarehouse](https://img.youtube.com/vi/xZdPHOV7swg/hqdefault.jpg)](https://www.youtube.com/watch?v=xZdPHOV7swg)  |
 | The Town of Silverspring       | sstown        | [![sstown](https://img.youtube.com/vi/C40PO0utzfQ/hqdefault.jpg)](https://www.youtube.com/watch?v=C40PO0utzfQ)       |
 | Silverspring Palace            | sspalace      | [![ssdocks](https://img.youtube.com/vi/1wUy_rBfN8E/hqdefault.jpg)](https://www.youtube.com/watch?v=1wUy_rBfN8E)      |
-| Darkmire Swamps                | dmireswamp    |                                                                                                                      |
+| Darkmire Swamps                | dmireswamp    | [![dmireswamp](https://img.youtube.com/vi/D7EB4n7rBRA/hqdefault.jpg)](https://www.youtube.com/watch?v=D7EB4n7rBRA)   |
 | Andoria Healer's Tower         | andhealer     |                                                                                                                      |
 | Andoria Plaza                  | andplaza      |                                                                                                                      |
 | Andoria Academic Quarters      | andacademic   |                                                                                                                      |

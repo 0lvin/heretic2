@@ -3022,15 +3022,9 @@ void CScript::HandlePrint(void)
 
 	if (!sv_jumpcinematic->value || !sv_cinematicfreeze->value)
 	{
-		if (Flags & PRINT_CAPTIONED)
+		if (Flags & (PRINT_CAPTIONED | PRINT_CENTERED))
 		{
 			// Send the ID for the text to all players
-			gi.WriteByte(svc_captionprint);
-			gi.WriteShort(TextIndex);
-		}
-		else if (Flags & PRINT_CENTERED)
-		{
-			// Send the ID over the net rather than the string itself...
 			gi.WriteByte(svc_levelmsg_centerprint);
 			gi.WriteShort(TextIndex);
 		}
@@ -3204,7 +3198,7 @@ void CScript::HandleFeature(bool Enable)
 						gi.cvar_set("sv_jumpcinematic","0");
 						null_snd = gi.soundindex("misc/null.wav");
 						// Send the ID for the text to all players
-						gi.WriteByte(svc_captionprint);
+						gi.WriteByte(svc_levelmsg_centerprint);
 						gi.WriteShort(270);
 						for (i=0;i<CinematicSound_cnt;++i)
 						{
