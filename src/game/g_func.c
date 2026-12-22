@@ -259,6 +259,40 @@ int CIDForSpawnerStyle[MS_MAX] =
  * =========================================================
  */
 
+/* support routine for setting moveinfo sounds */
+static int
+G_GetMoveinfoSoundIndex(edict_t *self, const char *default_value, const char *wanted_value)
+{
+	if (!wanted_value)
+	{
+		if (default_value)
+		{
+			return gi.soundindex(default_value);
+		}
+
+		return 0;
+	}
+	else if (!*wanted_value || *wanted_value == '0' || *wanted_value == ' ')
+	{
+		return 0;
+	}
+
+	return gi.soundindex(wanted_value);
+}
+
+void
+G_SetMoveinfoSounds(edict_t *self, const char *default_start, const char *default_middle, const char *default_end)
+{
+	if (!self)
+	{
+		return;
+	}
+
+	self->moveinfo.sound_start = G_GetMoveinfoSoundIndex(self, default_start, st.noise_start);
+	self->moveinfo.sound_middle = G_GetMoveinfoSoundIndex(self, default_middle, st.noise_middle);
+	self->moveinfo.sound_end = G_GetMoveinfoSoundIndex(self, default_end, st.noise_end);
+}
+
 /* Support routines for movement (changes in origin using velocity) */
 
 void
@@ -1130,7 +1164,6 @@ SP_func_plat(edict_t *ent)
 	gi.linkentity(ent);
 
 	plat_spawn_inside_trigger(ent);	// the "start moving" trigger
-
 }
 
 static void
@@ -1695,9 +1728,7 @@ SP_func_plat2(edict_t *ent)
 	VectorCopy(ent->pos2, ent->moveinfo.end_origin);
 	VectorCopy(ent->s.angles, ent->moveinfo.end_angles);
 
-	ent->moveinfo.sound_start = gi.soundindex("plats/pt1_strt.wav");
-	ent->moveinfo.sound_middle = gi.soundindex("plats/pt1_mid.wav");
-	ent->moveinfo.sound_end = gi.soundindex("plats/pt1_end.wav");
+	G_SetMoveinfoSounds(ent, "plats/pt1_strt.wav", "plats/pt1_mid.wav", "plats/pt1_end.wav");
 }
 
 /* ==================================================================== */
@@ -1869,31 +1900,27 @@ rotate_sounds(edict_t *ent)
 {
 	if (ent->sounds == 0)
 	{
-		ent->moveinfo.sound_start = 0;
-		ent->moveinfo.sound_middle = 0;
-		ent->moveinfo.sound_end = 0;
+		G_SetMoveinfoSounds(ent, NULL, NULL, NULL);
 	}
 	else if (ent->sounds == 1)
 	{
-		ent->moveinfo.sound_middle = gi.soundindex("doors/stoneloop.wav");
+		G_SetMoveinfoSounds(ent, NULL, "doors/stoneloop.wav", NULL);
 	}
 	else if (ent->sounds == 2)
 	{
-		ent->moveinfo.sound_middle = gi.soundindex("objects/hugewheel.wav");
+		G_SetMoveinfoSounds(ent, NULL, "objects/hugewheel.wav", NULL);
 	}
 	else if (ent->sounds == 3)
 	{
-		ent->moveinfo.sound_middle = gi.soundindex("objects/pizzawheel.wav");
+		G_SetMoveinfoSounds(ent, NULL, "objects/pizzawheel.wav", NULL);
 	}
 	else if (ent->sounds == 4)
 	{
-		ent->moveinfo.sound_start = gi.soundindex("objects/spankers.wav");
+		G_SetMoveinfoSounds(ent, "objects/spankers.wav", NULL, NULL);
 	}
 	else
 	{
-		ent->moveinfo.sound_start = 0;
-		ent->moveinfo.sound_middle = 0;
-		ent->moveinfo.sound_end = 0;
+		G_SetMoveinfoSounds(ent, NULL, NULL, NULL);
 	}
 }
 
@@ -2198,11 +2225,17 @@ static void
 button_sounds(edict_t *self)
 {
 	if (self->sounds == 1)
-		self->moveinfo.sound_start = gi.soundindex("doors/basicbutton.wav");
+	{
+		G_SetMoveinfoSounds(self, "doors/basicbutton.wav", NULL, NULL);
+	}
 	else if (self->sounds == 2)
-		self->moveinfo.sound_start = gi.soundindex("doors/clankybutton.wav");
+	{
+		G_SetMoveinfoSounds(self, "doors/clankybutton.wav", NULL, NULL);
+	}
 	else if (self->sounds == 3)
-		self->moveinfo.sound_start = gi.soundindex("doors/steambutton.wav");
+	{
+		G_SetMoveinfoSounds(self, "doors/steambutton.wav", NULL, NULL);
+	}
 }
 
 static void
@@ -3029,108 +3062,73 @@ door_sounds(edict_t *ent)
 	switch((int)(ent->sounds))
 	{
 	case DS_NONE:
-		ent->moveinfo.sound_start = 0;
-		ent->moveinfo.sound_middle = 0;
-		ent->moveinfo.sound_end = 0;
+		G_SetMoveinfoSounds(ent, NULL, NULL, NULL);
 		break;
 	case DS_GENERIC:
-		ent->moveinfo.sound_start = gi.soundindex("doors/gendoorstart.wav");
-		ent->moveinfo.sound_middle = 0;
-		ent->moveinfo.sound_end = gi.soundindex("doors/gendoorstop.wav");
+		G_SetMoveinfoSounds(ent, "doors/gendoorstart.wav", NULL, "doors/gendoorstop.wav");
 		break;
 	case DS_HEAVYSTONE:
-		ent->moveinfo.sound_start = gi.soundindex("doors/stonestart.wav");
-		ent->moveinfo.sound_middle = gi.soundindex("doors/stoneloop.wav");
-		ent->moveinfo.sound_end = gi.soundindex("doors/stoneend.wav");
+		G_SetMoveinfoSounds(ent, "doors/stonestart.wav", "doors/stoneloop.wav", "doors/stoneend.wav");
 		break;
 	case DS_SWINGARM:
-		ent->moveinfo.sound_start = gi.soundindex("doors/bigcreak.wav");
+		G_SetMoveinfoSounds(ent, "doors/bigcreak.wav", NULL, NULL);
 		break;
 	case DS_SWINGBRIDGE:
-		ent->moveinfo.sound_start = gi.soundindex("doors/stoneloop.wav");
-		ent->moveinfo.sound_middle = 0;
-		ent->moveinfo.sound_end = gi.soundindex("doors/stoneend.wav");
+		G_SetMoveinfoSounds(ent, "doors/stoneloop.wav", NULL, "doors/stoneend.wav");
 		break;
 	case DS_MEDIUMWOOD:
-		ent->moveinfo.sound_start = gi.soundindex("doors/kchunk2.wav");
-		ent->moveinfo.sound_middle = gi.soundindex("doors/creak4.wav");
-		ent->moveinfo.sound_end = gi.soundindex("doors/doorclose1.wav");
+		G_SetMoveinfoSounds(ent, "doors/kchunk2.wav", "doors/creak4.wav", "doors/doorclose1.wav");
 		break;
 	case DS_HUGEWOOD:
-		ent->moveinfo.sound_start = gi.soundindex("doors/kchunk1.wav");
-		ent->moveinfo.sound_middle = gi.soundindex("doors/creak2.wav");
-		ent->moveinfo.sound_end = gi.soundindex("doors/doorshut1.wav");
+		G_SetMoveinfoSounds(ent, "doors/kchunk1.wav", "doors/creak2.wav", "doors/doorshut1.wav");
 		break;
 	case DS_MEDIUMSTONE:
-		ent->moveinfo.sound_start = gi.soundindex("doors/kchunk7.wav");
-		ent->moveinfo.sound_middle = gi.soundindex("doors/stndoor.wav");
-		ent->moveinfo.sound_end = gi.soundindex("doors/thud7.wav");
+		G_SetMoveinfoSounds(ent, "doors/kchunk7.wav", "doors/stndoor.wav", "doors/thud7.wav");
 		break;
 	case DS_LARGESTONE:
-		ent->moveinfo.sound_start = gi.soundindex("doors/kchunk6.wav");
-		ent->moveinfo.sound_middle = gi.soundindex("doors/stoneloop.wav");
-		ent->moveinfo.sound_end = gi.soundindex("doors/thud3.wav");
+		G_SetMoveinfoSounds(ent, "doors/kchunk6.wav", "doors/stoneloop.wav", "doors/thud3.wav");
 		break;
 	case DS_MEDIUMMETAL:
-		ent->moveinfo.sound_start = gi.soundindex("doors/kchunk3.wav");
-		ent->moveinfo.sound_middle = gi.soundindex("doors/metal1.wav");
-		ent->moveinfo.sound_end = gi.soundindex("doors/thud2.wav");
+		G_SetMoveinfoSounds(ent, "doors/kchunk3.wav", "doors/metal1.wav", "doors/thud2.wav");
 		break;
 	case DS_FASTSLIDING:
-		ent->moveinfo.sound_start = gi.soundindex("doors/fastdoor.wav");
-		ent->moveinfo.sound_middle = 0;
-		ent->moveinfo.sound_end = 0;
+		G_SetMoveinfoSounds(ent, "doors/fastdoor.wav", NULL, NULL);
 		break;
 	case DS_METALSLIDING:
-		ent->moveinfo.sound_start = gi.soundindex("doors/kchunk5.wav");
-		ent->moveinfo.sound_middle = 0;
-		ent->moveinfo.sound_end = gi.soundindex("doors/thud2.wav");
+		G_SetMoveinfoSounds(ent, "doors/kchunk5.wav", NULL, "doors/thud2.wav");
 		break;
 	case DS_HUGESTONE:
-		ent->moveinfo.sound_start = gi.soundindex("doors/kchunk5.wav");
-		ent->moveinfo.sound_middle = gi.soundindex("objects/creak2a.wav");
-		ent->moveinfo.sound_end = gi.soundindex("doors/thud4.wav");
+		G_SetMoveinfoSounds(ent, "doors/kchunk5.wav", "objects/creak2a.wav", "doors/thud4.wav");
 		break;
 	case DS_HUGEELEVATOR:
-		ent->moveinfo.sound_start = gi.soundindex("doors/elevatorstart.wav");
-		ent->moveinfo.sound_middle = gi.soundindex("doors/elevatormove.wav");
-		ent->moveinfo.sound_end = gi.soundindex("doors/elevatorstop.wav");
+		G_SetMoveinfoSounds(ent, "doors/elevatorstart.wav", "doors/elevatormove.wav", "doors/elevatorstop.wav");
 		break;
 	case DS_CRANEWAREHOUSE:
-		ent->moveinfo.sound_start = gi.soundindex("doors/kchunk6.wav");
-		ent->moveinfo.sound_middle = gi.soundindex("objects/winch2.wav");
-		ent->moveinfo.sound_end = gi.soundindex("objects/cratedown.wav");
+		G_SetMoveinfoSounds(ent, "doors/kchunk6.wav", "objects/winch2.wav", "objects/cratedown.wav");
 		break;
 	case DS_HAMMERPUMP:
-		ent->moveinfo.sound_start = gi.soundindex("objects/oilpump.wav");
-		ent->moveinfo.sound_middle = 0;
-		ent->moveinfo.sound_end = 0;
+		G_SetMoveinfoSounds(ent, "objects/oilpump.wav", NULL, NULL);
 		break;
 	case DS_METALTABLE:
-		ent->moveinfo.sound_start = gi.soundindex("objects/slabslide.wav");
-		ent->moveinfo.sound_middle = 0;
-		ent->moveinfo.sound_end = 0;
+		G_SetMoveinfoSounds(ent, "objects/slabslide.wav", NULL, NULL);
 		break;
 	case DS_LABTABLE:
-		ent->moveinfo.sound_start = gi.soundindex("objects/globebottomstart.wav");
-		ent->moveinfo.sound_end = gi.soundindex("objects/globebottomend.wav");
+		G_SetMoveinfoSounds(ent, "objects/globebottomstart.wav", NULL, "objects/globebottomend.wav");
 		break;
 	case DS_PISTON:
-		ent->moveinfo.sound_start = gi.soundindex("objects/piston.wav");
+		G_SetMoveinfoSounds(ent, "objects/piston.wav", NULL, NULL);
 		break;
 	case DS_CLANG:
-		ent->moveinfo.sound_start = gi.soundindex("objects/klang.wav");
+		G_SetMoveinfoSounds(ent, "objects/klang.wav", NULL, NULL);
 		break;
 	case DS_UNDERWATER:
-		ent->moveinfo.sound_start = gi.soundindex("objects/submerge.wav");
+		G_SetMoveinfoSounds(ent, "objects/submerge.wav", NULL, NULL);
 		break;
 	case DS_BAM:
-		ent->moveinfo.sound_start = gi.soundindex("objects/bam1.wav");
+		G_SetMoveinfoSounds(ent, "objects/bam1.wav", NULL, NULL);
 		break;
 	default:
-		ent->moveinfo.sound_start = 0;
-		ent->moveinfo.sound_middle = 0;
-		ent->moveinfo.sound_end = 0;
+		G_SetMoveinfoSounds(ent, NULL, NULL, NULL);
 		break;
 	}
 }
@@ -4784,7 +4782,7 @@ SP_rotating_light(edict_t *self)
 
 	if (self->spawnflags & SPAWNFLAG_ROTATING_LIGHT_ALARM)
 	{
-		self->moveinfo.sound_start = gi.soundindex("misc/alarm.wav");
+		G_SetMoveinfoSounds(self, "misc/alarm.wav", NULL, NULL);
 	}
 
 	gi.linkentity(self);

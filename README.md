@@ -234,6 +234,22 @@ For complete technical specifications and compatibility tables, see [.agents/doc
 ### Goals, fully finished goals could be checked in [here](CHANGELOG):
 
 * [ ] ReRelease maps: shows shadow in the middle of model,
+* [ ] ReRelease maps: support non default monsters in `monster_medic` by `reinforcements`,
+* [ ] ReRelease: incorrect dead animation for Arachnid,
+* [ ] ReRelease: broken fire effect for Guardian.
+* [ ] ReRelease: water in basicsjam1_ziutek,
+* [ ] ReRelease: make lightmap textures dynamic n64jam_palmlix,
+* [ ] ReRelease: support `textures/*/*.mat load` texture effects,
+* [ ] ReRelease: support `textures/*/*_glow.png` load,
+* [ ] ReRelease: support `tactile/*/*.bnvib/.wav` feedback load,
+* [ ] ReRelease: console `~` incorrectly show multibyte characters,
+* [ ] ReRelease: basicsjam1_detrohogga: fix droptofloor startsolid,
+* [ ] ReRelease: Add support of `func_eye`,
+* [ ] ReRelease: Add support of `info_landmark`,
+* [ ] ReRelease: Add support of `info_nav_lock`,
+* [ ] ReRelease: Add support of `info_world_text`,
+* [ ] ReRelease: Add support of `target_healthbar`,
+* [ ] ReRelease: Add support of `target_poi`,
 * [ ] soft: fix crash with md5 models in player model select and ASAN=1,
 * [ ] soft: q64/outpost scale textures unsupported,
 * [ ] soft: broken wall light and wall glitch,
@@ -248,27 +264,11 @@ For complete technical specifications and compatibility tables, see [.agents/doc
 * [ ] game: code has not reset ctf flag on load saves,
 * [ ] game: check RealBoundingBox with frame box,
 * [ ] game/client: update bound box based on frame number,
-* [ ] ReRelease: incorrect dead animation for Arachnid,
-* [ ] ReRelease: broken fire effect for Guardian.
-* [ ] ReRelease: water in basicsjam1_ziutek,
-* [ ] ReRelease: make lightmap textures dynamic n64jam_palmlix,
-* [ ] ReRelease: support `textures/*/*.mat load` texture effects,
-* [ ] ReRelease: support `textures/*/*_glow.png` load,
-* [ ] ReRelease: support `tactile/*/*.bnvib/.wav` feedback load,
-* [ ] ReRelease: console `~` incorrectly show multibyte characters,
-* [ ] ReRelease: basicsjam1_detrohogga: fix droptofloor startsolid,
-* [ ] ReRelease: incorrect fire with non Rogue assets `weapon_plasmabeam`,
 * [ ] gl1, gl3, gl4, vk, soft: implement direction of `CS_SHADOWLIGHTS`,
 * [ ] gl3, gl4: implement color multiplication and alpha gradient for `misc_flare`,
 * [ ] vk: fix and port `r_bloom`,
 * [ ] soft: implement color multiplication and alpha combine or make black
       parts transparent for `misc_flare`,
-* [ ] ReRelease: Add support of `func_eye`,
-* [ ] ReRelease: Add support of `info_landmark`,
-* [ ] ReRelease: Add support of `info_nav_lock`,
-* [ ] ReRelease: Add support of `info_world_text`,
-* [ ] ReRelease: Add support of `target_healthbar`,
-* [ ] ReRelease: Add support of `target_poi`,
 * [ ] ReRelease: single player support,
 * [ ] ReRelease: support effects and additional flags when possible,
 * [ ] ReRelease: modified game code support with removed KEX only related code.
@@ -311,6 +311,7 @@ For complete technical specifications and compatibility tables, see [.agents/doc
 
 ### Next release:
 
+* [x] ReRelease: incorrect fire with non Rogue assets `weapon_plasmabeam`,
 * [x] ReRelease: Add support of `trigger_coop_relay`,
 * [x] ReRelease: Add support of `trigger_health_relay`,
 * [x] game: Initial support of Q2Test protocol,

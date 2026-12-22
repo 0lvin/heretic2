@@ -1677,14 +1677,6 @@ CL_ParseServerData(void)
 
 	Com_DPrintf("Used %d ms frame time\n", cl.frame_msec);
 
-	if ((cl_shownet->value == 0) &&
-		((i == PROTOCOL_H2DEMO_VERSION)))
-	{
-		Com_Error(ERR_DROP, "Network protocol '%s' is currently unsupported\n",
-			CL_GetProtocolName(i));
-		return;
-	}
-
 	/* game directory */
 	str = MSG_ReadString(&net_message);
 	Q_strlcpy(cl.gamedir, str, sizeof(cl.gamedir));
@@ -1741,6 +1733,14 @@ CL_ParseBaseline(void)
 
 	newnum = CL_ParseEntityBits(&bits);
 	ent = CL_AllocEntity(newnum);
+
+	if ((cl_shownet->value == 0) &&
+		((cls.serverProtocol == PROTOCOL_H2DEMO_VERSION)))
+	{
+		Com_Error(ERR_DROP, "Network protocol '%s' is currently unsupported\n",
+			CL_GetProtocolName(cls.serverProtocol));
+		return;
+	}
 
 	CL_ParseDelta(NULL, ent ? &ent->baseline : NULL, newnum, bits);
 }
@@ -1910,34 +1910,23 @@ CL_LoadClientinfo(clientinfo_t *ci, char *s)
 	VectorClear(ci->maxs);
 	VectorClear(ci->mins);
 
-	if (strlen(ci->iconname) > 4)
+	if (strlen(model_filename) > 4)
 	{
-		char suff[MAX_QPATH];
-		char *pos;
+		const dmdxframegroup_t *frames;
+		int num, i;
 
-		Q_strlcpy(suff, ci->iconname + 1, sizeof(suff));
-		pos = strrchr(suff, '/');
+		frames = Mod_GetModelInfo(model_filename, &num, NULL, NULL);
 
-		if (pos)
+		if (frames)
 		{
-			const dmdxframegroup_t *frames;
-			int num, i;
-
-			memcpy(pos + 1, "tris.md2", sizeof("tris.md2"));
-
-			frames = Mod_GetModelInfo(suff, &num, NULL, NULL);
-
-			if (frames)
+			for (i = 0; i < num; i++)
 			{
-				for (i = 0; i < num; i++)
+				if (!strcmp(frames[i].name, "stand") ||
+				    !strcmp(frames[i].name, "idle"))
 				{
-					if (!strcmp(frames[i].name, "stand") ||
-					    !strcmp(frames[i].name, "idle"))
-					{
-						VectorCopy(frames[i].maxs, ci->maxs);
-						VectorCopy(frames[i].mins, ci->mins);
-						break;
-					}
+					VectorCopy(frames[i].maxs, ci->maxs);
+					VectorCopy(frames[i].mins, ci->mins);
+					break;
 				}
 			}
 		}
