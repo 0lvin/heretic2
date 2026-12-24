@@ -1523,7 +1523,7 @@ Pmove(pmove_t *pmove)
 	/* clear all pmove local vars */
 	memset(&pml, 0, sizeof(pml));
 
-	/* 28.3 -> 12.3 coordiantes */
+	/* 12.3 -> 28.3 coordiantes */
 	VectorCopy(pmove->s.origin, pml.current_origin);
 	Pmove_();
 	/* 28.3 -> 12.3 coordiantes */
@@ -1538,9 +1538,9 @@ PmoveEx(pmove_t *pmove, int *origin)
 	/* clear all pmove local vars */
 	memset(&pml, 0, sizeof(pml));
 
-	/* 28.3 -> 12.3 coordiantes */
+	/* 28.3 coordiantes */
 	VectorCopy(origin, pml.current_origin);
 	Pmove_();
-	/* 28.3 -> 12.3 coordiantes */
+	/* 28.3 coordiantes */
 	VectorCopy(pml.current_origin, origin);
 }
